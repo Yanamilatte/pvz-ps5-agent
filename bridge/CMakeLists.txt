@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(pvz_bridge LANGUAGES CXX)
+
+find_package(Threads REQUIRED)
+add_library(pvz_bridge STATIC pvz_bridge.cpp)
+target_compile_features(pvz_bridge PUBLIC cxx_std_17)
+target_include_directories(pvz_bridge PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(pvz_bridge PUBLIC Threads::Threads)
+set_target_properties(pvz_bridge PROPERTIES AUTOMOC OFF AUTORCC OFF)
+
+# As a chiaki subdirectory, build the library only, not a second executable.
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    enable_testing()
+    add_executable(test_bridge test_bridge.cpp)
+    target_link_libraries(test_bridge PRIVATE pvz_bridge)
+    add_test(NAME bridge_ipc COMMAND test_bridge)
+
+    set(PVZ_CHIAKI_SOURCE "" CACHE PATH "Also test actual chiaki headers and FFmpeg conversion")
+    if(PVZ_CHIAKI_SOURCE)
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(AV REQUIRED IMPORTED_TARGET libavutil libswscale)
+        target_sources(test_bridge PRIVATE chiaki_adapter.cpp)
+        target_compile_definitions(test_bridge PRIVATE PVZ_TEST_ADAPTER)
+        target_include_directories(test_bridge PRIVATE "${PVZ_CHIAKI_SOURCE}/lib/include")
+        target_link_libraries(test_bridge PRIVATE PkgConfig::AV)
+    endif()
+endif()

@@ -13,3 +13,17 @@ Mac（Apple Silicon）后台远控 PS5 全自动白金《植物大战僵尸：�
 
 - 完整技术架构与 38 奖杯难度分级排序（`T0` → `T5`）：[docs/PLAN.md](docs/PLAN.md)
 - `chiaki-ng` `pvz-bridge` IPC 通信与共享内存二进制协议：[docs/IPC_PROTOCOL.md](docs/IPC_PROTOCOL.md)
+
+## 当前实现与验收边界
+
+仓库提供可独立测试的桥接服务、可标定的单局/多局执行器、战术与解谜算法、奖杯调度器，以及 CLI / MCP 两个入口。**不是下载后即可无人值守拿白金的成品。** 仓库没有 PS5 会话、实机画面模板或完整的逐关路线。默认只读；只有显式选择执行才会发手柄输入。请先用非重要进度标定，不能把强退宏当作存档保险。
+
+- [编译、验证与还原 chiaki-ng Hook](bridge/README.md)
+- [运行、标定与路线配置](docs/RUNBOOK.md)
+- 本地快速检查（Python 3.11+，需要项目依赖、pytest、clang++，测试使用本机临时端口，不连接 PS5）：
+
+```sh
+PYTHONPATH=src python3 -m pytest -q -p no:cacheprovider
+PYTHONPATH=src python3 -m pvz_agent.cli next --limit 3
+PYTHONPATH=src python3 -m pvz_agent.cli cards --preset grounded
+```
