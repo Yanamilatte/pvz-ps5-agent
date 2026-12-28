@@ -1,0 +1,177 @@
+diff --git a/gui/CMakeLists.txt b/gui/CMakeLists.txt
+index 7e777e1..b9aaf3e 100755
+--- a/gui/CMakeLists.txt
++++ b/gui/CMakeLists.txt
+@@ -94,6 +94,14 @@ add_executable(chiaki WIN32
+ )
+ target_include_directories(chiaki PRIVATE include)
+ 
++if(NOT EXISTS "${PVZ_BRIDGE_DIR}/pvz_bridge.cpp")
++    message(FATAL_ERROR "Set PVZ_BRIDGE_DIR to the pvz-ps5-agent bridge directory")
++endif()
++pkg_check_modules(PVZ_SWSCALE REQUIRED IMPORTED_TARGET libswscale)
++add_subdirectory("${PVZ_BRIDGE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/pvz-bridge")
++target_sources(chiaki PRIVATE "${PVZ_BRIDGE_DIR}/chiaki_adapter.cpp")
++target_link_libraries(chiaki pvz_bridge PkgConfig::PVZ_SWSCALE FFMPEG::avutil)
++
+ add_library(placebo-libav-impl src/libav_impl.c)
+ target_link_libraries(placebo-libav-impl PkgConfig::LIBPLACEBO FFMPEG::avcodec FFMPEG::avutil FFMPEG::avformat)
+ target_link_libraries(chiaki PkgConfig::LIBPLACEBO placebo-libav-impl)
+diff --git a/gui/include/streamsession.h b/gui/include/streamsession.h
+index 52439ce..2626009 100755
+--- a/gui/include/streamsession.h
++++ b/gui/include/streamsession.h
+@@ -3,6 +3,7 @@
+ #ifndef CHIAKI_STREAMSESSION_H
+ #define CHIAKI_STREAMSESSION_H
+ 
++#include <pvz_bridge.h>
+ #include <chiaki/session.h>
+ #include <chiaki/opusdecoder.h>
+ #include <chiaki/opusencoder.h>
+@@ -163,6 +164,7 @@ class StreamSession : public QObject
+ 	private:
+ 		SessionLog log;
+ 		ChiakiSession session;
++		std::unique_ptr<pvz::Bridge> pvz_bridge;
+ 		ChiakiOpusDecoder opus_decoder;
+ 		ChiakiOpusEncoder opus_encoder;
+ 		bool connected;
+@@ -342,6 +344,7 @@ class StreamSession : public QObject
+ 		void Start();
+ 		void Stop();
+ 		void GoToBed();
++		void PublishPvzFrame(const AVFrame *frame);
+ 	Q_INVOKABLE bool RequestIDR();
+ 		void ToggleMute();
+ 		void SetLoginPIN(const QString &pin);
+diff --git a/gui/src/qmlbackend.cpp b/gui/src/qmlbackend.cpp
+index d188a79..c243bd5 100644
+--- a/gui/src/qmlbackend.cpp
++++ b/gui/src/qmlbackend.cpp
+@@ -1141,6 +1141,8 @@ void QmlBackend::createSession(const StreamSessionConnectInfo &connect_info)
+             av_frame_free(&frame.frame);
+             return;
+         }
++        // Decode worker, after optional HW download and before any display effects.
++        session->PublishPvzFrame(frame.frame);
+         const qint64 prepare_end_us = static_cast<qint64>(chiaki_time_now_monotonic_us());
+         if (prepare_end_us >= prepare_begin_us && prepare_end_us - prepare_begin_us >= 5000) {
+             CHIAKI_NOISY_DEBUG().nospace()
+diff --git a/gui/src/streamsession.cpp b/gui/src/streamsession.cpp
+index 44d7a0e..c360329 100755
+--- a/gui/src/streamsession.cpp
++++ b/gui/src/streamsession.cpp
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL
+ 
+ #include <streamsession.h>
++#include <chiaki_adapter.h>
+ #include <settings.h>
+ #include <controllermanager.h>
+ 
+@@ -290,6 +291,13 @@ StreamSessionConnectInfo::StreamSessionConnectInfo(
+ 	// remote connection
+ 	else
+ 		video_profile = chiaki_target_is_ps5(target) ? settings->GetVideoProfileRemotePS5(): settings->GetVideoProfileRemotePS4();
++	if(chiaki_target_is_ps5(target) && qEnvironmentVariableIntValue("PVZ_BRIDGE_ENABLE") == 1)
++	{
++		video_profile.width = pvz::width;
++		video_profile.height = pvz::height;
++		if(video_profile.codec == CHIAKI_CODEC_H265_HDR)
++			video_profile.codec = CHIAKI_CODEC_H265;
++	}
+ 	this->target = target;
+ 	this->nickname = std::move(nickname);
+ 	this->host = std::move(host);
+@@ -386,6 +394,17 @@ StreamSession::StreamSession(const StreamSessionConnectInfo &connect_info, QObje
+ 	rumble_haptics_connected(false),
+ 	rumble_haptics_on(false)
+ {
++	if(chiaki_target_is_ps5(connect_info.target) && qEnvironmentVariableIntValue("PVZ_BRIDGE_ENABLE") == 1)
++	{
++		try
++		{
++			pvz_bridge = std::make_unique<pvz::Bridge>();
++		}
++		catch(const std::exception &ex)
++		{
++			throw ChiakiException(QStringLiteral("pvz-bridge: ") + QString::fromLocal8Bit(ex.what()));
++		}
++	}
+ 	mic_buf.buf = nullptr;
+ 	connected = false;
+ 	muted = true;
+@@ -470,7 +489,7 @@ StreamSession::StreamSession(const StreamSessionConnectInfo &connect_info, QObje
+ 	chiaki_connect_info.ps5 = chiaki_target_is_ps5(connect_info.target);
+ 	chiaki_connect_info.host = host_str.constData();
+ 	chiaki_connect_info.video_profile = connect_info.video_profile;
+-	chiaki_connect_info.video_profile_auto_downgrade = true;
++	chiaki_connect_info.video_profile_auto_downgrade = !pvz_bridge;
+ 	chiaki_connect_info.enable_keyboard = false;
+ 	chiaki_connect_info.enable_idr_on_fec_failure = connect_info.enable_idr_on_fec_failure;
+ 	chiaki_connect_info.enable_dualsense = connect_info.enable_dualsense;
+@@ -708,9 +727,27 @@ StreamSession::StreamSession(const StreamSessionConnectInfo &connect_info, QObje
+ 		}
+ 	});
+ 
++	if(pvz_bridge)
++	{
++		// Physical StateChanged can be silent for hours. Also send virtual
++		// transitions (including release/expiry) on the Qt session thread.
++		auto timer = new QTimer(this);
++		timer->setTimerType(Qt::PreciseTimer);
++		connect(timer, &QTimer::timeout, this, [this]() {
++			if(pvz_bridge->needs_feedback())
++				SendFeedbackState();
++		});
++		timer->start(4);
++	}
+ 	StartAudioOutDrainThread();
+ }
+ 
++void StreamSession::PublishPvzFrame(const AVFrame *frame)
++{
++	if(pvz_bridge)
++		pvz::publish_frame(*pvz_bridge, frame);
++}
++
+ StreamSession::~StreamSession()
+ {
+ 	mic_active.storeRelaxed(false);
+@@ -1317,6 +1354,8 @@ void StreamSession::DpadSendFeedbackState()
+ 			dpad_touch_stop_timer->start(NEW_DPAD_TOUCH_INTERVAL_MS);
+ 	}
+ 	chiaki_controller_state_or(&state, &state, &dpad_touch_state);
++	if(pvz_bridge && !input_block)
++		pvz::merge_feedback(*pvz_bridge, state);
+ 	chiaki_session_set_controller_state(&session, &state);
+ }
+ 
+@@ -1373,6 +1412,8 @@ void StreamSession::SendFeedbackState()
+ 			dpad_touch_stop_timer->start(NEW_DPAD_TOUCH_INTERVAL_MS);
+ 	}
+ 	chiaki_controller_state_or(&state, &state, &dpad_touch_state);
++	if(pvz_bridge && !input_block)
++		pvz::merge_feedback(*pvz_bridge, state);
+ 	chiaki_session_set_controller_state(&session, &state);
+ }
+ 
+@@ -2387,6 +2428,8 @@ void StreamSession::Event(ChiakiEvent *event)
+ 		case CHIAKI_EVENT_CONNECTED:
+ 			connect_timer.invalidate();
+ 			connected = true;
++			if(pvz_bridge)
++				pvz_bridge->set_connected(true);
+ 			emit ConnectedChanged();
+ 			break;
+ 		case CHIAKI_EVENT_QUIT:
+@@ -2396,6 +2439,8 @@ void StreamSession::Event(ChiakiEvent *event)
+ 				return;
+ 			}
+ 			connected = false;
++			if(pvz_bridge)
++				pvz_bridge->set_connected(false);
+ 			emit ConnectedChanged();
+ 			emit SessionQuit(event->quit.reason, event->quit.reason_str ? QString::fromUtf8(event->quit.reason_str) : QString());
+ 			break;
