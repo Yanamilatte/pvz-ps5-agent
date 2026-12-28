@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+*.dSYM/
+
+# Agent / IDE local state
+.agent-bridge/
+.idea/
+.vscode/
+
+# Bridge build & upstream vendor checkout
+third_party/chiaki-ng/
+bridge/build/
+*.shm
+*.tmp
+
+# Runtime captures & debug dumps
+data/captures/
+data/debug/
+*.mp4
+*.log
