@@ -68,6 +68,19 @@ def _dispatch(args: argparse.Namespace) -> Any:
         from pvz_agent.engine.macros import list_profiles
 
         return list_profiles()
+    if command in ("validate", "check-profile"):
+        from pvz_agent.calibration import validate_profile
+
+        return validate_profile(args.profile, frame_path=args.frame)
+    if command == "crop":
+        from pvz_agent.calibration import crop_patch
+
+        return crop_patch(args.frame, args.output, rect=args.rect, cell=args.cell,
+                          offset=args.offset, terrain=args.terrain, profile=args.profile)
+    if command == "overlay":
+        from pvz_agent.calibration import draw_overlay
+
+        return draw_overlay(args.frame, args.output, terrain=args.terrain, profile=args.profile)
     if command in ("trophies", "list-trophies"):
         return Scheduler(_progress_store(args)).list_trophies(
             tier=args.tier, status=args.status
@@ -148,6 +161,38 @@ def build_parser() -> argparse.ArgumentParser:
         "profiles", aliases=["list-profiles"], help="list executable macro profiles"
     )
 
+    p_validate = sub.add_parser(
+        "validate",
+        aliases=["check-profile"],
+        help="validate a level profile JSON offline (optionally check against a 1280x720 BGR PNG)",
+    )
+    p_validate.add_argument("profile", help="path to level calibration JSON")
+    p_validate.add_argument(
+        "--frame",
+        metavar="PNG",
+        default=None,
+        help="optional 1280x720 SDR BGR image to test anchor, UI markers, and cell patches",
+    )
+
+    p_crop = sub.add_parser("crop", help="crop an anchor, UI or cell template offline")
+    p_overlay = sub.add_parser("overlay", help="preview HUD regions and the lawn grid offline")
+    for target in (p_crop, p_overlay):
+        target.add_argument("frame", help="1280x720 SDR BGR PNG")
+        target.add_argument("output", help="new PNG path (never overwritten)")
+        geometry = target.add_mutually_exclusive_group()
+        geometry.add_argument(
+            "--terrain", choices=("day", "night", "pool", "fog", "roof"),
+            help="default grid for overlay or cell crop (default: day)",
+        )
+        geometry.add_argument("--profile", help="level JSON with geometry overrides; no anchor needed")
+    area = p_crop.add_mutually_exclusive_group(required=True)
+    area.add_argument("--rect", nargs=4, type=int, metavar=("X", "Y", "W", "H"),
+                      help="anchor/UI rectangle from top left, minimum 3x3")
+    area.add_argument("--cell", nargs=4, type=int, metavar=("ROW", "COL", "W", "H"),
+                      help="patch around a one-based grid cell center, minimum 3x3")
+    p_crop.add_argument("--offset", nargs=2, type=int, metavar=("DX", "DY"),
+                        help="shift cell patch in pixels (default: 0 0)")
+
     p_trophies = sub.add_parser(
         "trophies",
         aliases=["list-trophies"],
@@ -203,6 +248,9 @@ def build_parser() -> argparse.ArgumentParser:
     for target in (
         p_run,
         p_profiles,
+        p_validate,
+        p_crop,
+        p_overlay,
         p_trophies,
         p_status,
         p_next,

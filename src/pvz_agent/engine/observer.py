@@ -1,46 +1,35 @@
 """Assemble single-frame observations. No OCR, disk or network in the guard."""
-from dataclasses import replace
 from math import hypot
 from pathlib import Path
 
 import cv2
 import numpy as np
 
-from ..calibration import Patches
+from ..calibration import Patches, profile_geometry
 from ..control.grid_servo import Feedback
 from ..control.watchdog import GuardFrame
 from ..planner.cards import constraints_for_trophy, is_plant_allowed
 from ..vision.common import Rect
-from ..vision.hud_parser import HudCalibration, HudParser, Weather, fingerprint24
-from ..vision.lawn_perception import LawnPerception, default_lawn_calibration
+from ..vision.hud_parser import HudParser, Weather, fingerprint24
 from .arcade import Arcade
-from .tactical import COSTS, ROWS, Action, Board, Card, Tactics, Threat, Tile
+from .tactical import COSTS, Action, Board, Card, Tactics, Threat, Tile
 
 
 class Observer:
     def __init__(self, root: Path, config: dict):
         self.cfg = config
         self.mode = config.get("mode", "lawn")
-        self.terrain = config.get("terrain", "day")
-        self.rows = ROWS[self.terrain]
+        hud, self.lawn, self.centers = profile_geometry(config)
+        self.terrain = self.lawn.terrain.value
+        self.rows = self.lawn.rows
         self.settle = float(config.get("settle_ms", 350)) / 1000
         if not 0.05 <= self.settle <= 10:
             raise ValueError("settle_ms outside 50..10000")
         self.deck = config.get("deck", [])
         self.belt = {name: fingerprint24(Patches._image(root / filename))
                      for name, filename in config.get("conveyor", {}).items()}
-        self.slots = config.get("slots", len(self.deck) or 10)
-        if not 1 <= self.slots <= 10 or len(self.deck) > self.slots:
-            raise ValueError("invalid slot count")
-        hud = {k: Rect(*v) if k.endswith("_roi") else v for k, v in config.get("hud", {}).items()}
-        self.hud = HudParser(lang=config.get("lang", "zh_CN"),
-                             calibration=HudCalibration(slot_count=self.slots, **hud))
-        geometry = replace(default_lawn_calibration(self.terrain), **config.get("lawn", {}))
-        self.lawn = LawnPerception(self.terrain, calibration=geometry)
-        if self.lawn.rows != self.rows or self.lawn.cols != 9:
-            raise ValueError("geometry does not match terrain")
-        self.centers = {(r, c): self.lawn.cell_center(r, c)
-                        for r in range(1, self.rows + 1) for c in range(1, 10)}
+        self.slots = hud.slot_count
+        self.hud = HudParser(lang=config.get("lang", "zh_CN"), calibration=hud)
         self.patches = Patches(root, config, self.centers)
         self.arcade = Arcade(config, self.patches, self.centers) if self.mode != "lawn" else None
         policy = dict(config.get("policy", {}))

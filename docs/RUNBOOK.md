@@ -17,7 +17,28 @@ pvz-mcp
 
 MCP 使用 stdio，工具包括 `run`、`list_profiles`、`next_trophies`、`recommend_trophy`、`card_strategy`、进度查询和显式修改。进度默认写入 `~/.pvz_agent/progress.json`，可用 `PVZ_PROGRESS_PATH` 或 CLI 全局选项 `--progress` 指定。DAG 表达推荐解锁顺序，不是游戏内的全部硬性限制。单局返回完成不等于获得奖杯；手动登记用 `pvz-ctl complete spudow`，撤销用 `pvz-ctl uncomplete spudow`。同一时间只运行一个控制进程和一个进度写入者。
 
-先按 [桥接说明](../bridge/README.md) 启动补丁版 chiaki 并连接 PS5。IPC 默认读 `/tmp/pvz_ps5_frame.shm`、连接 `127.0.0.1:1718`。两端的 `PVZ_BRIDGE_SHM_PATH`、`PVZ_BRIDGE_HOST`、`PVZ_BRIDGE_PORT` 需相同。单局运行时只读取一致的已连接帧，拒绝暂停或超过 250 ms 的帧；执行前核对 ping 的版本和共享内存路径。只在确定活动画面时执行，菜单遮挡时也必须让锚点失配。主循环目标为 25 Hz；OCR、求解和阻塞式按键会降低决策频率，看门狗独立运行。不要用 `read(copy=False)` 做控制判断，它是随写入变化的实时视图。
+联机运行单局（包括 `run` 的只读模式）前，按 [桥接说明](../bridge/README.md) 启动补丁版 chiaki 并连接 PS5。IPC 默认读 `/tmp/pvz_ps5_frame.shm`、连接 `127.0.0.1:1718`。两端的 `PVZ_BRIDGE_SHM_PATH`、`PVZ_BRIDGE_HOST`、`PVZ_BRIDGE_PORT` 需相同。单局运行时只读取一致的已连接帧，拒绝暂停或超过 250 ms 的帧；执行前核对 ping 的版本和共享内存路径。只在确定活动画面时执行，菜单遮挡时也必须让锚点失配。主循环目标为 25 Hz；OCR、求解和阻塞式按键会降低决策频率，看门狗独立运行。不要用 `read(copy=False)` 做控制判断，它是随写入变化的实时视图。
+
+## 离线标定
+
+以下命令只读本地配置和图片，不连接 PS5 或桥接。用原始 1280×720 SDR 彩色 PNG（解码为 8 位三通道 BGR），不要从预览图裁模板。示例在配置目录中运行，坐标仅作示范；输出 PNG 不覆盖已有文件。
+
+```sh
+pvz-ctl overlay frame.png grid.png --terrain day
+pvz-ctl crop frame.png active-hud.png --rect 20 62 16 12
+pvz-ctl crop pause-frame.png pause.png --rect 10 30 18 12
+# 先准备 day.json 草稿，例如 {"terrain":"day"}：
+pvz-ctl crop frame.png empty.png --cell 3 4 24 24 --offset 0 0 --profile day.json
+pvz-ctl overlay frame.png tuned.png --profile day.json
+# 按下节补齐单局配置和所有模板后：
+pvz-ctl validate day.json
+pvz-ctl validate day.json --frame frame.png
+pvz-ctl validate day.json --frame pause-frame.png
+```
+
+- `overlay` 标出 HUD、卡槽 S、小车搜索区 M、格心和行列号。它和格子裁图可选 `--terrain day|night|pool|fog|roof`（默认 day），或用 `--profile` 读取单局几何参数。可先调整 `hud`、`lawn`、`slots` 或 `deck`，无需锚点和模板。
+- `crop` 的 `--rect X Y W H` 从左上角零基像素裁取，返回的 JSON `spec` 用作 `anchor` 或 `ui` 的值；`--cell 行 列 宽 高` 从 1 开始计格，`--offset DX DY` 向右、向下为正，`spec` 用作格子标签的值。模板最小 3×3，格子模板须在全盘各格都不越界。指定 `--profile` 时路径相对配置目录，否则只给文件名。
+- `validate`（别名 `check-profile`）检查单局 JSON、几何、模板和看门狗配置，不接受 campaign。加 `--frame` 查看 `frame_check` 的 `anchor_active`、`matched_ui`、`layer_hits` 和唯一准星 `reticle`。**`valid: true` 不表示锚点命中**；应对比活动帧和暂停帧，确认前者命中、后者失配。
 
 ## 单局配置
 
