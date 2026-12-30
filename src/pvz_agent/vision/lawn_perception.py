@@ -92,6 +92,9 @@ class LawnCalibration:
     cursor_ring_px: int = 4
     cursor_min_ring_frac: float = 0.45
     cursor_max_interior_frac: float = 0.55
+    cursor_bracket_v_min: int = 150
+    cursor_bracket_min_corner_frac: float = 0.003
+    cursor_bracket_max_interior_frac: float = 0.25
 
     # HSV suns and coins.
     sun_hsv_low: tuple[int, int, int] = (20, 80, 180)
@@ -131,6 +134,7 @@ class LawnCalibration:
     mower_hsv_low_2: tuple[int, int, int] = (170, 110, 80)
     mower_hsv_high_2: tuple[int, int, int] = (180, 255, 255)
     mower_min_area: float = 150.0
+    mower_min_part_area: float = 10.0
 
 
 _BASE_COLS: tuple[float, ...] = (
@@ -384,7 +388,60 @@ class LawnPerception:
             if score > best_score:
                 best_score = score
                 best_cell = cell
-        return best_cell
+        if best_cell is not None:
+            return best_cell
+        return self._cursor_brackets(hsv)
+
+    def _cursor_brackets(self, hsv: np.ndarray) -> tuple[int, int] | None:
+        """Detect Replanted's 4-corner yellow bracket cursor inside a cell."""
+        cal = self.calibration
+        h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+        yellow = (
+            (h >= cal.cursor_yellow_h_low)
+            & (h <= cal.cursor_yellow_h_high)
+            & (s >= cal.cursor_yellow_s_min)
+            & (v >= cal.cursor_bracket_v_min)
+        )
+        half_w = cal.cell_width / 2.0
+        half_h = cal.cell_height / 2.0
+        best_cell: tuple[int, int] | None = None
+        best_score = 0
+        for row in range(1, self.rows + 1):
+            for col in range(1, self.cols + 1):
+                cx, cy = self.cell_center(row, col)
+                x0 = max(0, int(round(cx - half_w)))
+                x1 = min(FRAME_WIDTH, int(round(cx + half_w)))
+                y0 = max(0, int(round(cy - half_h)))
+                y1 = min(FRAME_HEIGHT, int(round(cy + half_h)))
+                patch = yellow[y0:y1, x0:x1]
+                ph, pw = patch.shape
+                if ph < 20 or pw < 20:
+                    continue
+                iy0, iy1 = ph // 4, (3 * ph) // 4
+                ix0, ix1 = pw // 4, (3 * pw) // 4
+                interior = patch[iy0:iy1, ix0:ix1]
+                if interior.size and float(interior.mean()) > cal.cursor_bracket_max_interior_frac:
+                    continue
+                ring = patch.copy()
+                ring[iy0:iy1, ix0:ix1] = False
+                mid_y, mid_x = ph // 2, pw // 2
+                corners = (
+                    int(ring[:mid_y, :mid_x].sum()),
+                    int(ring[:mid_y, mid_x:].sum()),
+                    int(ring[mid_y:, :mid_x].sum()),
+                    int(ring[mid_y:, mid_x:].sum()),
+                )
+                min_px = max(
+                    15, int(round(cal.cursor_bracket_min_corner_frac * ph * pw))
+                )
+                min_corner = min(corners)
+                if min_corner < min_px:
+                    continue
+                if best_cell is not None:
+                    return None  # Two plausible highlights: never guess a shovel target.
+                best_cell = (row, col)
+                best_score = min_corner
+        return best_cell if best_score > 0 else None
 
     # --------------------------------------------------------- sun / coins
     def _blob_centroids(
@@ -646,23 +703,24 @@ class LawnPerception:
         red |= hsv_mask(crop_hsv, cal.mower_hsv_low_2, cal.mower_hsv_high_2)
         mask = red.astype(np.uint8) * 255
         kernel3 = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel3)
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel3)
         contours, _ = cv2.findContours(
             mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
         )
-        best_area = 0.0
-        best_x: float | None = None
+        total_area = 0.0
+        weighted_x = 0.0
         for contour in contours:
             area = float(cv2.contourArea(contour))
-            if area < cal.mower_min_area or area <= best_area:
+            if area < cal.mower_min_part_area:
                 continue
             centroid = contour_centroid(contour)
             if centroid is None:
                 continue
-            best_area = area
-            best_x = float(centroid[0]) + roi.x
-        return best_x
+            total_area += area
+            weighted_x += area * (float(centroid[0]) + roi.x)
+        if total_area < cal.mower_min_area:
+            return None
+        return weighted_x / total_area
 
     def mowers(self, frame: np.ndarray) -> tuple[float | None, ...]:
         """Return each row's mower centre x, or ``None`` if it is missing."""
