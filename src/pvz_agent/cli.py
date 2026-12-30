@@ -81,6 +81,38 @@ def _dispatch(args: argparse.Namespace) -> Any:
         from pvz_agent.calibration import draw_overlay
 
         return draw_overlay(args.frame, args.output, terrain=args.terrain, profile=args.profile)
+    if command == "probe":
+        from pvz_agent.live import probe_bridge
+
+        return probe_bridge(
+            host=args.host,
+            port=args.port,
+            shm_path=args.shm,
+            timeout=args.timeout,
+        )
+    if command == "grab":
+        from pvz_agent.live import grab_frame
+
+        return grab_frame(
+            args.output,
+            shm_path=args.shm,
+            wait_seconds=args.wait_seconds,
+            allow_stale=args.allow_stale,
+            overwrite=args.overwrite,
+            inspect=args.inspect,
+        )
+    if command == "pulse":
+        from pvz_agent.live import pulse_button
+
+        return pulse_button(
+            args.button,
+            hold_ms=args.hold_ms,
+            after_ms=args.after_ms,
+            execute=args.execute,
+            host=args.host,
+            port=args.port,
+            timeout=args.timeout,
+        )
     if command in ("trophies", "list-trophies"):
         return Scheduler(_progress_store(args)).list_trophies(
             tier=args.tier, status=args.status
@@ -193,6 +225,108 @@ def build_parser() -> argparse.ArgumentParser:
     p_crop.add_argument("--offset", nargs=2, type=int, metavar=("DX", "DY"),
                         help="shift cell patch in pixels (default: 0 0)")
 
+    p_probe = sub.add_parser(
+        "probe",
+        help="probe pvz-bridge TCP ping and SHM header status without failing if one side is down",
+    )
+    p_probe.add_argument(
+        "--host",
+        default=None,
+        help="bridge TCP host (default: $PVZ_BRIDGE_HOST or 127.0.0.1)",
+    )
+    p_probe.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help="bridge TCP port (default: $PVZ_BRIDGE_PORT or 1718)",
+    )
+    p_probe.add_argument(
+        "--shm",
+        default=None,
+        help="shared-memory path (default: $PVZ_BRIDGE_SHM_PATH or /tmp/pvz_ps5_frame.shm)",
+    )
+    p_probe.add_argument(
+        "--timeout",
+        type=float,
+        default=2.0,
+        help="TCP probe timeout in seconds (default: 2.0)",
+    )
+
+    p_grab = sub.add_parser(
+        "grab",
+        help="grab a consistent 1280x720 SDR BGR frame from SHM and save as PNG",
+    )
+    p_grab.add_argument("output", help="output .png path (refuses overwrite unless --overwrite)")
+    p_grab.add_argument(
+        "--wait-seconds",
+        type=float,
+        default=2.0,
+        help="seconds to wait for a fresh connected frame (default: 2.0)",
+    )
+    p_grab.add_argument(
+        "--allow-stale",
+        action="store_true",
+        help="allow grabbing a disconnected, paused, or stale frame",
+    )
+    p_grab.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="overwrite output PNG if it already exists",
+    )
+    p_grab.add_argument(
+        "--inspect",
+        action="store_true",
+        help="include screen/HUD inspection summary in the JSON output",
+    )
+    p_grab.add_argument(
+        "--shm",
+        default=None,
+        help="shared-memory path (default: $PVZ_BRIDGE_SHM_PATH or /tmp/pvz_ps5_frame.shm)",
+    )
+
+    p_pulse = sub.add_parser(
+        "pulse",
+        help="send one atomic DualSense button pulse for timing calibration (dry-run unless --execute)",
+    )
+    p_pulse.add_argument(
+        "button",
+        help="DualSense button name (e.g. cross, circle, dpad_right, l1, r1, options)",
+    )
+    p_pulse.add_argument(
+        "--hold-ms",
+        type=int,
+        default=35,
+        help="button hold duration in ms (default: 35)",
+    )
+    p_pulse.add_argument(
+        "--after-ms",
+        type=int,
+        default=80,
+        help="post-release wait duration in ms (default: 80)",
+    )
+    p_pulse.add_argument(
+        "--execute",
+        action="store_true",
+        help="explicitly send the pulse via TCP bridge (default: dry-run)",
+    )
+    p_pulse.add_argument(
+        "--host",
+        default=None,
+        help="bridge TCP host (default: $PVZ_BRIDGE_HOST or 127.0.0.1)",
+    )
+    p_pulse.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help="bridge TCP port (default: $PVZ_BRIDGE_PORT or 1718)",
+    )
+    p_pulse.add_argument(
+        "--timeout",
+        type=float,
+        default=None,
+        help="TCP timeout in seconds (default: 3.0)",
+    )
+
     p_trophies = sub.add_parser(
         "trophies",
         aliases=["list-trophies"],
@@ -251,6 +385,9 @@ def build_parser() -> argparse.ArgumentParser:
         p_validate,
         p_crop,
         p_overlay,
+        p_probe,
+        p_grab,
+        p_pulse,
         p_trophies,
         p_status,
         p_next,
