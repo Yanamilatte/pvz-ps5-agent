@@ -1,0 +1,54 @@
+{
+  "_todo": [
+    "1. Capture 1280x720 SDR BGR frames on Day 1-1: active lawn, pause menu, and planted Potato Mine.",
+    "2. Run `pvz-ctl overlay <lawn.png> <overlay.png> --profile ~/.pvz_agent/profiles/t1_spudow.json` and tune `hud` + `lawn` coordinates until ROIs and grid centers match PS5 output.",
+    "3. Update `slots` and `deck` to match your exact 1-based seed tray order (must include 'potato_mine').",
+    "4. Crop `anchor` (gameplay HUD ornament occluded on pause) and `ui['screen:level']` via `pvz-ctl crop --rect`, and crop `patches.plant.potato_mine` + `patches.plant.empty` via `pvz-ctl crop --cell ROW COL W H --offset 0 0 --profile ...`.",
+    "5. Optional: add `ui['screen:victory']` and/or `ui['trophy:spudow']`, or delete `screen:level` from `ui` to use ScreenClassifier OCR fallback.",
+    "6. Verify `pvz-ctl validate ~/.pvz_agent/profiles/t1_spudow.json --frame <lawn.png>` (anchor_active=true) and `--frame <pause.png>` (anchor_active=false) before dry-run."
+  ],
+  "macro": "t1_spudow",
+  "terrain": "day",
+  "lang": "zh_CN",
+  "slots": 6,
+  "deck": [
+    "peashooter",
+    "sunflower",
+    "cherry_bomb",
+    "wall_nut",
+    "potato_mine",
+    "snow_pea"
+  ],
+  "tolerance": 12,
+  "settle_ms": 350,
+  "watchdog": "off",
+  "hud": {
+    "sun_roi": [20, 12, 150, 48],
+    "coin_roi": [1090, 12, 170, 46],
+    "slot_origin": [270, 14],
+    "slot_size": [66, 86],
+    "slot_gap": 6,
+    "wave_roi": [920, 676, 300, 18]
+  },
+  "lawn": {
+    "col_centers": [180.0, 292.0, 404.0, 516.0, 628.0, 740.0, 852.0, 964.0, 1076.0],
+    "row_centers": [175.0, 275.0, 375.0, 475.0, 575.0],
+    "cell_width": 104.0,
+    "cell_height": 86.0
+  },
+  "anchor": [20, 62, "../templates/TODO_t1_spudow_anchor.png"],
+  "ui": {
+    "screen:level": [0, 0, "../templates/TODO_t1_screen_level.png"]
+  },
+  "patches": {
+    "plant": {
+      "potato_mine": ["../templates/TODO_t1_potato_mine.png", 0, 0],
+      "empty": ["../templates/TODO_t1_empty.png", 0, 0]
+    }
+  },
+  "params": {
+    "row": 3,
+    "poll_interval": 0.05,
+    "sweep_duration_ms": 120
+  }
+}

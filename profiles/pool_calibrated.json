@@ -1,0 +1,83 @@
+{
+  "terrain": "pool",
+  "lang": "zh_CN",
+  "slots": 7,
+  "deck": [
+    "peashooter",
+    "cherry_bomb",
+    "wall_nut",
+    "puff_shroom",
+    "sun_shroom",
+    "fume_shroom",
+    "snow_pea"
+  ],
+  "tolerance": 12,
+  "settle_ms": 350,
+  "watchdog": "off",
+  "hud": {
+    "sun_roi": [
+      14,
+      85,
+      74,
+      26
+    ],
+    "coin_roi": [
+      1090,
+      12,
+      170,
+      46
+    ],
+    "slot_origin": [
+      116,
+      22
+    ],
+    "slot_size": [
+      59,
+      83
+    ],
+    "slot_gap": 10,
+    "wave_roi": [
+      920,
+      676,
+      300,
+      18
+    ]
+  },
+  "lawn": {
+    "col_centers": [
+      336,
+      409,
+      482,
+      554,
+      627,
+      700,
+      772,
+      845,
+      918
+    ],
+    "row_centers": [
+      237,
+      318,
+      399,
+      480,
+      560,
+      640
+    ],
+    "cell_width": 73,
+    "cell_height": 92
+  },
+  "anchor": [
+    628,
+    26,
+    "../templates/pool_7slot_anchor.png"
+  ],
+  "patches": {
+    "plant": {
+      "empty": [
+        "../templates/day_empty_dark.png",
+        0,
+        0
+      ]
+    }
+  }
+}
