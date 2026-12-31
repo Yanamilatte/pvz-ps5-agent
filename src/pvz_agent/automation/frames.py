@@ -64,7 +64,7 @@ class GuardedController(TcpClient):
         if frame is None or not current(frame) or player._stop_requested:
             raise ObservationExpired("expired observation")
         if not player._input_allowed(frame):
-            raise RuntimeError("inactive screen")
+            raise ObservationExpired("inactive screen")
         self.sent_seq = frame.seq
 
     def pulse(self, *args, **kwargs):
