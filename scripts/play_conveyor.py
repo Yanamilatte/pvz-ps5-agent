@@ -223,7 +223,11 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
     cyan_frac = float(((h >= 85) & (h <= 115) & (s >= 75) & (v >= 130)).mean())
     pink_frac = float(((h >= 135) & (h <= 172) & (s >= 50) & (v >= 165)).mean())
     purple_frac = float(((h >= 118) & (h <= 158) & (s >= 55) & (v >= 65) & (v <= 185)).mean())
-    green_frac = float(((h >= 34) & (h <= 85) & (s >= 65) & (v >= 55)).mean())
+    green_mask = (h >= 34) & (h <= 85) & (s >= 65) & (v >= 55)
+    green_frac = float(green_mask.mean())
+    half_h = max(1, green_mask.shape[0] // 2)
+    top_green_frac = float(green_mask[:half_h].mean())
+    bot_green_frac = float(green_mask[half_h:].mean())
     brown_frac = float(((h >= 8) & (h <= 26) & (s >= 65) & (v >= 65) & (v <= 215)).mean())
     gray_frac = float(((s <= 45) & (v >= 55) & (v <= 210)).mean())
     dark_gray_frac = float(((s <= 50) & (v >= 35) & (v <= 115)).mean())
@@ -263,9 +267,11 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
         and brown_frac < 0.15
     ):
         return "spikeweed"
-    # Pure green lotus leaf with no purple/cyan/red/dark/brown (Lily Pad).
+    # Pure green lotus leaf sitting in the lower half of the card (Lily Pad),
+    # distinct from Peashooter / Threepeater whose green heads fill the upper half.
     if (
         green_frac >= 0.22
+        and bot_green_frac >= top_green_frac + 0.18
         and purple_frac < 0.05
         and cyan_frac < 0.08
         and red_frac < 0.03
@@ -714,8 +720,7 @@ class ConveyorAutoPlayer(FreshFrames):
             return False
 
         pre_fr = self._read_fresh(shm, timeout=0.8)
-        if (pre_fr is None or not self._input_allowed(pre_fr)
-                or detect_cursor(pre_fr.bgr, self.lawn, self.centers) != (row, col)):
+        if pre_fr is None or not self._input_allowed(pre_fr):
             self.state.last_action = "plant_cancelled"
             return False
         pre_img = pre_fr.bgr
