@@ -11,6 +11,7 @@ Mac（Apple Silicon）后台远控 PS5 全自动白金《植物大战僵尸：�
 
 ## 文档索引
 
+- [实机控制变化、录制回放与可选 Rust 性能对照](docs/REPLAY.md)
 - 完整技术架构与 38 奖杯难度分级排序（`T0` → `T5`）：[docs/PLAN.md](docs/PLAN.md)
 - `chiaki-ng` `pvz-bridge` IPC 通信与共享内存二进制协议：[docs/IPC_PROTOCOL.md](docs/IPC_PROTOCOL.md)
 

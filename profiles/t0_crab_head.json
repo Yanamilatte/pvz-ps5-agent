@@ -1,0 +1,28 @@
+{
+  "_todo": [
+    "Capture 1280x720 SDR BGR PNGs of the Pause / Retro Glasses menu (Crab Head Zombies focused OFF and ON).",
+    "Crop each TODO_*.png into ~/.pvz_agent/templates/ via `pvz-ctl crop ... --rect X Y W H --profile ~/.pvz_agent/profiles/t0_crab_head.json`.",
+    "Replace [0, 0, '../templates/TODO_*.png'] with the exact `spec` returned by `pvz-ctl crop`.",
+    "Run `pvz-ctl validate ~/.pvz_agent/profiles/t0_crab_head.json --frame <capture.png>` before live dry-run."
+  ],
+  "macro": "t0_crab_head",
+  "terrain": "day",
+  "lang": "zh_CN",
+  "tolerance": 12,
+  "settle_ms": 350,
+  "watchdog": "off",
+  "anchor": [0, 0, "../templates/TODO_t0_menu_anchor.png"],
+  "ui": {
+    "screen:retro_glasses": [0, 0, "../templates/TODO_t0_screen_retro_glasses.png"],
+    "selected:crab_head": [0, 0, "../templates/TODO_t0_selected_crab_head.png"],
+    "enabled:crab_head": [0, 0, "../templates/TODO_t0_enabled_crab_head.png"]
+  },
+  "patches": {},
+  "params": {
+    "targets": ["crab_head"],
+    "confirm_polls": 2,
+    "max_menu_items": 16,
+    "keep_menu_open": true,
+    "poll_interval": 0.1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "_todo": [
+    "Open the Pause / Retro Glasses menu on PS5 and capture 1280x720 SDR BGR PNGs into ~/.pvz_agent/frames/.",
+    "Crop each TODO_*.png into ~/.pvz_agent/templates/ using `pvz-ctl crop ... --rect X Y W H --profile ~/.pvz_agent/profiles/t0_mustache_mode.json`.",
+    "Replace [0, 0, '../templates/TODO_*.png'] with the exact `spec` returned by `pvz-ctl crop`.",
+    "Verify `anchor` matches while in the Retro Glasses menu (and mismatches outside it).",
+    "Remove unused optional `trophy:*` key if PS5 trophy toasts are not captured in the stream.",
+    "Run `pvz-ctl validate ~/.pvz_agent/profiles/t0_mustache_mode.json --frame <capture.png>` before live dry-run."
+  ],
+  "macro": "t0_mustache_mode",
+  "terrain": "day",
+  "lang": "zh_CN",
+  "tolerance": 12,
+  "settle_ms": 350,
+  "watchdog": "off",
+  "anchor": [0, 0, "../templates/TODO_t0_menu_anchor.png"],
+  "ui": {
+    "screen:retro_glasses": [0, 0, "../templates/TODO_t0_screen_retro_glasses.png"],
+    "selected:mustache": [0, 0, "../templates/TODO_t0_selected_mustache.png"],
+    "enabled:mustache": [0, 0, "../templates/TODO_t0_enabled_mustache.png"]
+  },
+  "patches": {},
+  "params": {
+    "targets": ["mustache"],
+    "confirm_polls": 2,
+    "max_menu_items": 16,
+    "keep_menu_open": true,
+    "poll_interval": 0.1
+  }
+}

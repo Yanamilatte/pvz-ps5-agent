@@ -1,0 +1,33 @@
+{
+  "_todo": [
+    "Combined T0 profile to enable all three retro-glasses easter eggs in one pass.",
+    "Start inside the Pause / Retro Glasses menu so `anchor` stays active throughout toggling.",
+    "Crop each TODO_*.png into ~/.pvz_agent/templates/ via `pvz-ctl crop ... --rect X Y W H --profile ~/.pvz_agent/profiles/t0_easter_eggs.json`.",
+    "Replace [0, 0, '../templates/TODO_*.png'] with the exact `spec` values returned by `pvz-ctl crop`.",
+    "Run `pvz-ctl validate ~/.pvz_agent/profiles/t0_easter_eggs.json --frame <capture.png>` before live dry-run."
+  ],
+  "macro": "t0_easter_eggs",
+  "terrain": "day",
+  "lang": "zh_CN",
+  "tolerance": 12,
+  "settle_ms": 350,
+  "watchdog": "off",
+  "anchor": [0, 0, "../templates/TODO_t0_menu_anchor.png"],
+  "ui": {
+    "screen:retro_glasses": [0, 0, "../templates/TODO_t0_screen_retro_glasses.png"],
+    "selected:mustache": [0, 0, "../templates/TODO_t0_selected_mustache.png"],
+    "selected:retro_zombies": [0, 0, "../templates/TODO_t0_selected_retro_zombies.png"],
+    "selected:crab_head": [0, 0, "../templates/TODO_t0_selected_crab_head.png"],
+    "enabled:mustache": [0, 0, "../templates/TODO_t0_enabled_mustache.png"],
+    "enabled:retro_zombies": [0, 0, "../templates/TODO_t0_enabled_retro_zombies.png"],
+    "enabled:crab_head": [0, 0, "../templates/TODO_t0_enabled_crab_head.png"]
+  },
+  "patches": {},
+  "params": {
+    "targets": ["mustache", "retro_zombies", "crab_head"],
+    "confirm_polls": 2,
+    "max_menu_items": 16,
+    "keep_menu_open": true,
+    "poll_interval": 0.1
+  }
+}
