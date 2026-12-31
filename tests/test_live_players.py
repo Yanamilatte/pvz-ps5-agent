@@ -168,3 +168,95 @@ def test_start_level_dry_run_has_no_tcp_or_output(monkeypatch, tmp_path):
     out = tmp_path / "ref.png"
     assert start_level.main([str(out), str(profile)]) == 0
     assert not out.exists()
+
+
+def test_missed_slot_does_not_reverse_l1(monkeypatch):
+    p = player(pool.PoolAutoPlayer)
+    del p.select_slot
+    p.hud_cal = SimpleNamespace(slot_count=7)
+    p._read_fresh = Mock(side_effect=[frame(2), frame(4), frame(6)])
+    monkeypatch.setattr(actions, "detect_selected_slot", Mock(side_effect=[3, None, 1]))
+    tcp = Mock()
+    assert p.select_slot(None, tcp, 1)
+    assert [call.args[0] for call in tcp.pulse.call_args_list] == [["l1"], ["l1"]]
+
+
+def test_pool_reobserves_after_plant():
+    p = player(pool.PoolAutoPlayer)
+    p.choose_action = Mock(return_value=("lily_pad", 3, 3))
+    p.plant = Mock(return_value=True)
+    p.collect_sun_orbs = Mock()
+    p.sweep_sun = Mock()
+    p.no_zombie_since = None
+    obs = pool.Observation((1, 1), [], {3: True}, {3: 8}, [(5, 2)], 0.1)
+    p._tick(frame(2), None, None, 1, 1, obs)
+    p.plant.assert_called_once()
+    p.collect_sun_orbs.assert_not_called()
+    p.sweep_sun.assert_not_called()
+
+
+def test_pool_still_collects_sun_when_plant_fails_or_non_lily():
+    p = player(pool.PoolAutoPlayer)
+    p.choose_action = Mock(return_value=("peashooter", 1, 2))
+    p.plant = Mock(return_value=False)
+    p.collect_sun_orbs = Mock(return_value=1)
+    p.sweep_sun = Mock()
+    p.no_zombie_since = None
+    obs = pool.Observation((1, 1), [], {1: True}, {1: 8}, [(5, 2), (2, 7)], 0.1)
+    p._tick(frame(2), None, None, 1, 1, obs)
+    p.plant.assert_called_once()
+    p.collect_sun_orbs.assert_called_once_with(None, None, [(5, 2)], 1)
+
+
+def test_move_cursor_uses_two_step_burst(monkeypatch):
+    p = player(day.DayAutoPlayer)
+    del p.move_cursor
+    p._read_fresh = Mock(side_effect=[frame(2), frame(6)])
+    monkeypatch.setattr(actions, "detect_cursor", Mock(side_effect=[(1, 1), (1, 3)]))
+    monkeypatch.setattr(actions.time, "sleep", lambda _s: None)
+    tcp = Mock()
+    assert p.move_cursor(None, tcp, 1, 3)
+    assert [call.args[0] for call in tcp.pulse.call_args_list] == [
+        ["dpad_right"],
+        ["dpad_right"],
+    ]
+
+
+def test_failed_orb_or_expired_sweep_does_not_cooldown_sweep():
+    from pvz_agent.automation.frames import ObservationExpired
+
+    p = player(day.DayAutoPlayer)
+    p.move_cursor = Mock(return_value=False)
+    assert p.collect_sun_orbs(None, Mock(), [(2, 3)], now=10.0) == 0
+    assert p.state.last_sweep_ts == 0.0
+
+    tcp = Mock()
+    tcp.sweep_stick.side_effect = ObservationExpired("expired")
+    with pytest.raises(ObservationExpired):
+        p.sweep_sun(tcp, now=10.0)
+    assert p.state.last_sweep_ts == 0.0
+
+
+def test_pool_does_not_ignore_distant_unprotected_water():
+    p = player(pool.PoolAutoPlayer)
+    p.land_rows = (1, 2, 5, 6)
+    p.clock = lambda: 1
+    p.slot_of = {"sunflower": 1, "lily_pad": 2, "peashooter": 3}
+    p._is_ready = lambda frame, name: name in p.slot_of
+    assert p.choose_action(p.ref_empty, {3: True}, {3: 9}) == ("lily_pad", 3, 3)
+
+
+def test_expired_sweep_rejected_before_new_decision(monkeypatch):
+    from pvz_agent.automation.frames import ObservationExpired
+    p = player(pool.PoolAutoPlayer)
+    p.host = p.port = None
+    p._observation = frame(2, age=600_000)
+    sweep = Mock()
+    monkeypatch.setattr(TcpClient, "sweep_stick", sweep)
+    with p._controller(None) as tcp:
+        with pytest.raises(ObservationExpired):
+            tcp.sweep_stick(1, 2, duration_ms=100)
+        sweep.assert_not_called()
+        p._observation = frame(4)
+        tcp.sweep_stick(1, 2, duration_ms=100)
+    sweep.assert_called_once()

@@ -8,6 +8,7 @@ from pvz_agent.automation.perception import (
     detect_wave_progress,
     detect_zombies,
 )
+from pvz_agent.vision.common import to_hsv
 
 
 @dataclass(frozen=True)
@@ -22,9 +23,10 @@ class Observation:
 
 def observe(frame, ref_empty, lawn, centers, planted):
     """Pure shared observation path for live play and offline replay."""
-    cursor = detect_cursor(frame, lawn, centers)
+    hsv = to_hsv(frame)
+    cursor = detect_cursor(frame, lawn, centers, hsv=hsv)
     threatened, earliest = detect_zombies(
-        frame, ref_empty, lawn, centers, planted, cursor_cell=cursor
+        frame, ref_empty, lawn, centers, planted, cursor_cell=cursor, hsv=hsv
     )
-    return Observation(cursor, detect_mowers(frame, lawn), threatened, earliest,
+    return Observation(cursor, detect_mowers(frame, lawn, hsv=hsv), threatened, earliest,
                        detect_sun_orbs(frame, centers), detect_wave_progress(frame))

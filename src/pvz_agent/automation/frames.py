@@ -11,6 +11,10 @@ def current(frame: Frame) -> bool:
     return frame.stream_connected and not frame.paused_or_stale and 0 <= age <= 500_000
 
 
+class ObservationExpired(RuntimeError):
+    """Abandon this decision; a future tick must recompute it from scratch."""
+
+
 class FreshFrames:
     """One instance per live session; never reuse an observation across reads."""
 
@@ -58,7 +62,7 @@ class GuardedController(TcpClient):
         if self.sent_seq == frame.seq:
             frame = player._read_fresh(self.shm, timeout=0.5)
         if frame is None or not current(frame) or player._stop_requested:
-            raise RuntimeError("expired observation")
+            raise ObservationExpired("expired observation")
         if not player._input_allowed(frame):
             raise RuntimeError("inactive screen")
         self.sent_seq = frame.seq

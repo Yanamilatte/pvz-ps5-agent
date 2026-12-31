@@ -62,28 +62,45 @@ class LawnActions:
                     self.state.orb_visit_counts.get((r, c), 0) + 1
                 )
                 time.sleep(0.08)
-        self.state.last_sweep_ts = now
-        self.state.last_action = f"collect_sun:{active_orbs}"
+        if collected > 0:
+            self.state.last_sweep_ts = now
+            self.state.last_action = f"collect_sun:{active_orbs}"
         return collected
 
-    def sweep_sun(self, tcp: TcpClient, now: float) -> None:
-        """Lightweight fallback left-stick sweep every 12s when no sun orbs are detected."""
+    def sweep_sun(
+        self,
+        tcp: TcpClient,
+        now: float,
+        *,
+        shm: ShmReader | None = None,
+    ) -> None:
+        """Lightweight fallback left-stick sweep when no sun orbs are collected."""
         if not self.execute:
             return
         if now - self.state.last_sweep_ts < SUN_SWEEP_FALLBACK_INTERVAL:
             return
-        self.state.last_sweep_ts = now
+        if shm is not None:
+            fr = self._read_fresh(shm, timeout=0.5)
+            if fr is None or not self._input_allowed(fr):
+                return
         # Execute two short legs per cycle so we sweep efficiently without stalling defense.
+        # Only update last_sweep_ts once at least one sweep leg actually executes so an
+        # expired observation never puts fallback sweeping on cooldown.
+        swept = False
         for _ in range(2):
             lx, ly, dur = SWEEP_PATTERN[self.state.sweep_idx % len(SWEEP_PATTERN)]
-            self.state.sweep_idx += 1
             tcp.sweep_stick(lx, ly, duration_ms=dur)
+            self.state.sweep_idx += 1
+            swept = True
             time.sleep(0.03)
-        self.state.last_action = "sweep_sun_fallback"
+        if swept:
+            self.state.last_sweep_ts = now
+            self.state.last_action = "sweep_sun_fallback"
 
     def select_slot(self, shm: ShmReader, tcp: TcpClient, target_slot: int) -> bool:
         """Cycle L1/R1 until ``detect_selected_slot(img, hud_cal) == target_slot`` (max 8 attempts)."""
         n = self.hud_cal.slot_count
+        btn = "r1"
         for _ in range(8):
             fr = self._read_fresh(shm, timeout=1.0)
             if fr is None:
@@ -95,14 +112,12 @@ class LawnActions:
                 return True
             if not self.execute:
                 return False
-            if cur is None:
-                btn = "r1"
-            else:
+            # A transient missing highlight must not reverse an L1 traversal.
+            if cur is not None:
                 right_steps = (target_slot - cur) % n
                 left_steps = (cur - target_slot) % n
                 btn = "r1" if right_steps <= left_steps else "l1"
-            tcp.pulse([btn], hold_ms=55, after_ms=180)
-            time.sleep(0.06)
+            tcp.pulse([btn], hold_ms=55, after_ms=165)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_selected_slot(fr.bgr, self.hud_cal) == target_slot
 
@@ -143,9 +158,12 @@ class LawnActions:
             dc = target_col - c
             if abs(dr) >= abs(dc) and dr != 0:
                 btn = "dpad_down" if dr > 0 else "dpad_up"
+                steps = min(2, abs(dr))
             else:
                 btn = "dpad_right" if dc > 0 else "dpad_left"
-            tcp.pulse([btn], hold_ms=45, after_ms=85)
+                steps = min(2, abs(dc))
+            for _ in range(steps):
+                tcp.pulse([btn], hold_ms=45, after_ms=85)
             time.sleep(0.03)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_cursor(fr.bgr, self.lawn, self.centers) == (

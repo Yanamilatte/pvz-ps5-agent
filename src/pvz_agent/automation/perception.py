@@ -12,6 +12,7 @@ from typing import Any
 
 # Anchor and vision thresholds calibrated on real 1280x720 SDR PS5 captures.
 ANCHOR_RMSE_MAX = 38.0
+ANCHOR_RMSE_ACTION_MAX = 65.0
 ANCHOR_LOST_SECONDS = 3.0
 
 # Yellow corner-bracket `[ ]` cursor HSV signature (covers both dimmed pause
@@ -115,6 +116,8 @@ def detect_cursor(
     frame: np.ndarray,
     lawn: LawnPerception,
     centers: dict[tuple[int, int], tuple[int, int]],
+    *,
+    hsv: np.ndarray | None = None,
 ) -> tuple[int, int] | None:
     """Detect the active yellow corner-bracket ``[ ]`` grid cursor cell ``(row, col)``.
 
@@ -122,7 +125,8 @@ def detect_cursor(
     yellow bracket signature, or ``None`` if the cursor is hidden/not visible.
     """
     validate_frame(frame)
-    hsv = to_hsv(frame)
+    if hsv is None:
+        hsv = to_hsv(frame)
     h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
     ymask = (
         (h >= CURSOR_H_LOW)
@@ -171,10 +175,16 @@ def detect_cursor(
     return best_cell
 
 
-def detect_mowers(frame: np.ndarray, lawn: LawnPerception) -> list[bool]:
+def detect_mowers(
+    frame: np.ndarray,
+    lawn: LawnPerception,
+    *,
+    hsv: np.ndarray | None = None,
+) -> list[bool]:
     """Return a list of booleans indicating whether each row's lawn mower is present."""
     validate_frame(frame)
-    hsv = to_hsv(frame)
+    if hsv is None:
+        hsv = to_hsv(frame)
     present: list[bool] = []
     for row in range(1, lawn.rows + 1):
         roi = lawn.mower_roi(row).clamp()
@@ -424,6 +434,7 @@ def detect_zombies(
     *,
     min_col: int = 2,
     cursor_cell: tuple[int, int] | None = None,
+    hsv: np.ndarray | None = None,
 ) -> tuple[dict[int, bool], dict[int, int | None]]:
     """Detect zombie presence per row by diffing cols ``min_col..9`` against ``ref_empty``.
 
@@ -433,7 +444,7 @@ def detect_zombies(
     validate_frame(frame)
     validate_frame(ref_empty)
 
-    fg = foreground(frame, ref_empty, to_hsv(frame), ZOMBIE_DIFF_THRESH)
+    fg = foreground(frame, ref_empty, to_hsv(frame) if hsv is None else hsv, ZOMBIE_DIFF_THRESH)
 
     cw = int(round(lawn.calibration.cell_width))
     ch = int(round(lawn.calibration.cell_height))

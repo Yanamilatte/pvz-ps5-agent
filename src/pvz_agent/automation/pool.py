@@ -330,23 +330,32 @@ class PoolAutoPlayer(PoolStrategy, DayAutoPlayer):
 
         # 1. Execute ready plant action first so sun orbs never starve defense.
         action = self.choose_action(fr.bgr, row_has_zombie, earliest_col)
-        plant_note = ""
+        planted_ok = False
         if action is not None:
             plant_name, r, c = action
-            self.plant(shm, tcp, fr.bgr, plant_name, r, c)
-            plant_note = self.state.last_action
+            planted_ok = self.plant(shm, tcp, fr.bgr, plant_name, r, c)
+            # After laying a lily pad, reobserve immediately so the follow-up
+            # attacker is placed on it before chasing sun orbs.
+            if planted_ok and plant_name == "lily_pad":
+                if now - self.state.last_status_ts >= 5.0:
+                    self.state.last_status_ts = now
+                    self._emit_status(elapsed, mowers, earliest_col, orbs)
+                return
 
-        # 2. Pick up at most 2 nearby sun orbs (col <= 5) via D-pad so we
-        #    never stall 6s chasing falling sky suns on cols 6..9; let fast
-        #    left-stick sweep_sun scoop far-right sky suns whenever present.
-        near_orbs = [o for o in orbs if o[1] <= 5]
-        far_orbs = [o for o in orbs if o[1] > 5]
-        if near_orbs:
-            self.collect_sun_orbs(shm, tcp, near_orbs[:2], now)
-        elif (far_orbs or action is None) and self.mode != "fog":
-            self.sweep_sun(tcp, now)
-        if plant_note and not plant_note.startswith("plant:"):
-            self.state.last_action = f"{plant_note} | {self.state.last_action}"
+        # 2. Pick up up to 2 nearby sun orbs (col <= 5) via D-pad, sorted by
+        #    distance to current cursor, and let fast left-stick sweep_sun scoop
+        #    far-right sky suns (cols 6..9) or act as fallback when idle/collection fails.
+        near = [cell for cell in orbs if cell[1] <= 5]
+        far = [cell for cell in orbs if cell[1] > 5]
+        if near:
+            if obs.cursor:
+                r, c = obs.cursor
+                near.sort(key=lambda cell: abs(cell[0] - r) + abs(cell[1] - c))
+            collected = self.collect_sun_orbs(shm, tcp, near[:2], now)
+            if collected == 0 and self.mode != "fog":
+                self.sweep_sun(tcp, now, shm=shm)
+        elif (far or not planted_ok) and self.mode != "fog":
+            self.sweep_sun(tcp, now, shm=shm)
 
         if now - self.state.last_status_ts >= 5.0:
             self.state.last_status_ts = now

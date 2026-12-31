@@ -9,10 +9,11 @@ import time
 from pathlib import Path
 from pvz_agent.automation.actions import LawnActions
 from pvz_agent.automation.day_strategy import DayStrategy
-from pvz_agent.automation.frames import FreshFrames
+from pvz_agent.automation.frames import FreshFrames, ObservationExpired, current
 from pvz_agent.automation.observation import Observation, observe
 from pvz_agent.automation.perception import (
     ANCHOR_LOST_SECONDS,
+    ANCHOR_RMSE_ACTION_MAX,
     ANCHOR_RMSE_MAX,
     PLANT_GONE_DIFF_FRAC,
     REWARD_CLICK_COOLDOWN_S,
@@ -141,7 +142,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return plant.cost if plant is not None else 100
 
     def _input_allowed(self, frame: Frame) -> bool:
-        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_MAX
+        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX
 
     def _read_sun(self, frame: np.ndarray) -> int:
         raw_val = read_sun(frame, self.classifier._get_engine())
@@ -320,9 +321,11 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
 
         # 2. Then pick up up to 2 detected sun orbs (or occasional fallback sweep).
         if orbs:
-            self.collect_sun_orbs(shm, tcp, orbs[:2], now)
+            collected = self.collect_sun_orbs(shm, tcp, orbs[:2], now)
+            if collected == 0 and action is None:
+                self.sweep_sun(tcp, now, shm=shm)
         elif action is None:
-            self.sweep_sun(tcp, now)
+            self.sweep_sun(tcp, now, shm=shm)
 
         if now - self.state.last_status_ts >= 5.0:
             self.state.last_status_ts = now
@@ -342,6 +345,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
 
         start = time.monotonic()
         stop_reason = "timeout"
+        expired_ticks = 0
         stop_detail = ""
         saved_stop_frame: str | None = None
 
@@ -385,16 +389,26 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
 
                     # Active lawn frame: update perceptions (throttle slow OCR to every 3.5s).
                     self._check_trophy_popup(fr.bgr, now)
-                    if (
-                        not self.state.sun_initialized
-                        or now - self.state.last_sun_ocr_ts >= SUN_OCR_INTERVAL
-                    ):
+                    interval = SUN_OCR_INTERVAL if self.state.sun_initialized else 0.5
+                    if now - self.state.last_sun_ocr_ts >= interval:
                         self._read_sun(fr.bgr)
-                        self.state.last_sun_ocr_ts = now
+                        self.state.last_sun_ocr_ts = time.monotonic()
+                    # OCR can take longer than the bridge freshness budget; refresh
+                    # the frame instead of throwing away the entire tick.
+                    if not current(fr):
+                        fr = self._read_fresh(shm, timeout=0.5)
+                        if fr is None or not self._input_allowed(fr):
+                            expired_ticks += 1
+                            continue
+                        now = time.monotonic()
                     self._reconcile_planted(fr.bgr, now)
                     obs = observe(fr.bgr, self.ref_empty, self.lawn, self.centers,
                                   self.state.planted)
-                    self._tick(fr, shm, tcp, now, elapsed, obs)
+                    try:
+                        self._tick(fr, shm, tcp, now, elapsed, obs)
+                    except ObservationExpired:
+                        expired_ticks += 1
+                        continue
 
                     if not self.execute:
                         # Single clean dry-run observation cycle unless user wants full watch.
@@ -428,6 +442,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
             "actions": self.state.actions,
             "trophies": self.state.trophies,
             "stop_screenshot": saved_stop_frame,
+            "expired_ticks": expired_ticks,
         }
         summary.update(self._summary_fields())
         print(json.dumps(summary, ensure_ascii=False), flush=True)

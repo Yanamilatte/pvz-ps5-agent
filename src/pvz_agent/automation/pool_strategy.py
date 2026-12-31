@@ -245,7 +245,7 @@ class PoolStrategy:
         for r in ordered_threats:
             if not self._row_plants(r, atk_set | {"potato_mine"}):
                 ec = earliest_col[r] or 9
-                if len(sunflowers) < 4 and ec >= 8:
+                if r in self.land_rows and len(sunflowers) < 4 and ec >= 8:
                     continue
                 if (
                     r in self.land_rows
