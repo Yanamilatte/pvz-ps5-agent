@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 from pvz_agent.calibration import load_frame_720p, profile_geometry
-from pvz_agent.automation.frames import FreshFrames
+from pvz_agent.automation.frames import FreshFrames, ObservationExpired
 from pvz_agent.transport.shm_reader import Frame, ShmReader
 from pvz_agent.transport.tcp_client import TcpClient
 from pvz_agent.vision import LawnPerception
@@ -38,6 +38,7 @@ from pvz_agent.automation.day import (
 )
 from pvz_agent.automation.perception import (
     ANCHOR_LOST_SECONDS,
+    ANCHOR_RMSE_ACTION_MAX,
     ANCHOR_RMSE_MAX,
     PLANT_GONE_DIFF_FRAC,
     PLANT_VERIFY_DIFF_RISE,
@@ -502,7 +503,7 @@ class ConveyorAutoPlayer(FreshFrames):
 
     # -------------------------------------------------------------- helpers
     def _input_allowed(self, frame: Frame) -> bool:
-        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_MAX
+        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
         DayAutoPlayer._check_trophy_popup(self, frame, now)  # type: ignore[arg-type]
@@ -648,22 +649,23 @@ class ConveyorAutoPlayer(FreshFrames):
                 return False
             if cur is None:
                 woke_attempts += 1
-                if woke_attempts > 4:
+                if woke_attempts > 10:
                     return False
-                wake_btn = "dpad_right" if woke_attempts % 2 == 1 else "dpad_left"
-                tcp.pulse([wake_btn], hold_ms=40, after_ms=75)
+                wake_btn = "dpad_left" if woke_attempts <= 6 else "dpad_up"
+                tcp.pulse([wake_btn], hold_ms=55, after_ms=100)
                 time.sleep(0.04)
                 continue
             r, c = cur
-            if r < target_row:
-                btn = "dpad_down"
-            elif r > target_row:
-                btn = "dpad_up"
-            elif c < target_col:
-                btn = "dpad_right"
+            dr = target_row - r
+            dc = target_col - c
+            if abs(dr) >= abs(dc) and dr != 0:
+                btn = "dpad_down" if dr > 0 else "dpad_up"
+                steps = min(2, abs(dr))
             else:
-                btn = "dpad_left"
-            tcp.pulse([btn], hold_ms=45, after_ms=85)
+                btn = "dpad_right" if dc > 0 else "dpad_left"
+                steps = min(2, abs(dc))
+            for _ in range(steps):
+                tcp.pulse([btn], hold_ms=45, after_ms=85)
             time.sleep(0.025)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_cursor(fr.bgr, self.lawn, self.centers) == (
@@ -863,49 +865,52 @@ class ConveyorAutoPlayer(FreshFrames):
                         fr.bgr, self.centers, self.lawn
                     )
 
-                    reward_cell = self._update_reward_candidate(
-                        fr.bgr, row_has_zombie, tick_start
-                    )
-                    if reward_cell is not None:
-                        self.collect_reward(shm, tcp, reward_cell)
-                    else:
-                        active_blocked = {
-                            c for c, until in list(self.state.blocked_cells.items())
-                            if tick_start < until
-                        }
-                        card_type = detect_conveyor_card_type(fr.bgr)
-                        if card_type == "grave_buster" and self.execute:
-                            # Cycle past Grave Buster on conveyor so we don't stall on grass tiles.
-                            tcp.pulse(["r1"], hold_ms=45, after_ms=140)
-                            self.state.last_action = "skip_grave_buster"
+                    try:
+                        reward_cell = self._update_reward_candidate(
+                            fr.bgr, row_has_zombie, tick_start
+                        )
+                        if reward_cell is not None:
+                            self.collect_reward(shm, tcp, reward_cell)
                         else:
-                            target = choose_target_cell(
-                                self.lawn.rows,
-                                self.state.planted,
-                                row_has_zombie,
-                                earliest_col,
-                                last_row=self.state.last_row,
-                                blocked=active_blocked,
-                                card_type=card_type,
-                                water_rows=self.lawn.water_rows,
-                                lily_pads=self.state.lily_pads,
-                            )
-                            if target is not None:
-                                self.plant_conveyor(
-                                    shm,
-                                    tcp,
-                                    fr.bgr,
-                                    target[0],
-                                    target[1],
-                                    card_type=card_type,
-                                )
-                            elif (
-                                card_type == "lily_pad"
-                                and self.lawn.water_rows
-                                and self.execute
-                            ):
+                            active_blocked = {
+                                c for c, until in list(self.state.blocked_cells.items())
+                                if tick_start < until
+                            }
+                            card_type = detect_conveyor_card_type(fr.bgr)
+                            if card_type == "grave_buster" and self.execute:
+                                # Cycle past Grave Buster on conveyor so we don't stall on grass tiles.
                                 tcp.pulse(["r1"], hold_ms=45, after_ms=140)
-                                self.state.last_action = "skip_lily_pad_full"
+                                self.state.last_action = "skip_grave_buster"
+                            else:
+                                target = choose_target_cell(
+                                    self.lawn.rows,
+                                    self.state.planted,
+                                    row_has_zombie,
+                                    earliest_col,
+                                    last_row=self.state.last_row,
+                                    blocked=active_blocked,
+                                    card_type=card_type,
+                                    water_rows=self.lawn.water_rows,
+                                    lily_pads=self.state.lily_pads,
+                                )
+                                if target is not None:
+                                    self.plant_conveyor(
+                                        shm,
+                                        tcp,
+                                        fr.bgr,
+                                        target[0],
+                                        target[1],
+                                        card_type=card_type,
+                                    )
+                                elif (
+                                    card_type == "lily_pad"
+                                    and self.lawn.water_rows
+                                    and self.execute
+                                ):
+                                    tcp.pulse(["r1"], hold_ms=45, after_ms=140)
+                                    self.state.last_action = "skip_lily_pad_full"
+                    except ObservationExpired:
+                        continue
 
                     if tick_start - self.state.last_status_ts >= 4.0:
                         self.state.last_status_ts = tick_start
