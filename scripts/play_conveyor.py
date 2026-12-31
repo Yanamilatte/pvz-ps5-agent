@@ -743,10 +743,21 @@ class ConveyorAutoPlayer(FreshFrames):
         post_diff = cell_diff_fraction(
             post_fr.bgr, self.ref_empty, self.lawn, self.centers, row, col
         )
-        planted = post_diff >= pre_diff + PLANT_VERIFY_DIFF_RISE
+        belt_delta = float(
+            np.mean(
+                np.abs(
+                    post_fr.bgr[26:88, 110:810].astype(np.int16)
+                    - pre_img[26:88, 110:810].astype(np.int16)
+                )
+            )
+        )
+        planted = (
+            post_diff >= pre_diff + 0.03
+            or (belt_delta >= 4.0 and post_diff >= 0.12)
+        )
 
         if not planted:
-            self.state.blocked_cells[(row, col)] = time.monotonic() + 20.0
+            self.state.blocked_cells[(row, col)] = time.monotonic() + 5.0
             # Advance conveyor selection by 1 slot so next tick re-classifies the next card.
             tcp.pulse(["r1"], hold_ms=45, after_ms=140)
             self.state.last_action = f"plant_unverified@({row},{col}):next_card"
