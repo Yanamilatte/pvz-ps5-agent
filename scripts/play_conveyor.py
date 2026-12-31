@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 
 from pvz_agent.calibration import load_frame_720p, profile_geometry
-from pvz_agent.automation.frames import FreshFrames, ObservationExpired
+from pvz_agent.automation.frames import FreshFrames, ObservationExpired, current
 from pvz_agent.transport.shm_reader import Frame, ShmReader
 from pvz_agent.transport.tcp_client import TcpClient
 from pvz_agent.vision import LawnPerception
@@ -204,8 +204,8 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
     )
     col_sum = yel.sum(axis=0)
     if int(col_sum.max()) < 4:
-        # Fallback: inspect leftmost conveyor slot around x=160.
-        cx = 160
+        # No selected card highlight on conveyor (belt empty or transitioning).
+        return "empty"
     else:
         cx = int(np.argmax(col_sum)) + 110
 
@@ -719,7 +719,9 @@ class ConveyorAutoPlayer(FreshFrames):
             self.state.last_action = f"move_fail@({row},{col})"
             return False
 
-        pre_fr = self._read_fresh(shm, timeout=0.8)
+        pre_fr = self._observation
+        if pre_fr is None or not current(pre_fr):
+            pre_fr = self._read_fresh(shm, timeout=0.8)
         if pre_fr is None or not self._input_allowed(pre_fr):
             self.state.last_action = "plant_cancelled"
             return False
@@ -855,6 +857,10 @@ class ConveyorAutoPlayer(FreshFrames):
                         break
 
                     self._check_trophy_popup(fr.bgr, tick_start)
+                    if not current(fr):
+                        fr = self._read_fresh(shm, timeout=0.5)
+                        if fr is None:
+                            continue
                     self._reconcile_planted(fr.bgr, tick_start)
                     mowers = detect_mowers(fr.bgr, self.lawn)
                     cursor_cell = detect_cursor(fr.bgr, self.lawn, self.centers)
@@ -882,7 +888,9 @@ class ConveyorAutoPlayer(FreshFrames):
                                 if tick_start < until
                             }
                             card_type = detect_conveyor_card_type(fr.bgr)
-                            if card_type == "grave_buster" and self.execute:
+                            if card_type == "empty":
+                                self.state.last_action = "wait_conveyor_card"
+                            elif card_type == "grave_buster" and self.execute:
                                 # Cycle past Grave Buster on conveyor so we don't stall on grass tiles.
                                 tcp.pulse(["r1"], hold_ms=45, after_ms=140)
                                 self.state.last_action = "skip_grave_buster"
