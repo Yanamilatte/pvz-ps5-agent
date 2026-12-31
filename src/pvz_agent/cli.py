@@ -62,6 +62,14 @@ def _comma_list(value: str | None) -> list[str]:
 
 def _dispatch(args: argparse.Namespace) -> Any:
     command = args.command
+    if command == "record":
+        from .automation.replay import record
+        return record(args.session, args.seconds, args.fps, args.shm_path)
+    if command in ("replay", "benchmark"):
+        from .automation.replay import replay
+        return replay(args.session, args.profile, args.ref_empty, mode=args.mode,
+                      fps=args.fps, sun=args.sun, deck=args.deck,
+                      benchmark=command == "benchmark", repeat=getattr(args, "repeat", 1))
     if command == "run":
         return run(args.profile, args.seconds, args.execute)
     if command in ("profiles", "list-profiles"):
@@ -166,6 +174,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="progress JSON path (default: $PVZ_PROGRESS_PATH or ~/.pvz_agent/progress.json)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    from .automation.replay import add_commands
+    add_commands(sub)
 
     def add_progress_option(target: argparse.ArgumentParser) -> None:
         # Also accepted after the subcommand without clobbering the global value.

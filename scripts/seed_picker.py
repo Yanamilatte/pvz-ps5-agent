@@ -1,4 +1,4 @@
-#!/Users/minazuki/.venvs/main/bin/python3
+#!/usr/bin/env python3
 """Closed-loop Seed Picker & Level Chainer for PvZ: Replanted (PS5, 1280x720).
 
 Pure-OpenCV (<2ms) detectors calibrated on real PS5 1280x720 seed-select frames:
@@ -25,6 +25,7 @@ from typing import Any
 import cv2
 import numpy as np
 
+from pvz_agent.automation.frames import FreshFrames
 from pvz_agent.transport.shm_reader import Frame, ShmReader
 from pvz_agent.transport.tcp_client import TcpClient
 from pvz_agent.vision.common import validate_frame
@@ -273,7 +274,7 @@ def parse_targets(spec: str) -> list[tuple[int, int]]:
     return targets
 
 
-class SeedPicker:
+class SeedPicker(FreshFrames):
     """Closed-loop PS5 seed picker and level-start chainer."""
 
     def __init__(
@@ -305,24 +306,9 @@ class SeedPicker:
         tokens = self._get_classifier().ocr(frame)
         return " ".join(t.text for t in tokens)
 
-    def _read_fresh(
-        self,
-        shm: ShmReader,
-        *,
-        min_seq: int = 0,
-        timeout: float = 2.0,
-    ) -> Frame | None:
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline and not self._stop_requested:
-            try:
-                frame = shm.read(copy=True)
-            except Exception:
-                time.sleep(0.02)
-                continue
-            if frame.stream_connected and not frame.paused_or_stale and frame.seq >= min_seq:
-                return frame
-            time.sleep(0.025)
-        return None
+    def _input_allowed(self, frame: Frame) -> bool:
+        return (is_seed_select_screen(frame.bgr) or is_rock_button_ready(frame.bgr)
+                or frame.seq == getattr(self, "_warning_seq", None))
 
     def _emit(self, event: str, **payload: Any) -> None:
         print(json.dumps({"event": event, **payload}, ensure_ascii=False), flush=True)
@@ -364,11 +350,12 @@ class SeedPicker:
                 # Brief settle or nudge if cursor temporarily faded during animation.
                 time.sleep(0.12)
                 fr2 = self._read_fresh(shm, min_seq=last_seq + 1, timeout=1.0)
-                if fr2 is not None:
-                    last_seq = fr2.seq
-                    cur = detect_chooser_cursor(fr2.bgr)
-                    if cur == (target_row, target_col):
-                        return True, fr2
+                if fr2 is None:
+                    return False, None
+                last_seq = fr2.seq
+                cur = detect_chooser_cursor(fr2.bgr)
+                if cur == (target_row, target_col):
+                    return True, fr2
                 if cur is None:
                     tcp.pulse(["dpad_left"], hold_ms=65, after_ms=180)
                     last_seq += 1
@@ -516,7 +503,7 @@ class SeedPicker:
             time.sleep(0.05)
 
         self._emit("rock_ready_check", ready=ready)
-        if not self.execute:
+        if not self.execute or not ready:
             return ready
 
         for attempt in range(1, max_attempts + 1):
@@ -525,24 +512,28 @@ class SeedPicker:
 
             fr = self._read_fresh(shm, min_seq=last_seq, timeout=2.0)
             if fr is None:
-                continue
+                return False
             last_seq = fr.seq
 
             txt = self._ocr_text(fr.bgr)
             if confirm_warning and self._is_warning_dialog(txt):
                 self._emit("warning_dialog_confirm", attempt=attempt, ocr=txt[:120])
+                self._warning_seq = fr.seq
                 tcp.pulse(["cross"], hold_ms=80, after_ms=900)
                 last_seq += 1
                 fr2 = self._read_fresh(shm, min_seq=last_seq, timeout=2.0)
-                if fr2 is not None:
-                    last_seq = fr2.seq
-                    fr = fr2
-                    txt = self._ocr_text(fr.bgr)
+                if fr2 is None:
+                    return False
+                last_seq = fr2.seq
+                fr = fr2
+                txt = self._ocr_text(fr.bgr)
 
             if not self._still_on_seed_select(fr.bgr, txt):
                 self._emit("left_seed_select", attempt=attempt, ocr=txt[:120])
                 return True
 
+            if not is_rock_button_ready(fr.bgr):
+                return False
             self._emit("rock_retry", attempt=attempt, ocr=txt[:120])
 
         return False
@@ -612,9 +603,7 @@ class SeedPicker:
             "lawn_saved": None,
         }
 
-        with ShmReader(self.shm_path) as shm, TcpClient(
-            host=self.host, port=self.port
-        ) as tcp:
+        with ShmReader(self.shm_path) as shm, self._controller(shm) as tcp:
             if self.execute:
                 tcp.ping()
 

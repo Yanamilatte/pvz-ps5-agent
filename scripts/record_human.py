@@ -1,4 +1,4 @@
-#!/Users/minazuki/.venvs/main/bin/python3
+#!/usr/bin/env python3
 """Passive read-only SHM recorder for studying human PS5 gameplay.
 
 NEVER connects to TCP 1718 or sends any controller inputs.
@@ -10,14 +10,12 @@ from __future__ import annotations
 import argparse
 import json
 import signal
-import sys
 import time
 from pathlib import Path
 
 import cv2
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import play_day as pd
+from pvz_agent.automation import perception as pd
 from pvz_agent.calibration import profile_geometry
 from pvz_agent.transport.shm_reader import ShmReader
 
@@ -30,6 +28,8 @@ def main() -> int:
     ap.add_argument("--seconds", type=float, default=180.0)
     args = ap.parse_args()
 
+    if not 0 < args.fps <= 60:
+        ap.error("--fps must be in (0, 60]")
     out_dir = args.out_dir.expanduser().resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     ts = time.strftime("%Y%m%d_%H%M%S")
@@ -55,7 +55,9 @@ def main() -> int:
         (1280, 720),
     )
 
-    interval = 1.0 / max(1.0, args.fps)
+    if not writer.isOpened():
+        raise OSError(mp4_path)
+    interval = 1.0 / args.fps
     t0 = time.monotonic()
     frames = 0
     last_cur = None
@@ -79,7 +81,7 @@ def main() -> int:
                 logf.flush()
                 last_cur = cur
             frames += 1
-            if frames % int(args.fps * 5) == 0:
+            if frames % max(1, int(args.fps * 5)) == 0:
                 print(json.dumps({"t": round(tick - t0, 1), "frames": frames, "cursor": last_cur}), flush=True)
             dt = time.monotonic() - tick
             if dt < interval:

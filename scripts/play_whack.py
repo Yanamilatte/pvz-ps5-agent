@@ -1,10 +1,10 @@
-#!/Users/minazuki/.venvs/main/bin/python3
+#!/usr/bin/env python3
 """Self-contained Whack-a-Zombie (Level 2-5) Auto-Player for PvZ: Replanted (PS5).
 
 No sun/seed-bank planting: zombies pop out of graves across the 5x9 Night lawn,
 and the player moves the yellow ``[ ]`` grid cursor onto any zombie/grave with
 an emerging zombie and swings the mallet.  Reuses vision, perception, and
-end-of-level helpers from ``play_day.py``.
+end-of-level helpers from ``pvz_agent.automation``.
 
 Dry-run by default; pass ``--execute`` to send live PS5 controller inputs.
 """
@@ -13,7 +13,6 @@ from __future__ import annotations
 import argparse
 import json
 import signal
-import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -22,28 +21,26 @@ from typing import Any
 import cv2
 import numpy as np
 
-# Ensure sibling script directory is importable when invoked directly.
-_SCRIPT_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPT_DIR)
-
 from pvz_agent.calibration import load_frame_720p, profile_geometry
+from pvz_agent.automation.frames import FreshFrames
 from pvz_agent.transport.shm_reader import Frame, ShmReader
 from pvz_agent.transport.tcp_client import TcpClient
 from pvz_agent.vision import LawnPerception
 from pvz_agent.vision.common import to_hsv, validate_frame
 from pvz_agent.vision.screen_classifier import ScreenClassifier
 
-from play_day import (
-    ANCHOR_LOST_SECONDS,
-    ANCHOR_RMSE_MAX,
+from pvz_agent.automation.day import (
     DEFAULT_PROFILE,
     DEFAULT_REF_EMPTY,
+    DayAutoPlayer,
     GAME_OVER_KEYWORDS,
     VICTORY_KEYWORDS,
-    ZOMBIE_DIFF_THRESH,
-    DayAutoPlayer,
     _save_frame,
+)
+from pvz_agent.automation.perception import (
+    ANCHOR_LOST_SECONDS,
+    ANCHOR_RMSE_MAX,
+    ZOMBIE_DIFF_THRESH,
     anchor_rmse,
     detect_cursor,
     detect_sun_orbs,
@@ -228,7 +225,7 @@ class WhackState:
     static_ignore: dict[tuple[int, int], tuple[float, float]] = field(default_factory=dict)
 
 
-class WhackAutoPlayer:
+class WhackAutoPlayer(FreshFrames):
     """Closed-loop Whack-a-Zombie (Level 2-5) auto-player."""
 
     def __init__(
@@ -273,24 +270,8 @@ class WhackAutoPlayer:
         self._stop_requested = False
 
     # -------------------------------------------------------------- helpers
-    def _read_fresh(
-        self,
-        shm: ShmReader,
-        *,
-        min_seq: int = 0,
-        timeout: float = 1.5,
-    ) -> Frame | None:
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline and not self._stop_requested:
-            try:
-                frame = shm.read(copy=True)
-            except Exception:
-                time.sleep(0.015)
-                continue
-            if frame.stream_connected and not frame.paused_or_stale and frame.seq >= min_seq:
-                return frame
-            time.sleep(0.02)
-        return None
+    def _input_allowed(self, frame: Frame) -> bool:
+        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_MAX
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
         DayAutoPlayer._check_trophy_popup(self, frame, now)  # type: ignore[arg-type]
@@ -415,7 +396,7 @@ class WhackAutoPlayer:
         if float(to_hsv(sun_plate)[:, :, 2].mean()) < 160.0:
             return
         from pvz_agent.vision import HudCalibration
-        from play_day import detect_selected_slot
+        from pvz_agent.automation.perception import detect_selected_slot
 
         hud3 = HudCalibration(slot_origin=(116, 22), slot_size=(59, 83), slot_gap=10, slot_count=3)
         sel = detect_selected_slot(frame, hud3)
@@ -437,7 +418,7 @@ class WhackAutoPlayer:
         if not self.execute or now - self.state.last_plant_ts < 1.5:
             return False
         from pvz_agent.vision import HudCalibration
-        from play_day import card_ready, detect_selected_slot
+        from pvz_agent.automation.perception import card_ready, detect_selected_slot
 
         hud3 = HudCalibration(slot_origin=(116, 22), slot_size=(59, 83), slot_gap=10, slot_count=3)
         hot = {c for c, s in cell_diffs.items() if s >= self.diff_thresh}
@@ -458,7 +439,6 @@ class WhackAutoPlayer:
             )
             if cand:
                 choice = (1, cand[0][0], 3)
-                self.state.mines.add((cand[0][0], 3))
         if choice is None:
             return False
         slot, row, col = choice
@@ -472,10 +452,13 @@ class WhackAutoPlayer:
         else:
             return False
         ok = self.move_cursor(shm, tcp, row, col)
-        if ok:
-            tcp.pulse(["cross"], hold_ms=80, after_ms=150)
-            self.state.actions += 1
-            self.state.last_action = f"plant_slot{slot}@({row},{col})"
+        if not ok:
+            return False
+        tcp.pulse(["cross"], hold_ms=80, after_ms=150)
+        if slot == 1:
+            self.state.mines.add((row, col))
+        self.state.actions += 1
+        self.state.last_action = f"plant_slot{slot}@({row},{col})"
         tcp.pulse(["square"], hold_ms=70, after_ms=150)
         self.state.last_plant_ts = time.monotonic()
         self.state.mallet_equipped_ts = time.monotonic()
@@ -495,7 +478,7 @@ class WhackAutoPlayer:
         Urgent cells (col <= 3) first by column, then greedy nearest-to-cursor.
         Afterwards sweep over up to 2 sun orbs (moving onto them collects).
         """
-        if cursor_cell is None:
+        if not self.execute or cursor_cell is None:
             return 0
         # Use tighter threshold (0.10) in cols 1..3 so walking zombies are caught immediately.
         hot = [
@@ -527,7 +510,9 @@ class WhackAutoPlayer:
             time.sleep(0.03)
             fr2 = self._read_fresh(shm, timeout=0.35)
             seen = detect_cursor(fr2.bgr, self.lawn, self.centers) if fr2 is not None else None
-            if seen is not None and seen != tgt:
+            if seen is None:
+                break
+            if seen != tgt:
                 if not self.move_cursor(shm, tcp, tgt[0], tgt[1]):
                     continue
             # 1 crisp swing (55/75ms = 130ms): kills Regular immediately; Conehead/Buckethead
@@ -666,9 +651,7 @@ class WhackAutoPlayer:
         saved_stop_frame: str | None = None
 
         try:
-            with ShmReader(self.shm_path) as shm, TcpClient(
-                host=self.host, port=self.port
-            ) as tcp:
+            with ShmReader(self.shm_path) as shm, self._controller(shm) as tcp:
                 if self.execute:
                     tcp.ping()
 

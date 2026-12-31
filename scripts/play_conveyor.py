@@ -1,9 +1,9 @@
-#!/Users/minazuki/.venvs/main/bin/python3
+#!/usr/bin/env python3
 """Self-contained Conveyor Belt Day Auto-Player for PvZ: Replanted (PS5).
 
 Designed for Adventure Level 1-10 (no sun counter; free plant cards slide in
 from right to left along the top conveyor belt).  Reuses vision, perception,
-and status helpers from ``play_day.py``.
+and status helpers from ``pvz_agent.automation``.
 
 Dry-run by default; pass ``--execute`` to send live PS5 controller inputs.
 """
@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import json
 import signal
-import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -21,29 +20,27 @@ from typing import Any
 import cv2
 import numpy as np
 
-# Ensure sibling script directory is importable when invoked directly.
-_SCRIPT_DIR = str(Path(__file__).resolve().parent)
-if _SCRIPT_DIR not in sys.path:
-    sys.path.insert(0, _SCRIPT_DIR)
-
 from pvz_agent.calibration import load_frame_720p, profile_geometry
+from pvz_agent.automation.frames import FreshFrames
 from pvz_agent.transport.shm_reader import Frame, ShmReader
 from pvz_agent.transport.tcp_client import TcpClient
 from pvz_agent.vision import LawnPerception
 from pvz_agent.vision.common import to_hsv, validate_frame
 from pvz_agent.vision.screen_classifier import ScreenClassifier
 
-from play_day import (
-    ANCHOR_LOST_SECONDS,
-    ANCHOR_RMSE_MAX,
+from pvz_agent.automation.day import (
     DEFAULT_PROFILE,
     DEFAULT_REF_EMPTY,
+    DayAutoPlayer,
     GAME_OVER_KEYWORDS,
+    VICTORY_KEYWORDS,
+    _save_frame,
+)
+from pvz_agent.automation.perception import (
+    ANCHOR_LOST_SECONDS,
+    ANCHOR_RMSE_MAX,
     PLANT_GONE_DIFF_FRAC,
     PLANT_VERIFY_DIFF_RISE,
-    VICTORY_KEYWORDS,
-    DayAutoPlayer,
-    _save_frame,
     anchor_rmse,
     cell_diff_fraction,
     detect_cursor,
@@ -461,7 +458,7 @@ class ConveyorState:
     blocked_cells: dict[tuple[int, int], float] = field(default_factory=dict)
 
 
-class ConveyorAutoPlayer:
+class ConveyorAutoPlayer(FreshFrames):
     """Closed-loop Conveyor Belt (Level 1-10) auto-player."""
 
     def __init__(
@@ -504,24 +501,8 @@ class ConveyorAutoPlayer:
         self._stop_requested = False
 
     # -------------------------------------------------------------- helpers
-    def _read_fresh(
-        self,
-        shm: ShmReader,
-        *,
-        min_seq: int = 0,
-        timeout: float = 2.0,
-    ) -> Frame | None:
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline and not self._stop_requested:
-            try:
-                frame = shm.read(copy=True)
-            except Exception:
-                time.sleep(0.02)
-                continue
-            if frame.stream_connected and not frame.paused_or_stale and frame.seq >= min_seq:
-                return frame
-            time.sleep(0.025)
-        return None
+    def _input_allowed(self, frame: Frame) -> bool:
+        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_MAX
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
         DayAutoPlayer._check_trophy_popup(self, frame, now)  # type: ignore[arg-type]
@@ -731,26 +712,29 @@ class ConveyorAutoPlayer:
             return False
 
         pre_fr = self._read_fresh(shm, timeout=0.8)
-        pre_img = pre_fr.bgr if pre_fr is not None else frame
-        pre_seq = pre_fr.seq if pre_fr is not None else 0
+        if (pre_fr is None or not self._input_allowed(pre_fr)
+                or detect_cursor(pre_fr.bgr, self.lawn, self.centers) != (row, col)):
+            self.state.last_action = "plant_cancelled"
+            return False
+        pre_img = pre_fr.bgr
+        pre_seq = pre_fr.seq
         pre_diff = cell_diff_fraction(
             pre_img, self.ref_empty, self.lawn, self.centers, row, col
         )
 
-        planted = False
         used_cycle: str | None = None
         # Only attempt to plant the CURRENT card at (row, col); NEVER press r1 and
         # plant a different card (e.g. Doom-shroom!) at the old card's backline cell!
         tcp.pulse(["cross"], hold_ms=80, after_ms=150)
         time.sleep(0.06)
         post_fr = self._read_fresh(shm, min_seq=pre_seq + 1, timeout=1.0)
-        if post_fr is not None:
-            if self.anchor is None or anchor_rmse(post_fr.bgr, self.anchor) < ANCHOR_RMSE_MAX:
-                post_diff = cell_diff_fraction(
-                    post_fr.bgr, self.ref_empty, self.lawn, self.centers, row, col
-                )
-                if post_diff >= pre_diff + PLANT_VERIFY_DIFF_RISE:
-                    planted = True
+        if post_fr is None or not self._input_allowed(post_fr):
+            self.state.last_action = "plant_feedback_lost"
+            return False
+        post_diff = cell_diff_fraction(
+            post_fr.bgr, self.ref_empty, self.lawn, self.centers, row, col
+        )
+        planted = post_diff >= pre_diff + PLANT_VERIFY_DIFF_RISE
 
         if not planted:
             self.state.blocked_cells[(row, col)] = time.monotonic() + 20.0
@@ -820,9 +804,7 @@ class ConveyorAutoPlayer:
         saved_stop_frame: str | None = None
 
         try:
-            with ShmReader(self.shm_path) as shm, TcpClient(
-                host=self.host, port=self.port
-            ) as tcp:
+            with ShmReader(self.shm_path) as shm, self._controller(shm) as tcp:
                 if self.execute:
                     tcp.ping()
 

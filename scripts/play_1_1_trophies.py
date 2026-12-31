@@ -1,4 +1,4 @@
-#!/Users/minazuki/.venvs/main/bin/python3
+#!/usr/bin/env python3
 """Helper auto-player for Level 1-1 Tier 1 trophies in PvZ: Replanted (PS5).
 
 Reuses the verified detectors and actuators from ``play_day.py`` for the
@@ -19,25 +19,23 @@ from __future__ import annotations
 import argparse
 import json
 import signal
-import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-SCRIPTS_DIR = "/Users/minazuki/.pvz_agent/scripts"
-if SCRIPTS_DIR not in sys.path:
-    sys.path.insert(0, SCRIPTS_DIR)
 
-from play_day import (  # noqa: E402
-    ANCHOR_LOST_SECONDS,
-    ANCHOR_RMSE_MAX,
+from pvz_agent.automation.day import (
     DEFAULT_DECK,
     DEFAULT_PROFILE,
     DEFAULT_REF_EMPTY,
     DayAutoPlayer,
     _save_frame,
+)
+from pvz_agent.automation.perception import (
+    ANCHOR_LOST_SECONDS,
+    ANCHOR_RMSE_MAX,
     anchor_rmse,
     detect_cursor,
     detect_mowers,
@@ -291,9 +289,7 @@ class Level11TrophyPlayer(DayAutoPlayer):
         saved_stop_frame: str | None = None
 
         try:
-            with ShmReader(self.shm_path) as shm, TcpClient(
-                host=self.host, port=self.port
-            ) as tcp:
+            with ShmReader(self.shm_path) as shm, self._controller(shm) as tcp:
                 if self.execute:
                     tcp.ping()
 
