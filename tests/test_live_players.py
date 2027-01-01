@@ -511,12 +511,34 @@ def test_conveyor_cherry_bomb_hold_and_cluster_targeting():
     # No zombies -> hold (return None).
     assert choose_target_cell(6, {}, {}, {}, card_type="cherry_bomb", water_rows=(3, 4)) is None
 
-    # Single distant zombie at col 8 -> hold (return None).
+    # Single distant zombie at col 9 -> hold (return None).
+    assert (
+        choose_target_cell(
+            6, {}, {2: True}, {2: 9}, card_type="cherry_bomb", water_rows=(3, 4)
+        )
+        is None
+    )
+
+    # Single zombie at col 8 -> triggers on land row 2 (clamped col 7).
     assert (
         choose_target_cell(
             6, {}, {2: True}, {2: 8}, card_type="cherry_bomb", water_rows=(3, 4)
         )
-        is None
+        == (2, 7)
+    )
+
+    # Threat on water row 3 prefers adjacent land row 2 for 3x3 splash (even if pad exists).
+    assert (
+        choose_target_cell(
+            6,
+            {},
+            {3: True},
+            {3: 5},
+            card_type="cherry_bomb",
+            water_rows=(3, 4),
+            lily_pads={(3, 5)},
+        )
+        == (2, 5)
     )
 
     # Real threat at row 2 col 5 -> target (2, 5).
@@ -622,4 +644,90 @@ def test_conveyor_run_masks_lily_pads_and_holds_cherry_bomb(monkeypatch):
     # Cherry Bomb held on belt when no zombies -> r1 cycle with skip_cherry_hold.
     p.plant_conveyor.assert_not_called()
     assert p.state.last_action == "skip_cherry_hold"
+    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["r1"]]
+
+
+def test_detect_conveyor_card_type_shovel_and_empty():
+    import cv2
+    from scripts.play_conveyor import detect_conveyor_card_type
+
+    img = np.zeros((720, 1280, 3), dtype=np.uint8)
+    assert detect_conveyor_card_type(img) == "empty"
+
+    # Draw bright yellow pointer triangle above the Shovel icon (x=855, y=10..20).
+    yellow_bgr = tuple(
+        int(x) for x in cv2.cvtColor(np.uint8([[[28, 220, 240]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    )
+    cv2.rectangle(img, (850, 10), (862, 20), yellow_bgr, -1)
+    assert detect_conveyor_card_type(img) == "shovel"
+
+
+def test_conveyor_plant_unverified_evicts_phantom_lily_pad(monkeypatch):
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+    p.state.lily_pads = {(4, 2), (3, 1)}
+    p.state.lily_pad_at = {(4, 2): 1.0, (3, 1): 1.0}
+    p._observation = frame(2)
+    p._read_fresh = Mock(return_value=frame(4))
+    monkeypatch.setattr(play_conveyor, "cell_diff_fraction", lambda *_a: 0.4)
+
+    tcp = Mock()
+    assert not p.plant_conveyor(None, tcp, p.ref_empty, 4, 2, card_type="cherry_bomb")
+    assert (4, 2) not in p.state.lily_pads
+    assert (4, 2) not in p.state.lily_pad_at
+    # Untouched lily pad remains tracked.
+    assert (3, 1) in p.state.lily_pads
+    assert p.state.last_action == "plant_unverified@(4,2):next_card"
+    assert [c.args[0] for c in tcp.pulse.call_args_list] == [["cross"], ["r1"]]
+
+
+def test_conveyor_run_skips_shovel_with_r1(monkeypatch):
+    from unittest.mock import MagicMock
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.seconds = 5.0
+    p.interval = 0.01
+    p.turbo = False
+    p.anchor_check = False
+    p.storm = False
+    p.shm_path = None
+    p.host = p.port = None
+    p.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+
+    fr = frame(2)
+    fake_shm = MagicMock()
+    fake_shm.__enter__.return_value = fake_shm
+    monkeypatch.setattr(play_conveyor, "ShmReader", lambda *_a, **_k: fake_shm)
+
+    fake_tcp = MagicMock()
+    fake_tcp.__enter__.return_value = fake_tcp
+    p._controller = Mock(return_value=fake_tcp)
+
+    def _read_once(_shm, **_k):
+        p._stop_requested = True
+        return fr
+
+    p._read_fresh = _read_once
+    p._soft_end_check = lambda *_a: (None, "")
+    p._check_trophy_popup = lambda *_a: None
+    p._reconcile_planted = lambda *_a: 0
+    p._update_reward_candidate = lambda *_a: None
+    p.plant_conveyor = Mock(return_value=True)
+
+    monkeypatch.setattr(play_conveyor, "detect_mowers", lambda *_a: [True] * 6)
+    monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
+    monkeypatch.setattr(play_conveyor, "detect_zombies", lambda *_a, **_k: ({}, {}))
+    monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
+    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_type", lambda *_a: "shovel")
+
+    p._stop_requested = False
+    p.run()
+
+    p.plant_conveyor.assert_not_called()
+    assert p.state.last_action == "skip_shovel"
     assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["r1"]]
