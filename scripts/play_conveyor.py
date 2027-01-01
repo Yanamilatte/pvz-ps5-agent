@@ -61,8 +61,8 @@ PLANT_RECONCILE_MIN_AGE = 3.5
 
 # Column placement priorities.
 THREAT_COL_MAX = 4
-THREAT_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5)
-BUILD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5)
+THREAT_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
+BUILD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
 
 # Active green lawn sanity check (used when --anchor-check is disabled).
 # Keep thresholds low enough for Night & Fog conveyor levels (2-10, 4-10).
@@ -73,9 +73,10 @@ STORM_LAWN_MEAN_V_MIN = 3.0
 LAWN_INACTIVE_CONSEC_LIMIT = 3
 
 # Column placement priorities for lily pads on water rows.
-LILY_PAD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5, 6, 7)
+LILY_PAD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
+LILY_PAD_MAX_BARE_PER_ROW = 2
 EXPLOSIVE_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 7)
-WALL_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 2)
+WALL_COL_ORDER: tuple[int, ...] = (5, 6, 4, 3)
 SPIKEWEED_COL_ORDER: tuple[int, ...] = (6, 7, 5, 4, 8)
 AQUATIC_CARD_TYPES: frozenset[str] = frozenset({"lily_pad", "tangle_kelp", "sea_shroom"})
 INSTANT_VANISH_CARD_TYPES: frozenset[str] = frozenset({"jalapeno", "cherry_bomb", "ice_shroom"})
@@ -296,11 +297,14 @@ def choose_target_cell(
     """Pick the best empty cell ``(row, col)`` for the next conveyor plant, card- & terrain-aware.
 
     - ``lily_pad`` (when ``water_rows`` is non-empty): empty water cells in ``water_rows``
-      preferring cols ``(2, 3, 4, 1, 5, 6, 7)``.
+      preferring cols ``(1, 2, 3, 4)``, capped at 2 bare pads per water row.
     - Non-aquatic cards on ``water_rows``: only allowed on cells that already have a
       ``lily_pad`` and no top plant yet.
-    - ``jalapeno`` / ``cherry_bomb``: highest-threat / leftmost-zombie rows at cols ``4..6``.
-    - ``wall_nut`` / ``tall_nut``: defensive frontline cols ``(5, 4, 6, 3, 2)``.
+    - ``jalapeno``: highest-threat / leftmost-zombie rows at cols ``4..6``.
+    - ``cherry_bomb``: held (returns ``None``) until a threat reaches col ``<= 7``
+      (or ``>= 2`` rows ``<= 8``), then targets the closest zombie cluster (preferring
+      interior rows for 3x3 splash).
+    - ``wall_nut`` / ``tall_nut``: defensive frontline cols ``(5, 6, 4, 3)``.
     - ``spikeweed``: land-only frontline cols ``(6, 7, 5, 4, 8)``.
     - ``doom_shroom``: strictly front-center cols ``(6, 7, 5)`` so its 180s crater
       NEVER ruins our backline cols 1..4!
@@ -340,13 +344,22 @@ def choose_target_cell(
 
     if card_type == "lily_pad" and water_set:
         valid_water = [r for r in water_rows if 1 <= r <= rows]
+        bare_counts = {
+            r: sum(1 for (pr, pc) in pads if pr == r and (pr, pc) not in planted)
+            for r in valid_water
+        }
+        eligible_water = [
+            r for r in valid_water if bare_counts[r] < LILY_PAD_MAX_BARE_PER_ROW
+        ]
+        if not eligible_water:
+            return None
         pad_counts = {
-            r: sum(1 for (pr, _pc) in pads if pr == r) for r in valid_water
+            r: sum(1 for (pr, _pc) in pads if pr == r) for r in eligible_water
         }
         # Favor threatened water rows first, then balance across water rows.
-        water_threat = [r for r in threat_rows if r in water_set]
+        water_threat = [r for r in threat_rows if r in eligible_water]
         water_rest = sorted(
-            (r for r in valid_water if r not in water_threat),
+            (r for r in eligible_water if r not in water_threat),
             key=lambda r: (pad_counts[r], valid_water.index(r)),
         )
         for c in LILY_PAD_COL_ORDER:
@@ -355,11 +368,44 @@ def choose_target_cell(
                     return (r, c)
         return None
 
-    if card_type in ("jalapeno", "cherry_bomb"):
+    if card_type == "jalapeno":
         # Prioritize rows with leftmost/most-urgent zombies, planting in cols 4..6.
         row_order = threat_rows + [r for r in range(1, rows + 1) if r not in threat_rows]
         for r in row_order:
             for c in EXPLOSIVE_COL_ORDER:
+                if _can_plant(r, c):
+                    return (r, c)
+        return None
+
+    if card_type == "cherry_bomb":
+        # Only plant Cherry Bomb when a real threat is within col <= 7,
+        # or >= 2 threatened rows are within col <= 8; otherwise return None to hold it.
+        close_rows = [
+            r for r in threat_rows if earliest_col.get(r) is not None and earliest_col[r] <= 7
+        ]
+        near_rows = [
+            r for r in threat_rows if earliest_col.get(r) is not None and earliest_col[r] <= 8
+        ]
+        if not close_rows and len(near_rows) < 2:
+            return None
+
+        # Rank center rows by urgency, multi-row 3x3 splash coverage, and interior preference (rows 2..rows-1).
+        scored_rows: list[tuple[tuple[int, int, int, int, int, int], int, int]] = []
+        for r in range(1, rows + 1):
+            covered = [tr for tr in near_rows if abs(tr - r) <= 1]
+            if not covered:
+                continue
+            min_ec = min(earliest_col[tr] for tr in covered if earliest_col.get(tr) is not None)
+            is_urgent = 0 if min_ec <= THREAT_COL_MAX else 1
+            not_interior = 0 if (2 <= r <= max(2, rows - 1)) else 1
+            not_direct = 0 if r in covered else 1
+            score = (is_urgent, -len(covered), min_ec, not_interior, not_direct, r)
+            scored_rows.append((score, r, min_ec))
+
+        scored_rows.sort(key=lambda item: item[0])
+        for _score, r, min_ec in scored_rows:
+            target_col = max(2, min(7, min_ec))
+            for c in (target_col, target_col - 1, target_col + 1):
                 if _can_plant(r, c):
                     return (r, c)
         return None
@@ -428,19 +474,32 @@ def choose_target_cell(
                 return (r, c)
 
     # 2. Balanced round-robin build favoring rows with fewer planted cells
-    #    (breaking ties toward rows that have incoming zombies).
+    #    (breaking ties toward rows that have incoming zombies or ready bare lily pads).
     rr_order = [((last_row + offset) % rows) + 1 for offset in range(rows)]
     row_counts = {
         r: sum(1 for (pr, _pc) in planted if pr == r) for r in range(1, rows + 1)
     }
     threat_set = set(threat_rows)
+    bare_water_rows = {
+        r
+        for r in water_set
+        if any(
+            (r, c) in pads and (r, c) not in planted and (r, c) not in skip
+            for c in BUILD_COL_ORDER
+        )
+    }
     ordered_rows = sorted(
         rr_order,
-        key=lambda r: (row_counts[r], 0 if r in threat_set else 1, rr_order.index(r)),
+        key=lambda r: (
+            row_counts[r],
+            0 if r in threat_set else 1,
+            0 if r in bare_water_rows else 1,
+            rr_order.index(r),
+        ),
     )
 
-    for c in BUILD_COL_ORDER:
-        for r in ordered_rows:
+    for r in ordered_rows:
+        for c in BUILD_COL_ORDER:
             if _can_plant(r, c):
                 return (r, c)
     return None
@@ -886,7 +945,7 @@ class ConveyorAutoPlayer(FreshFrames):
                         self.ref_empty,
                         self.lawn,
                         self.centers,
-                        self.state.planted,
+                        set(self.state.planted.keys()) | self.state.lily_pads,
                         cursor_cell=cursor_cell,
                     )
                     green_frac, mean_v = lawn_activity_metrics(
@@ -943,6 +1002,9 @@ class ConveyorAutoPlayer(FreshFrames):
                                 ):
                                     tcp.pulse(["r1"], hold_ms=45, after_ms=140)
                                     self.state.last_action = "skip_lily_pad_full"
+                                elif card_type == "cherry_bomb" and self.execute:
+                                    tcp.pulse(["r1"], hold_ms=45, after_ms=140)
+                                    self.state.last_action = "skip_cherry_hold"
                     except ObservationExpired:
                         continue
 

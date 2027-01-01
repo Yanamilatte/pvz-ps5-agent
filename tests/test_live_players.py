@@ -413,3 +413,213 @@ def test_detect_cursor_pool_6row_and_wallnut_exclusion(cell_height):
             cv2.line(img, (bx, by), (bx, by + dy), cursor_bgr, 4)
 
     assert detect_cursor(img, lawn, centers) == (1, 5)
+
+
+def test_conveyor_lily_pad_cap_and_water_shooter_priority():
+    from scripts.play_conveyor import choose_target_cell
+
+    # Both water rows already have 2 bare (unoccupied) lily pads -> return None to cycle r1.
+    bare_pads = {(3, 1), (3, 2), (4, 1), (4, 2)}
+    assert (
+        choose_target_cell(
+            6,
+            {},
+            {},
+            {},
+            card_type="lily_pad",
+            water_rows=(3, 4),
+            lily_pads=bare_pads,
+        )
+        is None
+    )
+
+    # Once row 3 has shooters on (3, 1) and (3, 2), row 3 has 0 bare pads -> can place (3, 3).
+    assert (
+        choose_target_cell(
+            6,
+            {(3, 1): "conveyor", (3, 2): "conveyor"},
+            {},
+            {},
+            card_type="lily_pad",
+            water_rows=(3, 4),
+            lily_pads=bare_pads,
+        )
+        == (3, 3)
+    )
+
+    # All cols 1..4 covered on water rows -> never plant lily pads in col >= 5.
+    full_pads = {(r, c) for r in (3, 4) for c in (1, 2, 3, 4)}
+    full_planted = {cell: "conveyor" for cell in full_pads}
+    assert (
+        choose_target_cell(
+            6,
+            full_planted,
+            {},
+            {},
+            card_type="lily_pad",
+            water_rows=(3, 4),
+            lily_pads=full_pads,
+        )
+        is None
+    )
+
+    # Bare lily pad on water row 3 (even at col 2) gets a shooter promptly when row 3 has 0 shooters.
+    assert (
+        choose_target_cell(
+            6,
+            {(1, 2): "conveyor", (2, 1): "conveyor", (5, 1): "conveyor", (6, 1): "conveyor"},
+            {},
+            {},
+            card_type="default",
+            water_rows=(3, 4),
+            lily_pads={(3, 2)},
+        )
+        == (3, 2)
+    )
+
+    # Shooters stay strictly in backline cols 1..4 (never col 5).
+    all_backline = {(r, c): "conveyor" for r in (1, 2, 5, 6) for c in (1, 2, 3, 4)}
+    assert (
+        choose_target_cell(
+            6,
+            all_backline,
+            {1: True},
+            {1: 6},
+            card_type="default",
+            water_rows=(3, 4),
+        )
+        is None
+    )
+
+    # Wall-nut prefers col 5 across rows, then col 6 (never col 4 before col 6).
+    assert (
+        choose_target_cell(
+            6,
+            {(r, 5): "wall_nut" for r in (1, 2, 5, 6)},
+            {1: True},
+            {1: 7},
+            card_type="wall_nut",
+            water_rows=(3, 4),
+        )
+        == (1, 6)
+    )
+
+
+def test_conveyor_cherry_bomb_hold_and_cluster_targeting():
+    from scripts.play_conveyor import choose_target_cell
+
+    # No zombies -> hold (return None).
+    assert choose_target_cell(6, {}, {}, {}, card_type="cherry_bomb", water_rows=(3, 4)) is None
+
+    # Single distant zombie at col 8 -> hold (return None).
+    assert (
+        choose_target_cell(
+            6, {}, {2: True}, {2: 8}, card_type="cherry_bomb", water_rows=(3, 4)
+        )
+        is None
+    )
+
+    # Real threat at row 2 col 5 -> target (2, 5).
+    assert (
+        choose_target_cell(
+            6, {}, {2: True}, {2: 5}, card_type="cherry_bomb", water_rows=(3, 4)
+        )
+        == (2, 5)
+    )
+
+    # Occupied exact cell (2, 5) -> falls back to adjacent col (2, 4).
+    assert (
+        choose_target_cell(
+            6,
+            {(2, 5): "wall_nut"},
+            {2: True},
+            {2: 5},
+            card_type="cherry_bomb",
+            water_rows=(3, 4),
+        )
+        == (2, 4)
+    )
+
+    # Multi-row cluster on rows 1 & 2 -> prefers interior row 2 for 3x3 splash.
+    assert (
+        choose_target_cell(
+            6,
+            {},
+            {1: True, 2: True},
+            {1: 5, 2: 6},
+            card_type="cherry_bomb",
+            water_rows=(3, 4),
+        )
+        == (2, 5)
+    )
+
+    # Two threatened rows at col 8 -> triggers at clamped col 7.
+    target = choose_target_cell(
+        6,
+        {},
+        {2: True, 5: True},
+        {2: 8, 5: 8},
+        card_type="cherry_bomb",
+        water_rows=(3, 4),
+    )
+    assert target is not None and target[1] == 7
+
+
+def test_conveyor_run_masks_lily_pads_and_holds_cherry_bomb(monkeypatch):
+    from unittest.mock import MagicMock
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.state.planted = {(1, 1): "conveyor"}
+    p.state.lily_pads = {(3, 1), (4, 1)}
+    p.seconds = 5.0
+    p.interval = 0.01
+    p.turbo = False
+    p.anchor_check = False
+    p.storm = False
+    p.shm_path = None
+    p.host = p.port = None
+    p.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+
+    fr = frame(2)
+    fake_shm = MagicMock()
+    fake_shm.__enter__.return_value = fake_shm
+    monkeypatch.setattr(play_conveyor, "ShmReader", lambda *_a, **_k: fake_shm)
+
+    fake_tcp = MagicMock()
+    fake_tcp.__enter__.return_value = fake_tcp
+    p._controller = Mock(return_value=fake_tcp)
+
+    def _read_once(_shm, **_k):
+        p._stop_requested = True
+        return fr
+
+    p._read_fresh = _read_once
+    p._soft_end_check = lambda *_a: (None, "")
+    p._check_trophy_popup = lambda *_a: None
+    p._reconcile_planted = lambda *_a: 0
+    p._update_reward_candidate = lambda *_a: None
+    p.plant_conveyor = Mock(return_value=True)
+
+    seen_masked: list[set[tuple[int, int]]] = []
+
+    def _fake_detect_zombies(_bgr, _ref, _lawn, _centers, planted_cells, **_k):
+        seen_masked.append(set(planted_cells))
+        return {}, {}
+
+    monkeypatch.setattr(play_conveyor, "detect_mowers", lambda *_a: [True] * 6)
+    monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
+    monkeypatch.setattr(play_conveyor, "detect_zombies", _fake_detect_zombies)
+    monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
+    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_type", lambda *_a: "cherry_bomb")
+
+    p._stop_requested = False
+    p.run()
+
+    # detect_zombies received both planted cells and bare lily_pads!
+    assert seen_masked == [{(1, 1), (3, 1), (4, 1)}]
+    # Cherry Bomb held on belt when no zombies -> r1 cycle with skip_cherry_hold.
+    p.plant_conveyor.assert_not_called()
+    assert p.state.last_action == "skip_cherry_hold"
+    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["r1"]]
