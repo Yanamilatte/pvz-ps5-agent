@@ -219,18 +219,26 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         orbs: list[tuple[int, int]],
         now: float,
     ) -> list[tuple[int, int]]:
-        """Filter out phantom sun orbs that persist after 2 consecutive visits (10s cooldown)."""
+        """Filter out phantom sun orbs that persist after 2 visits (10s cooldown)."""
         # Expire finished cooldowns.
         for cell, until in list(self.state.orb_cooldown_until.items()):
             if now >= until:
                 self.state.orb_cooldown_until.pop(cell, None)
                 self.state.orb_visit_counts.pop(cell, None)
+                self.state.orb_last_visit_ts.pop(cell, None)
 
-        # Reset visit counters for cells where the orb actually disappeared.
+        # Keep visit counters sticky across brief flickers; expire only after
+        # SUN_ORB_PHANTOM_COOLDOWN_S without a visit so flickering false orbs
+        # still hit SUN_ORB_PHANTOM_MAX_VISITS and enter cooldown.
         orb_set = set(orbs)
         for cell in list(self.state.orb_visit_counts.keys()):
             if cell not in orb_set:
-                self.state.orb_visit_counts.pop(cell, None)
+                last_ts = self.state.orb_last_visit_ts.get(cell)
+                if last_ts is None:
+                    self.state.orb_last_visit_ts[cell] = now
+                elif now - last_ts >= SUN_ORB_PHANTOM_COOLDOWN_S:
+                    self.state.orb_visit_counts.pop(cell, None)
+                    self.state.orb_last_visit_ts.pop(cell, None)
 
         filtered: list[tuple[int, int]] = []
         for cell in orbs:
@@ -239,6 +247,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
             if self.state.orb_visit_counts.get(cell, 0) >= SUN_ORB_PHANTOM_MAX_VISITS:
                 self.state.orb_cooldown_until[cell] = now + SUN_ORB_PHANTOM_COOLDOWN_S
                 self.state.orb_visit_counts.pop(cell, None)
+                self.state.orb_last_visit_ts.pop(cell, None)
                 continue
             filtered.append(cell)
         return filtered

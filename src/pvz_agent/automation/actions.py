@@ -45,6 +45,7 @@ class LawnActions:
             if self.state.orb_visit_counts.get(cell, 0) >= SUN_ORB_PHANTOM_MAX_VISITS:
                 self.state.orb_cooldown_until[cell] = now + SUN_ORB_PHANTOM_COOLDOWN_S
                 self.state.orb_visit_counts.pop(cell, None)
+                self.state.orb_last_visit_ts.pop(cell, None)
                 continue
             active_orbs.append(cell)
         if not active_orbs:
@@ -61,7 +62,10 @@ class LawnActions:
                 self.state.orb_visit_counts[(r, c)] = (
                     self.state.orb_visit_counts.get((r, c), 0) + 1
                 )
-                time.sleep(0.08)
+                self.state.orb_last_visit_ts[(r, c)] = now
+                time.sleep(0.04)
+            else:
+                break
         if collected > 0:
             self.state.last_sweep_ts = now
             self.state.last_action = f"collect_sun:{active_orbs}"
@@ -117,7 +121,7 @@ class LawnActions:
                 right_steps = (target_slot - cur) % n
                 left_steps = (cur - target_slot) % n
                 btn = "r1" if right_steps <= left_steps else "l1"
-            tcp.pulse([btn], hold_ms=55, after_ms=165)
+            tcp.pulse([btn], hold_ms=40, after_ms=125)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_selected_slot(fr.bgr, self.hud_cal) == target_slot
 
@@ -130,7 +134,7 @@ class LawnActions:
     ) -> bool:
         """Move yellow ``[ ]`` grid cursor via D-pad (verify each step)."""
         woke_attempts = 0
-        for _ in range(22):
+        for _ in range(14):
             fr = self._read_fresh(shm, timeout=1.0)
             if fr is None:
                 return False
@@ -144,27 +148,25 @@ class LawnActions:
                 return False
             if cur is None:
                 woke_attempts += 1
-                if woke_attempts > 10:
+                if woke_attempts > 5:
                     print(f'{{"event":"move_dbg","reason":"cur_none","target":[{target_row},{target_col}]}}', flush=True)
                     return False
                 # Pull left/up first in case the cursor drifted off the right/bottom
                 # lawn edge (e.g. col 10 bush margin on Pool), where dpad_right traps it!
-                wake_btn = "dpad_left" if woke_attempts <= 6 else "dpad_up"
-                tcp.pulse([wake_btn], hold_ms=55, after_ms=100)
-                time.sleep(0.04)
+                wake_btn = "dpad_left" if woke_attempts <= 3 else "dpad_up"
+                tcp.pulse([wake_btn], hold_ms=45, after_ms=80)
                 continue
             r, c = cur
             dr = target_row - r
             dc = target_col - c
             if abs(dr) >= abs(dc) and dr != 0:
                 btn = "dpad_down" if dr > 0 else "dpad_up"
-                steps = min(2, abs(dr))
+                steps = min(3, abs(dr))
             else:
                 btn = "dpad_right" if dc > 0 else "dpad_left"
-                steps = min(2, abs(dc))
+                steps = min(3, abs(dc))
             for _ in range(steps):
-                tcp.pulse([btn], hold_ms=45, after_ms=85)
-            time.sleep(0.03)
+                tcp.pulse([btn], hold_ms=35, after_ms=65)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_cursor(fr.bgr, self.lawn, self.centers) == (
             target_row,
@@ -215,7 +217,7 @@ class LawnActions:
         verified = False
         post_sun_val: int | None = None
         # Retry observation, never the irreversible input.
-        tcp.pulse(["cross"], hold_ms=80, after_ms=130)
+        tcp.pulse(["cross"], hold_ms=60, after_ms=110)
         for _ in range(2):
             time.sleep(0.03)
             post_fr = self._read_fresh(shm, min_seq=pre_seq + 1, timeout=1.0)

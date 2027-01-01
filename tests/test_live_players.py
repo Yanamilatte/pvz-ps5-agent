@@ -901,3 +901,60 @@ def test_conveyor_land_row_zero_shooters_beats_water_row_with_shooter():
     assert cell is not None
     assert cell[0] in (1, 2, 5, 6)
     assert cell[1] == 1
+
+
+def test_move_cursor_uses_three_step_burst(monkeypatch):
+    p = player(day.DayAutoPlayer)
+    del p.move_cursor
+    p._read_fresh = Mock(side_effect=[frame(2), frame(6)])
+    monkeypatch.setattr(actions, "detect_cursor", Mock(side_effect=[(1, 1), (1, 4)]))
+    tcp = Mock()
+    assert p.move_cursor(None, tcp, 1, 4)
+    assert [call.args[0] for call in tcp.pulse.call_args_list] == [
+        ["dpad_right"],
+        ["dpad_right"],
+        ["dpad_right"],
+    ]
+
+
+def test_collect_sun_orbs_breaks_on_first_move_failure():
+    p = player(day.DayAutoPlayer)
+    p.move_cursor = Mock(return_value=False)
+    tcp = Mock()
+    assert p.collect_sun_orbs(None, tcp, [(2, 3), (4, 5)], now=10.0) == 0
+    p.move_cursor.assert_called_once_with(None, tcp, 2, 3)
+
+
+def test_filter_sun_orbs_cools_down_flickering_phantom_orb(monkeypatch):
+    p = player(day.DayAutoPlayer)
+    p.move_cursor = Mock(return_value=True)
+    monkeypatch.setattr(actions.time, "sleep", lambda _s: None)
+    tcp = Mock()
+
+    # Visit 1 at t=1.0
+    assert p._filter_sun_orbs([(1, 4)], now=1.0) == [(1, 4)]
+    assert p.collect_sun_orbs(None, tcp, [(1, 4)], now=1.0) == 1
+    assert p.state.orb_visit_counts[(1, 4)] == 1
+
+    # Flickers out for a tick at t=2.0 -> visit count stays sticky!
+    assert p._filter_sun_orbs([], now=2.0) == []
+    assert p.state.orb_visit_counts[(1, 4)] == 1
+
+    # Reappears & Visit 2 at t=3.0
+    assert p._filter_sun_orbs([(1, 4)], now=3.0) == [(1, 4)]
+    assert p.collect_sun_orbs(None, tcp, [(1, 4)], now=3.0) == 1
+    assert p.state.orb_visit_counts[(1, 4)] == 2
+
+    # Flickers out at t=4.0, reappears at t=5.0 -> enters 10s cooldown immediately!
+    assert p._filter_sun_orbs([], now=4.0) == []
+    assert p._filter_sun_orbs([(1, 4)], now=5.0) == []
+    assert p.state.orb_cooldown_until[(1, 4)] == 15.0
+
+    # Still suppressed during cooldown, allowed again at t=15.0
+    assert p._filter_sun_orbs([(1, 4)], now=10.0) == []
+    assert p._filter_sun_orbs([(1, 4)], now=15.0) == [(1, 4)]
+
+    # Single visit that genuinely disappears expires after SUN_ORB_PHANTOM_COOLDOWN_S
+    assert p.collect_sun_orbs(None, tcp, [(2, 5)], now=20.0) == 1
+    assert p._filter_sun_orbs([], now=30.5) == []
+    assert (2, 5) not in p.state.orb_visit_counts

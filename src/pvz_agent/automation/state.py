@@ -9,6 +9,7 @@ class PlayerState:
     planted_at: dict[tuple[int, int], float] = field(default_factory=dict)
     eaten_rows: dict[int, float] = field(default_factory=dict)
     orb_visit_counts: dict[tuple[int, int], int] = field(default_factory=dict)
+    orb_last_visit_ts: dict[tuple[int, int], float] = field(default_factory=dict)
     orb_cooldown_until: dict[tuple[int, int], float] = field(default_factory=dict)
     blocked_cells: dict[tuple[int, int], float] = field(default_factory=dict)
     last_sun: int = 50
