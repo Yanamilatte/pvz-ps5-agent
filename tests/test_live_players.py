@@ -260,3 +260,156 @@ def test_expired_sweep_rejected_before_new_decision(monkeypatch):
         p._observation = frame(4)
         tcp.sweep_stick(1, 2, duration_ms=100)
     sweep.assert_called_once()
+
+
+def test_conveyor_move_fail_blocks_cell():
+    from scripts.play_conveyor import ConveyorState, choose_target_cell
+
+    p = player(ConveyorAutoPlayer)
+    p.state = ConveyorState()
+    p.move_cursor = Mock(return_value=False)
+    tcp = Mock()
+
+    before = time.monotonic()
+    assert not p.plant_conveyor(None, tcp, p.ref_empty, 1, 5, card_type="wall_nut")
+    assert p.state.last_action == "move_fail@(1,5)"
+    assert (1, 5) in p.state.blocked_cells
+    assert p.state.blocked_cells[(1, 5)] >= before + 7.0
+    tcp.pulse.assert_not_called()
+
+    next_cell = choose_target_cell(
+        6,
+        {},
+        {1: True},
+        {1: 7},
+        blocked=set(p.state.blocked_cells.keys()),
+        card_type="wall_nut",
+        water_rows=(3, 4),
+    )
+    assert next_cell is not None and next_cell != (1, 5)
+
+
+@pytest.mark.parametrize("water_rows,expect_skip", [((3, 4), False), ((), True)])
+def test_conveyor_grave_buster_skip_only_without_water(monkeypatch, water_rows, expect_skip):
+    from unittest.mock import MagicMock
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.seconds = 5.0
+    p.interval = 0.01
+    p.turbo = False
+    p.anchor_check = False
+    p.storm = False
+    p.shm_path = None
+    p.host = p.port = None
+    p.lawn = SimpleNamespace(rows=6 if water_rows else 5, cols=9, water_rows=water_rows)
+
+    fr = frame(2)
+    fake_shm = MagicMock()
+    fake_shm.__enter__.return_value = fake_shm
+    monkeypatch.setattr(play_conveyor, "ShmReader", lambda *_a, **_k: fake_shm)
+
+    fake_tcp = MagicMock()
+    fake_tcp.__enter__.return_value = fake_tcp
+    p._controller = Mock(return_value=fake_tcp)
+
+    def _read_once(_shm, **_k):
+        p._stop_requested = True
+        return fr
+
+    p._read_fresh = _read_once
+    p._soft_end_check = lambda *_a: (None, "")
+    p._check_trophy_popup = lambda *_a: None
+    p._reconcile_planted = lambda *_a: 0
+    p._update_reward_candidate = lambda *_a: None
+    p.plant_conveyor = Mock(return_value=True)
+
+    monkeypatch.setattr(play_conveyor, "detect_mowers", lambda *_a: [True] * p.lawn.rows)
+    monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
+    monkeypatch.setattr(play_conveyor, "detect_zombies", lambda *_a, **_k: ({}, {}))
+    monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
+    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_type", lambda *_a: "grave_buster")
+
+    p._stop_requested = False
+    p.run()
+
+    if expect_skip:
+        p.plant_conveyor.assert_not_called()
+        assert p.state.last_action == "skip_grave_buster"
+        assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["r1"]]
+    else:
+        p.plant_conveyor.assert_called_once()
+        assert p.state.last_action != "skip_grave_buster"
+        fake_tcp.pulse.assert_not_called()
+
+
+def test_conveyor_pool_shooter_prefers_backline_and_lily_pads():
+    from scripts.play_conveyor import choose_target_cell
+
+    # Urgent threat on row 1 col 3 -> shooter plants safely in col 1 (backline).
+    cell = choose_target_cell(
+        6,
+        {},
+        {1: True},
+        {1: 3},
+        card_type="default",
+        water_rows=(3, 4),
+    )
+    assert cell == (1, 1)
+
+    # Water row 3 has a lily pad at (3, 1) and an incoming zombie -> shooter lands on (3, 1).
+    cell_water = choose_target_cell(
+        6,
+        {(1, 1): "conveyor", (2, 1): "conveyor", (5, 1): "conveyor", (6, 1): "conveyor"},
+        {3: True},
+        {3: 6},
+        card_type="default",
+        water_rows=(3, 4),
+        lily_pads={(3, 1)},
+    )
+    assert cell_water == (3, 1)
+
+
+@pytest.mark.parametrize("cell_height", [84, 92])
+def test_detect_cursor_pool_6row_and_wallnut_exclusion(cell_height):
+    import json
+    from pathlib import Path
+    import cv2
+    from pvz_agent.automation.perception import detect_cursor
+    from pvz_agent.calibration import profile_geometry
+
+    cfg = json.loads(
+        (Path(__file__).parents[1] / "profiles/pool_calibrated.json").read_text(encoding="utf-8")
+    )
+    cfg["lawn"]["cell_height"] = cell_height
+    _, lawn, centers = profile_geometry(cfg)
+
+    # Build a synthetic 720p Pool lawn with an orange-brown Wall-nut (H=21) on (5, 6)
+    # and a real yellow `[ ]` cursor (H=29, 56x82 px, +4px vertical offset) around a Wall-nut on (1, 5).
+    img = np.full((720, 1280, 3), (40, 120, 40), dtype=np.uint8)
+    wallnut_bgr = tuple(
+        int(x) for x in cv2.cvtColor(np.uint8([[[21, 210, 200]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    )
+    cursor_bgr = tuple(
+        int(x) for x in cv2.cvtColor(np.uint8([[[29, 230, 245]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    )
+
+    # Decoy Wall-nut on (5, 6) with no cursor.
+    wx, wy = centers[(5, 6)]
+    cv2.rectangle(img, (wx - 22, wy - 28), (wx + 22, wy + 28), wallnut_bgr, -1)
+    assert detect_cursor(img, lawn, centers) is None
+
+    # Target Wall-nut + yellow 4-corner `[ ]` cursor on Row 1 Col 5 (1, 5).
+    cx, cy = centers[(1, 5)]
+    cy_actual = cy + 4  # mirrors real Pool Row-1 bracket offset
+    cv2.rectangle(img, (cx - 20, cy_actual - 26), (cx + 20, cy_actual + 26), wallnut_bgr, -1)
+    x0, x1 = cx - 28, cx + 28
+    y0, y1 = cy_actual - 41, cy_actual + 41
+    # Draw 4 yellow L-shaped corner brackets.
+    for bx, dx in ((x0, 12), (x1, -12)):
+        for by, dy in ((y0, 10), (y1, -10)):
+            cv2.line(img, (bx, by), (bx + dx, by), cursor_bgr, 4)
+            cv2.line(img, (bx, by), (bx, by + dy), cursor_bgr, 4)
+
+    assert detect_cursor(img, lawn, centers) == (1, 5)

@@ -61,8 +61,8 @@ PLANT_RECONCILE_MIN_AGE = 3.5
 
 # Column placement priorities.
 THREAT_COL_MAX = 4
-THREAT_COL_ORDER: tuple[int, ...] = (3, 4, 2, 5, 1)
-BUILD_COL_ORDER: tuple[int, ...] = (2, 3, 4, 1, 5)
+THREAT_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5)
+BUILD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5)
 
 # Active green lawn sanity check (used when --anchor-check is disabled).
 # Keep thresholds low enough for Night & Fog conveyor levels (2-10, 4-10).
@@ -73,7 +73,7 @@ STORM_LAWN_MEAN_V_MIN = 3.0
 LAWN_INACTIVE_CONSEC_LIMIT = 3
 
 # Column placement priorities for lily pads on water rows.
-LILY_PAD_COL_ORDER: tuple[int, ...] = (2, 3, 4, 1, 5, 6, 7)
+LILY_PAD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4, 5, 6, 7)
 EXPLOSIVE_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 7)
 WALL_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 2)
 SPIKEWEED_COL_ORDER: tuple[int, ...] = (6, 7, 5, 4, 8)
@@ -427,12 +427,17 @@ def choose_target_cell(
             if _can_plant(r, c):
                 return (r, c)
 
-    # 2. Balanced round-robin build favoring rows with fewer planted cells.
+    # 2. Balanced round-robin build favoring rows with fewer planted cells
+    #    (breaking ties toward rows that have incoming zombies).
     rr_order = [((last_row + offset) % rows) + 1 for offset in range(rows)]
     row_counts = {
         r: sum(1 for (pr, _pc) in planted if pr == r) for r in range(1, rows + 1)
     }
-    ordered_rows = sorted(rr_order, key=lambda r: (row_counts[r], rr_order.index(r)))
+    threat_set = set(threat_rows)
+    ordered_rows = sorted(
+        rr_order,
+        key=lambda r: (row_counts[r], 0 if r in threat_set else 1, rr_order.index(r)),
+    )
 
     for c in BUILD_COL_ORDER:
         for r in ordered_rows:
@@ -716,6 +721,7 @@ class ConveyorAutoPlayer(FreshFrames):
             return False
 
         if not self.move_cursor(shm, tcp, row, col):
+            self.state.blocked_cells[(row, col)] = time.monotonic() + 8.0
             self.state.last_action = f"move_fail@({row},{col})"
             return False
 
@@ -901,8 +907,12 @@ class ConveyorAutoPlayer(FreshFrames):
                             card_type = detect_conveyor_card_type(fr.bgr)
                             if card_type == "empty":
                                 self.state.last_action = "wait_conveyor_card"
-                            elif card_type == "grave_buster" and self.execute:
-                                # Cycle past Grave Buster on conveyor so we don't stall on grass tiles.
+                            elif (
+                                card_type == "grave_buster"
+                                and not self.lawn.water_rows
+                                and self.execute
+                            ):
+                                # Cycle past Grave Buster on Night conveyor (2-10) so we don't stall on grass tiles.
                                 tcp.pulse(["r1"], hold_ms=45, after_ms=140)
                                 self.state.last_action = "skip_grave_buster"
                             else:

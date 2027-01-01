@@ -16,12 +16,13 @@ ANCHOR_RMSE_ACTION_MAX = 65.0
 ANCHOR_LOST_SECONDS = 3.0
 
 # Yellow corner-bracket `[ ]` cursor HSV signature (covers both dimmed pause
-# V~162..199 and full-brightness active lawn V~200..255).
-CURSOR_H_LOW = 18
+# V~162..199 and full-brightness active lawn V~200..255; H>=24 excludes
+# orange-brown Wall-nuts at H~19..23).
+CURSOR_H_LOW = 24
 CURSOR_H_HIGH = 38
 CURSOR_S_MIN = 140
 CURSOR_V_MIN = 155
-CURSOR_CORNER_BOX = 20
+CURSOR_CORNER_BOX = 22
 CURSOR_MIN_CORNER_PX = 12
 CURSOR_MIN_CORNERS = 3
 CURSOR_MIN_TOTAL_PX = 80
@@ -137,6 +138,10 @@ def detect_cursor(
 
     cw = int(round(lawn.calibration.cell_width))
     ch = int(round(lawn.calibration.cell_height))
+    row_ys = sorted({cy for _, cy in centers.values()})
+    if len(row_ys) >= 2:
+        row_pitch = int(round(float(np.median(np.diff(row_ys)))))
+        ch = min(ch, row_pitch + 6)
     cb = min(CURSOR_CORNER_BOX, cw // 3, ch // 3)
 
     best_cell: tuple[int, int] | None = None
