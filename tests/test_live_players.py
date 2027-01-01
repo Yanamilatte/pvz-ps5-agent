@@ -684,7 +684,7 @@ def test_conveyor_plant_unverified_evicts_phantom_lily_pad(monkeypatch):
     assert [c.args[0] for c in tcp.pulse.call_args_list] == [["cross"], ["r1"]]
 
 
-def test_conveyor_run_skips_shovel_with_r1(monkeypatch):
+def test_conveyor_run_skips_shovel_with_l1(monkeypatch):
     from unittest.mock import MagicMock
     from scripts import play_conveyor
 
@@ -723,11 +723,181 @@ def test_conveyor_run_skips_shovel_with_r1(monkeypatch):
     monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
     monkeypatch.setattr(play_conveyor, "detect_zombies", lambda *_a, **_k: ({}, {}))
     monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
-    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_type", lambda *_a: "shovel")
+    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_info", lambda *_a: ("shovel", 855))
 
     p._stop_requested = False
     p.run()
 
     p.plant_conveyor.assert_not_called()
     assert p.state.last_action == "skip_shovel"
-    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["r1"]]
+    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [["l1"]]
+
+
+def test_conveyor_empty_escape_pulses_l1_then_r1_after_three(monkeypatch):
+    from unittest.mock import MagicMock
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.seconds = 20.0
+    p.interval = 0.01
+    p.turbo = False
+    p.anchor_check = False
+    p.storm = False
+    p.shm_path = None
+    p.host = p.port = None
+    p.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+
+    fake_shm = MagicMock()
+    fake_shm.__enter__.return_value = fake_shm
+    monkeypatch.setattr(play_conveyor, "ShmReader", lambda *_a, **_k: fake_shm)
+
+    fake_tcp = MagicMock()
+    fake_tcp.__enter__.return_value = fake_tcp
+    p._controller = Mock(return_value=fake_tcp)
+
+    # Simulate 6 ticks spaced 0.5s apart (>= 0.4s EMPTY_ESCAPE_INTERVAL):
+    # tick 1 -> wait_conveyor_card; ticks 2..4 -> l1; tick 5 -> r1; tick 6 -> l1.
+    tick_clock = iter([10.0, 10.0, 10.0, 10.5, 10.5, 11.0, 11.0, 11.5, 11.5, 12.0, 12.0, 12.5, 12.5, 13.0])
+    last_t = [10.0]
+
+    def _fake_monotonic():
+        try:
+            last_t[0] = next(tick_clock)
+        except StopIteration:
+            last_t[0] += 0.5
+        return last_t[0]
+
+    monkeypatch.setattr(play_conveyor.time, "monotonic", _fake_monotonic)
+    monkeypatch.setattr(play_conveyor.time, "sleep", lambda _s: None)
+
+    reads = [0]
+
+    def _read_six(_shm, **_k):
+        reads[0] += 1
+        if reads[0] >= 6:
+            p._stop_requested = True
+        return frame(reads[0] * 2)
+
+    p._read_fresh = _read_six
+    p._soft_end_check = lambda *_a: (None, "")
+    p._check_trophy_popup = lambda *_a: None
+    p._reconcile_planted = lambda *_a: 0
+    p._update_reward_candidate = lambda *_a: None
+    p.plant_conveyor = Mock(return_value=True)
+
+    monkeypatch.setattr(play_conveyor, "detect_mowers", lambda *_a: [True] * 6)
+    monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
+    monkeypatch.setattr(play_conveyor, "detect_zombies", lambda *_a, **_k: ({}, {}))
+    monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
+    monkeypatch.setattr(play_conveyor, "detect_conveyor_card_info", lambda *_a: ("empty", None))
+
+    p._stop_requested = False
+    p.run()
+
+    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [
+        ["l1"],
+        ["l1"],
+        ["l1"],
+        ["r1"],
+        ["l1"],
+    ]
+    assert p.state.last_action == "escape_empty_belt"
+
+
+def test_conveyor_skip_right_half_pulses_l1_and_flips_after_four(monkeypatch):
+    from unittest.mock import MagicMock
+    from scripts import play_conveyor
+
+    p = player(ConveyorAutoPlayer)
+    p.state = play_conveyor.ConveyorState()
+    p.seconds = 5.0
+    p.interval = 0.01
+    p.turbo = False
+    p.anchor_check = False
+    p.storm = False
+    p.shm_path = None
+    p.host = p.port = None
+    p.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+
+    fake_shm = MagicMock()
+    fake_shm.__enter__.return_value = fake_shm
+    monkeypatch.setattr(play_conveyor, "ShmReader", lambda *_a, **_k: fake_shm)
+
+    fake_tcp = MagicMock()
+    fake_tcp.__enter__.return_value = fake_tcp
+    p._controller = Mock(return_value=fake_tcp)
+
+    reads = [0]
+
+    def _read_five(_shm, **_k):
+        reads[0] += 1
+        if reads[0] >= 5:
+            p._stop_requested = True
+        return frame(reads[0] * 2)
+
+    p._read_fresh = _read_five
+    p._soft_end_check = lambda *_a: (None, "")
+    p._check_trophy_popup = lambda *_a: None
+    p._reconcile_planted = lambda *_a: 0
+    p._update_reward_candidate = lambda *_a: None
+    p.plant_conveyor = Mock(return_value=True)
+
+    monkeypatch.setattr(play_conveyor, "detect_mowers", lambda *_a: [True] * 6)
+    monkeypatch.setattr(play_conveyor, "detect_cursor", lambda *_a: (1, 1))
+    monkeypatch.setattr(play_conveyor, "detect_zombies", lambda *_a, **_k: ({}, {}))
+    monkeypatch.setattr(play_conveyor, "lawn_activity_metrics", lambda *_a: (0.5, 100.0))
+    # Cherry bomb held on the right half of the belt (cx=560 >= 460) -> pulses l1,
+    # then flips to r1 on the 5th consecutive skip in the same direction.
+    monkeypatch.setattr(
+        play_conveyor, "detect_conveyor_card_info", lambda *_a: ("cherry_bomb", 560)
+    )
+    monkeypatch.setattr(play_conveyor.time, "sleep", lambda _s: None)
+
+    p._stop_requested = False
+    p.run()
+
+    assert p.state.last_action == "skip_cherry_hold"
+    assert [c.args[0] for c in fake_tcp.pulse.call_args_list] == [
+        ["l1"],
+        ["l1"],
+        ["l1"],
+        ["l1"],
+        ["r1"],
+    ]
+
+    # plant_unverified on right half (cx >= 460) also pulses l1 instead of r1.
+    p2 = player(ConveyorAutoPlayer)
+    p2.state = play_conveyor.ConveyorState(last_card_cx=600)
+    p2.lawn = SimpleNamespace(rows=6, cols=9, water_rows=(3, 4))
+    p2._observation = frame(2)
+    p2._read_fresh = Mock(return_value=frame(4))
+    monkeypatch.setattr(play_conveyor, "cell_diff_fraction", lambda *_a: 0.4)
+    tcp2 = Mock()
+    assert not p2.plant_conveyor(None, tcp2, p2.ref_empty, 1, 1, card_type="default")
+    assert [c.args[0] for c in tcp2.pulse.call_args_list] == [["cross"], ["l1"]]
+
+
+def test_conveyor_land_row_zero_shooters_beats_water_row_with_shooter():
+    from scripts.play_conveyor import choose_target_cell
+
+    # Land rows 1, 2, 5, 6 have 0 shooters (row 1 even has a Wall-nut blocker),
+    # while water row 3 already has 1 shooter and a bare lily pad at (3, 2) + incoming zombie.
+    # A new shooter MUST go to an undefended land row (0 shooters), NOT water row 3 (1 shooter).
+    cell = choose_target_cell(
+        6,
+        {
+            (1, 5): "wall_nut",
+            (2, 5): "wall_nut",
+            (3, 1): "conveyor",
+            (4, 1): "conveyor",
+        },
+        {3: True},
+        {3: 7},
+        card_type="default",
+        water_rows=(3, 4),
+        lily_pads={(3, 1), (3, 2), (4, 1), (4, 2)},
+    )
+    assert cell is not None
+    assert cell[0] in (1, 2, 5, 6)
+    assert cell[1] == 1
