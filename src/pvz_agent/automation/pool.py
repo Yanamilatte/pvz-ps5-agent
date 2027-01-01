@@ -149,7 +149,7 @@ class PoolAutoPlayer(PoolStrategy, DayAutoPlayer):
         return val
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
-        if now - self.state.last_trophy_check_ts < 2.5:
+        if now - self.state.last_trophy_check_ts < 8.0:
             return
         self.state.last_trophy_check_ts = now
         if now - self.state.last_trophy_ts < 8.0:

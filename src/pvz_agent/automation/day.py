@@ -155,7 +155,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return self.state.last_sun
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
-        if now - self.state.last_trophy_check_ts < 2.5:
+        if now - self.state.last_trophy_check_ts < 8.0:
             return
         self.state.last_trophy_check_ts = now
         if now - self.state.last_trophy_ts < 8.0:
@@ -387,18 +387,38 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                             self.state.last_action = f"turbo_{self.turbo_steps}"
                             continue
 
-                    # Active lawn frame: update perceptions (throttle slow OCR to every 3.5s).
-                    self._check_trophy_popup(fr.bgr, now)
+                    # Active lawn frame: update perceptions (never run sun OCR and
+                    # trophy OCR on the same tick so we stay within the freshness budget).
                     interval = SUN_OCR_INTERVAL if self.state.sun_initialized else 0.5
                     if now - self.state.last_sun_ocr_ts >= interval:
                         self._read_sun(fr.bgr)
                         self.state.last_sun_ocr_ts = time.monotonic()
+                    else:
+                        self._check_trophy_popup(fr.bgr, now)
                     # OCR can take longer than the bridge freshness budget; refresh
                     # the frame instead of throwing away the entire tick.
                     if not current(fr):
-                        fr = self._read_fresh(shm, timeout=0.5)
+                        fr = self._read_fresh(shm, timeout=1.0)
                         if fr is None or not self._input_allowed(fr):
                             expired_ticks += 1
+                            now = time.monotonic()
+                            if now - self.state.last_status_ts >= 5.0:
+                                self.state.last_status_ts = now
+                                print(
+                                    json.dumps(
+                                        {
+                                            "t": round(now - start, 1),
+                                            "event": "expired_tick",
+                                            "expired_ticks": expired_ticks,
+                                            "sun": self.state.last_sun,
+                                            "planted": len(self.state.planted),
+                                            "actions": self.state.actions,
+                                            "last": self.state.last_action,
+                                        },
+                                        ensure_ascii=False,
+                                    ),
+                                    flush=True,
+                                )
                             continue
                         now = time.monotonic()
                     self._reconcile_planted(fr.bgr, now)
@@ -408,6 +428,10 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                         self._tick(fr, shm, tcp, now, elapsed, obs)
                     except ObservationExpired:
                         expired_ticks += 1
+                        now = time.monotonic()
+                        if now - self.state.last_status_ts >= 5.0:
+                            self.state.last_status_ts = now
+                            self._emit_status(now - start, obs.mowers, obs.earliest, obs.orbs)
                         continue
 
                     if not self.execute:

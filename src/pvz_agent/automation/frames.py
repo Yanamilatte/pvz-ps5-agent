@@ -5,10 +5,13 @@ from pvz_agent.transport.shm_reader import Frame, ShmReader, ShmReadError
 from pvz_agent.transport.tcp_client import TcpClient
 
 
+MAX_FRAME_AGE_US = 1_200_000
+
+
 def current(frame: Frame) -> bool:
     # Match pvz_bridge.cpp's CLOCK_MONOTONIC (not mach_absolute_time on Darwin).
     age = time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000 - frame.timestamp_us
-    return frame.stream_connected and not frame.paused_or_stale and 0 <= age <= 500_000
+    return frame.stream_connected and not frame.paused_or_stale and 0 <= age <= MAX_FRAME_AGE_US
 
 
 class ObservationExpired(RuntimeError):
@@ -60,7 +63,7 @@ class GuardedController(TcpClient):
         if frame is None:
             raise RuntimeError("no valid observation")
         if self.sent_seq == frame.seq:
-            frame = player._read_fresh(self.shm, timeout=0.5)
+            frame = player._read_fresh(self.shm, timeout=0.8)
         if frame is None or not current(frame) or player._stop_requested:
             raise ObservationExpired("expired observation")
         if not player._input_allowed(frame):

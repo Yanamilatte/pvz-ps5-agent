@@ -23,7 +23,7 @@ def test_gate_requires_progress_and_recent_connected_stream():
     gate = FreshFrames()
     shm = Mock()
     shm.read.side_effect = [frame(2), frame(2), frame(4, 0), frame(6, 3),
-                            frame(8, age=600_000), frame(10)]
+                            frame(8, age=1_500_000), frame(10)]
     assert gate._read_fresh(shm).seq == 2
     assert gate._read_fresh(shm).seq == 10
     shm.read.side_effect = None
@@ -250,7 +250,7 @@ def test_expired_sweep_rejected_before_new_decision(monkeypatch):
     from pvz_agent.automation.frames import ObservationExpired
     p = player(pool.PoolAutoPlayer)
     p.host = p.port = None
-    p._observation = frame(2, age=600_000)
+    p._observation = frame(2, age=1_500_000)
     sweep = Mock()
     monkeypatch.setattr(TcpClient, "sweep_stick", sweep)
     with p._controller(None) as tcp:
