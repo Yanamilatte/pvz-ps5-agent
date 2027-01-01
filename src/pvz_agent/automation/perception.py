@@ -16,16 +16,16 @@ ANCHOR_RMSE_ACTION_MAX = 65.0
 ANCHOR_LOST_SECONDS = 3.0
 
 # Yellow corner-bracket `[ ]` cursor HSV signature (covers both dimmed pause
-# V~162..199 and full-brightness active lawn V~200..255; H>=24 excludes
-# orange-brown Wall-nuts at H~19..23).
+# V~162..199, bright ice trails S>=125, and full-brightness active lawn
+# V~200..255; H>=24 excludes orange-brown Wall-nuts at H~19..23).
 CURSOR_H_LOW = 24
 CURSOR_H_HIGH = 38
-CURSOR_S_MIN = 140
+CURSOR_S_MIN = 125
 CURSOR_V_MIN = 155
 CURSOR_CORNER_BOX = 22
 CURSOR_MIN_CORNER_PX = 12
 CURSOR_MIN_CORNERS = 3
-CURSOR_MIN_TOTAL_PX = 80
+CURSOR_MIN_TOTAL_PX = 68
 CURSOR_MAX_INTERIOR_FRAC = 0.55
 
 # Selected seed-card pop-up detection: the active card rises into the wooden
@@ -184,7 +184,10 @@ def detect_cursor(
     row_ys = sorted({cy for _, cy in centers.values()})
     if len(row_ys) >= 2:
         row_pitch = int(round(float(np.median(np.diff(row_ys)))))
-        ch = min(ch, row_pitch + 6)
+        # On 6-row Pool (row_pitch~81, cell_height=84), Row 1 brackets sit ~4px
+        # below the calibrated center; allow up to row_pitch+9 (90px) so bottom
+        # corners aren't clipped when a projectile also overlaps a top corner.
+        ch = max(min(ch, row_pitch + 9), min(90, row_pitch + 9))
     cb = min(CURSOR_CORNER_BOX, cw // 3, ch // 3)
 
     best_cell: tuple[int, int] | None = None

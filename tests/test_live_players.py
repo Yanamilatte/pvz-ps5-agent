@@ -1079,3 +1079,125 @@ def test_seed_picker_polls_flyin_and_never_double_toggles(monkeypatch):
     tcp2 = Mock()
     assert picker2.pick_target(None, tcp2, 3, 4, slots=7)
     tcp2.pulse.assert_called_once_with(["cross"], hold_ms=110, after_ms=320)
+
+
+def test_plant_move_fail_blocks_cell_and_move_cursor_step_backoff(monkeypatch, capsys):
+    # 1. LawnActions.plant() sets 8s blocked_cells backoff on move_fail.
+    p = player(pool.PoolAutoPlayer)
+    p.slot_of = {"spikeweed": 5}
+    p.select_slot = Mock(return_value=True)
+    p.move_cursor = Mock(return_value=False)
+    monkeypatch.setattr(actions, "card_ready", lambda *_a: True)
+    tcp = Mock()
+
+    before = time.monotonic()
+    assert not p.plant(None, tcp, p.ref_empty, "spikeweed", 1, 7)
+    assert p.state.last_action == "move_fail:spikeweed@(1,7)"
+    assert (1, 7) in p.state.blocked_cells
+    assert p.state.blocked_cells[(1, 7)] >= before + 7.5
+    tcp.pulse.assert_not_called()
+
+    # 2. move_cursor() drops to 1-step bursts after overshoot so it converges cleanly.
+    p2 = player(day.DayAutoPlayer)
+    del p2.move_cursor
+    p2._read_fresh = Mock(side_effect=[frame(2), frame(4), frame(6), frame(8)])
+    # Start (1,1) -> target (1,4): 3-step burst overshoots to (1,6), then steps back by 1!
+    monkeypatch.setattr(
+        actions, "detect_cursor", Mock(side_effect=[(1, 1), (1, 6), (1, 5), (1, 4)])
+    )
+    tcp2 = Mock()
+    assert p2.move_cursor(None, tcp2, 1, 4)
+    assert [c.args[0] for c in tcp2.pulse.call_args_list] == [
+        ["dpad_right"],
+        ["dpad_right"],
+        ["dpad_right"],
+        ["dpad_left"],
+        ["dpad_left"],
+    ]
+
+    # 3. Exhausting 14 iterations prints move_dbg with reason="max_iters", cur, and target.
+    p3 = player(day.DayAutoPlayer)
+    del p3.move_cursor
+    p3._read_fresh = Mock(side_effect=[frame(i * 2) for i in range(1, 17)])
+    monkeypatch.setattr(actions, "detect_cursor", lambda *_a: (1, 1))
+    tcp3 = Mock()
+    assert not p3.move_cursor(None, tcp3, 1, 7)
+    out = capsys.readouterr().out
+    assert '"reason":"max_iters"' in out
+    assert '"cur":[1,1]' in out
+    assert '"target":[1,7]' in out
+
+
+def test_detect_cursor_occluded_corner_on_ice_trail():
+    import json
+    from pathlib import Path
+    import cv2
+    from pvz_agent.automation.perception import detect_cursor
+    from pvz_agent.calibration import profile_geometry
+
+    cfg = json.loads(
+        (Path(__file__).parents[1] / "profiles/pool_calibrated.json").read_text(encoding="utf-8")
+    )
+    _, lawn, centers = profile_geometry(cfg)
+
+    img = np.full((720, 1280, 3), (40, 120, 40), dtype=np.uint8)
+    # Draw a bright white-blue Zomboni ice trail across Row 1 cols 4..9.
+    x_ice0 = centers[(1, 4)][0] - 36
+    x_ice1 = centers[(1, 9)][0] + 36
+    y_ice = centers[(1, 8)][1]
+    cv2.rectangle(img, (x_ice0, y_ice - 34), (x_ice1, y_ice + 38), (245, 238, 228), -1)
+
+    # Decoy Wall-nut on (5, 6) must still be ignored.
+    wallnut_bgr = tuple(
+        int(x) for x in cv2.cvtColor(np.uint8([[[21, 210, 200]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    )
+    wx, wy = centers[(5, 6)]
+    cv2.rectangle(img, (wx - 22, wy - 28), (wx + 22, wy + 28), wallnut_bgr, -1)
+    assert detect_cursor(img, lawn, centers) is None
+
+    # Draw slightly saturation-washed yellow `[ ]` cursor on Row 1 Col 8 (+4px vertical offset).
+    cursor_bgr = tuple(
+        int(x) for x in cv2.cvtColor(np.uint8([[[29, 132, 245]]]), cv2.COLOR_HSV2BGR)[0, 0]
+    )
+    cx, cy = centers[(1, 8)]
+    cy_actual = cy + 4
+    x0, x1 = cx - 28, cx + 28
+    y0, y1 = cy_actual - 41, cy_actual + 41
+    for bx, dx in ((x0, 12), (x1, -12)):
+        for by, dy in ((y0, 10), (y1, -10)):
+            cv2.line(img, (bx, by), (bx + dx, by), cursor_bgr, 4)
+            cv2.line(img, (bx, by), (bx, by + dy), cursor_bgr, 4)
+
+    # Completely occlude the top-right bracket corner with a cyan Snow Pea projectile.
+    cv2.circle(img, (x1 - 4, y0 + 4), 16, (250, 210, 90), -1)
+
+    assert detect_cursor(img, lawn, centers) == (1, 8)
+
+
+def test_pool_strategy_jalapeno_clears_threatened_land_row():
+    p = player(pool.PoolAutoPlayer)
+    p.land_rows = (1, 2, 5, 6)
+    p.clock = lambda: 100.0
+    p.slot_of = {"sunflower": 1, "lily_pad": 2, "jalapeno": 5, "peashooter": 6}
+    p._is_ready = lambda _frame, name: name in p.slot_of
+
+    # 1. With sun >= 200 and Zomboni/threat on land row 1 at col 6 -> fires jalapeno at (1, 3).
+    p.state.last_sun = 625
+    assert p.choose_action(p.ref_empty, {1: True}, {1: 6}) == ("jalapeno", 1, 3)
+
+    # 2. If (1, 3) is blocked (e.g. iced over), prefers (1, 2) next.
+    p.state.blocked_cells[(1, 3)] = 130.0
+    assert p.choose_action(p.ref_empty, {1: True}, {1: 6}) == ("jalapeno", 1, 2)
+
+    # 3. If cols 1..5 are all occupied, falls back to empty col 6 on that row.
+    p.state.blocked_cells.clear()
+    for c in (1, 2, 3, 4, 5):
+        p.state.planted[(1, c)] = "sunflower"
+    assert p.choose_action(p.ref_empty, {1: True}, {1: 6}) == ("jalapeno", 1, 6)
+
+    # 4. With sun < 200, col 6 does NOT trigger proactive jalapeno, but col 5 DOES.
+    p.state.planted.clear()
+    p.state.last_sun = 125
+    act_col6 = p.choose_action(p.ref_empty, {1: True}, {1: 6})
+    assert act_col6 is None or act_col6[0] != "jalapeno"
+    assert p.choose_action(p.ref_empty, {1: True}, {1: 5}) == ("jalapeno", 1, 3)

@@ -95,13 +95,21 @@ class PoolStrategy:
         row_has_zombie: dict[int, bool],
         earliest_col: dict[int, int | None],
     ) -> tuple[str, int, int] | None:
-        """Emergency cherry_bomb / jalapeno / squash / tangle_kelp if zombie reaches col <= 3."""
+        """Emergency cherry_bomb / jalapeno / squash / tangle_kelp if zombie reaches col <= 3,
+        plus proactive land-row jalapeno (col <= 5, or col <= 6 when sun >= 200) to clear
+        Zombonis and melt ice trails."""
         threat_rows = sorted(
             (r for r, has in row_has_zombie.items() if has and earliest_col[r] is not None),
             key=lambda r: earliest_col[r] or 99,
         )
         urgent = [r for r in threat_rows if (earliest_col[r] or 99) <= 3]
-        if not urgent:
+        jalapeno_max_col = 6 if self.state.last_sun >= 200 else 5
+        jalapeno_land_rows = [
+            r
+            for r in threat_rows
+            if r in self.land_rows and (earliest_col[r] or 99) <= jalapeno_max_col
+        ]
+        if not urgent and not jalapeno_land_rows:
             return None
 
         # 1. Tangle Kelp on bare water for urgent water threats (cheap 25 sun).
@@ -130,10 +138,12 @@ class PoolStrategy:
                     if act is not None:
                         return act
 
-        # 3. Jalapeno (125 sun) clears the entire row.
+        # 3. Jalapeno (125 sun) clears the entire row & melts any ice trail.
+        #    Prefer un-iced backline cols (3, 2, 4, 1, 5) then fall back to any empty col.
+        jalapeno_cols = (3, 2, 4, 1, 5) + tuple(range(6, self.lawn.cols + 1))
         if self._is_ready(frame, "jalapeno"):
             for r in urgent:
-                for c in (3, 2, 4, 1, 5):
+                for c in jalapeno_cols:
                     if r in self.water_rows and (r, c) not in self.lily_pads:
                         continue
                     act = self._plan_cell(frame, "jalapeno", r, c)
@@ -170,6 +180,15 @@ class PoolStrategy:
                     continue
                 for c in (3, 2, 4):
                     act = self._plan_cell(frame, "lily_pad", r, c)
+                    if act is not None:
+                        return act
+
+        # 6. Proactive Jalapeno on threatened land rows (col <= 5, or col <= 6 when
+        #    sun >= 200) to stop Zombonis and melt ice trails before they crush backlines.
+        if jalapeno_land_rows and self._is_ready(frame, "jalapeno"):
+            for r in jalapeno_land_rows:
+                for c in jalapeno_cols:
+                    act = self._plan_cell(frame, "jalapeno", r, c)
                     if act is not None:
                         return act
 

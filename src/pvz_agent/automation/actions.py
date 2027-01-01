@@ -134,6 +134,10 @@ class LawnActions:
     ) -> bool:
         """Move yellow ``[ ]`` grid cursor via D-pad (verify each step)."""
         woke_attempts = 0
+        prev_cur: tuple[int, int] | None = None
+        prev_delta: tuple[int, int] | None = None
+        same_cur_count = 0
+        step_cap = 3
         for _ in range(14):
             fr = self._read_fresh(shm, timeout=1.0)
             if fr is None:
@@ -159,19 +163,38 @@ class LawnActions:
             r, c = cur
             dr = target_row - r
             dc = target_col - c
+            if cur == prev_cur:
+                same_cur_count += 1
+            else:
+                same_cur_count = 0
+            overshot = prev_delta is not None and (
+                (dr != 0 and prev_delta[0] != 0 and (dr > 0) != (prev_delta[0] > 0))
+                or (dc != 0 and prev_delta[1] != 0 and (dc > 0) != (prev_delta[1] > 0))
+            )
+            if same_cur_count >= 2 or overshot:
+                step_cap = 1
+            prev_cur = cur
+            prev_delta = (dr, dc)
             if abs(dr) >= abs(dc) and dr != 0:
                 btn = "dpad_down" if dr > 0 else "dpad_up"
-                steps = min(3, abs(dr))
+                steps = min(step_cap, abs(dr))
             else:
                 btn = "dpad_right" if dc > 0 else "dpad_left"
-                steps = min(3, abs(dc))
+                steps = min(step_cap, abs(dc))
             for _ in range(steps):
                 tcp.pulse([btn], hold_ms=35, after_ms=65)
         fr = self._read_fresh(shm, timeout=0.5)
-        return fr is not None and detect_cursor(fr.bgr, self.lawn, self.centers) == (
-            target_row,
-            target_col,
+        final_cur = (
+            detect_cursor(fr.bgr, self.lawn, self.centers) if fr is not None else None
         )
+        if final_cur == (target_row, target_col):
+            return True
+        cur_json = f"[{final_cur[0]},{final_cur[1]}]" if final_cur is not None else "null"
+        print(
+            f'{{"event":"move_dbg","reason":"max_iters","cur":{cur_json},"target":[{target_row},{target_col}]}}',
+            flush=True,
+        )
+        return False
 
     def plant(
         self,
@@ -197,6 +220,7 @@ class LawnActions:
             self.state.last_action = f"select_fail:{plant_name}"
             return False
         if not self.move_cursor(shm, tcp, row, col):
+            self.state.blocked_cells[(row, col)] = time.monotonic() + 8.0
             self.state.last_action = f"move_fail:{plant_name}@({row},{col})"
             return False
 
