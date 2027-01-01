@@ -430,15 +430,18 @@ class SeedPicker(FreshFrames):
             tcp.pulse(["cross"], hold_ms=110, after_ms=320)
             last_seq += 1
 
-            # Poll up to 0.6s for the flying card to land in the top seed bank
+            # Poll 4x (~0.48s total) for the flying card to land in the top seed bank
             # (avoids double-pressing cross while the card is mid-flight).
             after = before
-            poll_deadline = time.monotonic() + 0.6
-            while time.monotonic() < poll_deadline and not self._stop_requested:
+            for poll_idx in range(4):
+                if self._stop_requested:
+                    break
+                if poll_idx > 0:
+                    time.sleep(0.12)
                 fr_post = self._read_fresh(shm, min_seq=last_seq, timeout=0.5)
                 if fr_post is None:
                     continue
-                last_seq = fr_post.seq
+                last_seq = fr_post.seq + 1
                 after = count_filled_slots(fr_post.bgr, max_slots=slots)
                 if after > before:
                     self._emit(
@@ -449,7 +452,6 @@ class SeedPicker(FreshFrames):
                         attempt=attempt,
                     )
                     return True
-                time.sleep(0.06)
 
             self._emit(
                 "pick_retry",
@@ -458,10 +460,22 @@ class SeedPicker(FreshFrames):
                 after=after,
                 attempt=attempt,
             )
-            # Re-verify cursor is still on target before retrying cross.
+            # Re-verify cursor is still on target before retrying cross, and
+            # check whether the card finished landing in the meantime so we
+            # never double-toggle (unpick) an already-picked card.
             ok, fr_re = self.move_cursor_to(shm, tcp, target_row, target_col)
             if not ok or fr_re is None:
                 return False
+            after_re = count_filled_slots(fr_re.bgr, max_slots=slots)
+            if after_re > before:
+                self._emit(
+                    "picked",
+                    target=[target_row, target_col],
+                    before=before,
+                    after=after_re,
+                    attempt=attempt,
+                )
+                return True
             last_seq = fr_re.seq
 
         return False

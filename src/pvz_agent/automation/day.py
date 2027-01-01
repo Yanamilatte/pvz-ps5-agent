@@ -22,6 +22,7 @@ from pvz_agent.automation.perception import (
     REWARD_MIN_ELAPSED_S,
     REWARD_STATIONARY_S,
     SUN_OCR_INTERVAL,
+    anchor_occluded_by_fx,
     anchor_rmse,
     cell_diff_fraction,
     detect_reward_card,
@@ -142,7 +143,11 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return plant.cost if plant is not None else 100
 
     def _input_allowed(self, frame: Frame) -> bool:
-        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX
+        if self.anchor is None:
+            return True
+        if anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX:
+            return True
+        return anchor_occluded_by_fx(frame.bgr, self.anchor)
 
     def _read_sun(self, frame: np.ndarray) -> int:
         raw_val = read_sun(frame, self.classifier._get_engine())
@@ -376,7 +381,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                         continue
 
                     rmse = anchor_rmse(fr.bgr, self.anchor)
-                    if rmse >= ANCHOR_RMSE_MAX:
+                    if rmse >= ANCHOR_RMSE_MAX and not anchor_occluded_by_fx(fr.bgr, self.anchor):
                         if self.state.anchor_lost_since is None:
                             self.state.anchor_lost_since = now
                         elif now - self.state.anchor_lost_since >= ANCHOR_LOST_SECONDS:

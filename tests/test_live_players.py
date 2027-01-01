@@ -958,3 +958,124 @@ def test_filter_sun_orbs_cools_down_flickering_phantom_orb(monkeypatch):
     assert p.collect_sun_orbs(None, tcp, [(2, 5)], now=20.0) == 1
     assert p._filter_sun_orbs([], now=30.5) == []
     assert (2, 5) not in p.state.orb_visit_counts
+
+
+@pytest.mark.parametrize(
+    "reason,expect_blocked",
+    [
+        ("timeout", False),
+        ("anchor", False),
+        ("slot", False),
+        ("cursor", True),
+        ("not_ready", True),
+    ],
+)
+def test_plant_cancelled_logs_reason_and_blocks_cursor_or_not_ready(
+    monkeypatch, reason, expect_blocked
+):
+    p = player(pool.PoolAutoPlayer)
+    tcp = Mock()
+    monkeypatch.setattr(
+        actions,
+        "card_ready",
+        Mock(side_effect=[True, False] if reason == "not_ready" else [True, True]),
+    )
+    monkeypatch.setattr(
+        actions,
+        "detect_selected_slot",
+        lambda *_a: 2 if reason == "slot" else 1,
+    )
+    monkeypatch.setattr(
+        actions,
+        "detect_cursor",
+        lambda *_a: (5, 2) if reason == "cursor" else (6, 2),
+    )
+    if reason == "anchor":
+        p._input_allowed = lambda _fr: False
+    p._read_fresh = Mock(return_value=None if reason == "timeout" else frame(2))
+
+    before = time.monotonic()
+    assert not p.plant(None, tcp, p.ref_empty, "sunflower", 6, 2)
+    tcp.pulse.assert_not_called()
+    assert p.state.last_action == f"plant_cancelled:{reason}:sunflower@(6,2)"
+    if expect_blocked:
+        assert (6, 2) in p.state.blocked_cells
+        assert p.state.blocked_cells[(6, 2)] >= before + 3.5
+    else:
+        assert (6, 2) not in p.state.blocked_cells
+
+
+def test_anchor_occluded_by_fx_allows_sun_blocks_pause_victory_gameover():
+    from pvz_agent.automation.perception import anchor_occluded_by_fx
+
+    p = player(pool.PoolAutoPlayer)
+    tpl = np.full((52, 52, 3), (52, 66, 97), dtype=np.uint8)
+    p.anchor = (628, 26, tpl)
+
+    def _active_base() -> np.ndarray:
+        img = np.zeros((720, 1280, 3), dtype=np.uint8)
+        # Wooden top rail (BGR: R > G > B, 50 <= R <= 150, B <= 70)
+        img[12:18, 116:550] = (35, 65, 110)
+        # Bright cream sun counter box (high V, low S)
+        img[86:110, 22:80] = (205, 232, 245)
+        # Shovel anchor region
+        img[26:78, 628:680] = tpl
+        return img
+
+    # 1. Clean active frame -> allowed
+    clean = _active_base()
+    assert p._input_allowed(Frame(2, 0, 1, clean))
+
+    # 2. Glowing yellow sun orb flying over the shovel (rmse >> 65) -> allowed via FX check
+    sun_occluded = _active_base()
+    sun_occluded[26:78, 628:680] = (80, 235, 250)  # bright yellow sun glow
+    assert anchor_occluded_by_fx(sun_occluded, p.anchor)
+    assert p._input_allowed(Frame(4, 0, 1, sun_occluded))
+
+    # 3. Zombie entering house / game over: shovel disappears revealing blue sky -> blocked
+    blue_sky = _active_base()
+    blue_sky[26:78, 628:680] = (242, 198, 105)
+    assert not anchor_occluded_by_fx(blue_sky, p.anchor)
+    assert not p._input_allowed(Frame(6, 0, 1, blue_sky))
+
+    # 4. Dimmed pause screen (rmse >= 75 on real pause captures) -> blocked
+    paused = (clean.astype(np.float32) * 0.45).astype(np.uint8)
+    paused[26:78, 628:680] = (0, 0, 0)
+    assert not anchor_occluded_by_fx(paused, p.anchor)
+    assert not p._input_allowed(Frame(8, 0, 1, paused))
+
+    # 5. Victory parchment screen -> blocked
+    victory = np.full((720, 1280, 3), (120, 175, 225), dtype=np.uint8)
+    assert not anchor_occluded_by_fx(victory, p.anchor)
+    assert not p._input_allowed(Frame(10, 0, 1, victory))
+
+
+def test_seed_picker_polls_flyin_and_never_double_toggles(monkeypatch):
+    monkeypatch.setattr(seed_picker.time, "sleep", lambda _s: None)
+
+    # Case 1: Card fly-in lands on the 3rd poll -> single cross press, no retry.
+    picker = seed_picker.SeedPicker(execute=True)
+    picker.move_cursor_to = Mock(return_value=(True, frame(2)))
+    picker._read_fresh = Mock(side_effect=[frame(4), frame(6), frame(8)])
+    monkeypatch.setattr(
+        seed_picker,
+        "count_filled_slots",
+        Mock(side_effect=[0, 0, 0, 1]),
+    )
+    tcp = Mock()
+    assert picker.pick_target(None, tcp, 2, 3, slots=7)
+    tcp.pulse.assert_called_once_with(["cross"], hold_ms=110, after_ms=320)
+
+    # Case 2: Card lands after the 4 polls during move_cursor_to re-verification ->
+    # detects landed card on fr_re and returns True without pressing cross a 2nd time!
+    picker2 = seed_picker.SeedPicker(execute=True)
+    picker2.move_cursor_to = Mock(side_effect=[(True, frame(2)), (True, frame(14))])
+    picker2._read_fresh = Mock(side_effect=[frame(4), frame(6), frame(8), frame(10)])
+    monkeypatch.setattr(
+        seed_picker,
+        "count_filled_slots",
+        Mock(side_effect=[0, 0, 0, 0, 0, 1]),
+    )
+    tcp2 = Mock()
+    assert picker2.pick_target(None, tcp2, 3, 4, slots=7)
+    tcp2.pulse.assert_called_once_with(["cross"], hold_ms=110, after_ms=320)

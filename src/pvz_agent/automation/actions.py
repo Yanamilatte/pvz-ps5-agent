@@ -201,11 +201,22 @@ class LawnActions:
             return False
 
         pre_fr = self._read_fresh(shm, timeout=0.8)
-        if (pre_fr is None or not self._input_allowed(pre_fr)
-                or detect_selected_slot(pre_fr.bgr, self.hud_cal) != slot
-                or detect_cursor(pre_fr.bgr, self.lawn, self.centers) != (row, col)
-                or not card_ready(pre_fr.bgr, self.hud_cal, slot)):
-            self.state.last_action = f"plant_cancelled:{plant_name}@({row},{col})"
+        cancel_reason: str | None = None
+        if pre_fr is None:
+            cancel_reason = "timeout"
+        elif not self._input_allowed(pre_fr):
+            cancel_reason = "anchor"
+        elif detect_selected_slot(pre_fr.bgr, self.hud_cal) != slot:
+            cancel_reason = "slot"
+        elif detect_cursor(pre_fr.bgr, self.lawn, self.centers) != (row, col):
+            cancel_reason = "cursor"
+        elif not card_ready(pre_fr.bgr, self.hud_cal, slot):
+            cancel_reason = "not_ready"
+
+        if cancel_reason is not None:
+            if cancel_reason in ("cursor", "not_ready"):
+                self.state.blocked_cells[(row, col)] = time.monotonic() + 4.0
+            self.state.last_action = f"plant_cancelled:{cancel_reason}:{plant_name}@({row},{col})"
             return False
         pre_img = pre_fr.bgr
         pre_seq = pre_fr.seq

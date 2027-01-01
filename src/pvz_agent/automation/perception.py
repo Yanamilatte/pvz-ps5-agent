@@ -113,6 +113,49 @@ def anchor_rmse(frame: np.ndarray, anchor: tuple[int, int, np.ndarray]) -> float
     return float(np.sqrt(np.mean(diff * diff)))
 
 
+def anchor_occluded_by_fx(
+    frame: np.ndarray,
+    anchor: tuple[int, int, np.ndarray],
+) -> bool:
+    """Return True iff the anchor ROI is transiently occluded by bright warm/white FX
+    (e.g. a flying sun orb or snow particle) while the active gameplay top-left HUD
+    (bright cream sun counter + wooden seed-bank top rail) is still intact.
+
+    Genuine non-active screens fail this check:
+    - Pause dims the HUD (sun counter V_p80 drops well below 190).
+    - Victory / seed-select replace the wooden seed-bank rail.
+    - Game-over / zombie-entering-house hides the shovel revealing blue/dark sky
+      (no warm/white bright pixels in the anchor ROI).
+    """
+    validate_frame(frame)
+    ax, ay, tmpl = anchor
+    h, w = tmpl.shape[:2]
+    crop = frame[ay : ay + h, ax : ax + w]
+    if crop.size == 0:
+        return False
+    hsv = to_hsv(crop)
+    warm_bright = float(
+        (
+            (hsv[:, :, 2] >= 195)
+            & (crop[:, :, 2].astype(np.int16) >= crop[:, :, 0].astype(np.int16) - 10)
+        ).mean()
+    )
+    if warm_bright < 0.10:
+        return False
+
+    sun_box = frame[86:110, 22:80]
+    sb_hsv = to_hsv(sun_box)
+    if (
+        float(np.percentile(sb_hsv[:, :, 2], 80)) < 190.0
+        or float(sb_hsv[:, :, 1].mean()) > 100.0
+    ):
+        return False
+
+    rail = frame[12:18, 116:550]
+    rm = rail.mean(axis=(0, 1))  # B, G, R
+    return bool((rm[2] > rm[1] > rm[0]) and (50.0 <= rm[2] <= 150.0) and (rm[0] <= 70.0))
+
+
 def detect_cursor(
     frame: np.ndarray,
     lawn: LawnPerception,
