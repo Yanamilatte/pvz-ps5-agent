@@ -676,6 +676,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help='Semicolon-separated 1-based "row,col" targets, e.g. "1,1;1,2;1,3;1,4;2,1;2,2;2,3"',
     )
     p.add_argument(
+        "--plants",
+        type=str,
+        default=None,
+        help='Comma-separated plant names/ids/Chinese names resolved via Replanted gamedata, e.g. "sunflower,peashooter,wall_nut"',
+    )
+    p.add_argument(
+        "--level",
+        type=str,
+        default=None,
+        help='Auto-recommend counter-deck targets from Replanted level data, e.g. "3-6" or "cloudy-1"',
+    )
+    p.add_argument(
         "--slots",
         type=int,
         default=7,
@@ -746,10 +758,20 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(out, ensure_ascii=False))
         return 0
 
-    if not args.targets:
-        parser.error("--targets is required unless --check-frame is provided")
+    if args.targets:
+        targets = parse_targets(args.targets)
+    elif args.plants:
+        from pvz_agent.gamedata import resolve_chooser_targets
 
-    targets = parse_targets(args.targets)
+        plant_list = [p.strip() for p in args.plants.split(",") if p.strip()]
+        targets = resolve_chooser_targets(plant_list)
+    elif args.level:
+        from pvz_agent.gamedata import analyze_level
+
+        analysis = analyze_level(args.level, max_slots=args.slots)
+        targets = list(analysis.chooser_targets)
+    else:
+        parser.error("one of --targets, --plants, or --level is required unless --check-frame is provided")
     picker = SeedPicker(
         execute=args.execute,
         shm_path=args.shm,

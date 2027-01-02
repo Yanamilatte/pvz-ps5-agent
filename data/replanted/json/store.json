@@ -1,0 +1,740 @@
+{
+  "source_bundle": "defaultlocalgroup_assets_storedata_229e761651aa13d592829e38325ea71c.bundle",
+  "localization_bundle": "localization_sony_assets_all_7aa9f8ac638d1cbbf7a8930fe5335d8d.bundle",
+  "count": 28,
+  "items": [
+    {
+      "m_Name": "Store-ExtraSeedSlot",
+      "m_order": 0,
+      "m_entryName": "$EXTRA_SEED_SLOT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "75d981afb747c314d985c27925451bc6",
+        "m_SubObjectName": "SPR_Store_Item_SeedPackets"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2011",
+      "m_coinCost": [
+        750,
+        5000,
+        20000,
+        50000
+      ],
+      "m_storeItem": 21,
+      "m_pageIndex": 0,
+      "m_entryIndex": 0,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2011,
+      "name": {
+        "en": "Extra Seed Slot",
+        "zh_hans": "额外种子槽"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This extra seed slot will let you choose 7 plants per level!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这个额外的种子槽让你每关可选 7 种植物！"
+      }
+    },
+    {
+      "m_Name": "Store-PoolCleaner",
+      "m_order": 1,
+      "m_entryName": "$POOL_CLEANER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "7e15cda91281ff948a872fe786c9a537",
+        "m_SubObjectName": "SPR_Store_Item_PoolCleaner"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2026",
+      "m_coinCost": [
+        1000
+      ],
+      "m_storeItem": 22,
+      "m_pageIndex": 0,
+      "m_entryIndex": 1,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2026,
+      "name": {
+        "en": "Pool Cleaner",
+        "zh_hans": "泳池清洁车"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}These Pool Cleaners add an extra line of defense on levels with a pool!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这些泳池清洁车能为泳池关卡多加一道额外防线！"
+      }
+    },
+    {
+      "m_Name": "Store-Rake",
+      "m_order": 2,
+      "m_entryName": "$RAKE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dc567afd8deb48849a435f9175be3254",
+        "m_SubObjectName": "SPR_Store_Item_Rake"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2028",
+      "m_coinCost": [
+        200
+      ],
+      "m_storeItem": 24,
+      "m_pageIndex": 0,
+      "m_entryIndex": 2,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2028,
+      "name": {
+        "en": "Rake",
+        "zh_hans": "干草叉"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Garden Rake takes out the first zombie that steps on it! It lasts for 3 levels!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这把干草叉能击倒第一个踩到它的僵尸！它可以持续使用 3 关！"
+      }
+    },
+    {
+      "m_Name": "Store-RoofCleaner",
+      "m_order": 3,
+      "m_entryName": "$ROOF_CLEANER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "0b1890fce9183ca43833464df55dcd5b",
+        "m_SubObjectName": "SPR_Store_Item_RootCleaner"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2027",
+      "m_coinCost": [
+        3000
+      ],
+      "m_storeItem": 23,
+      "m_pageIndex": 0,
+      "m_entryIndex": 3,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2027,
+      "name": {
+        "en": "Roof Cleaner",
+        "zh_hans": "屋顶清洁车"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}These Roof Cleaners add an extra line of defense for those difficult roof levels!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这些屋顶清洁车能为屋顶关卡多加一道额外防线！"
+      }
+    },
+    {
+      "m_Name": "Store-GatlingPea",
+      "m_order": 4,
+      "m_entryName": "$GATLING_PEA",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "502f66d4a5836e14da79b977b342cbb8",
+        "m_SubObjectName": "SPR_Store_Item_GatlingPea"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2000",
+      "m_coinCost": [
+        5000
+      ],
+      "m_storeItem": 0,
+      "m_pageIndex": 0,
+      "m_entryIndex": 4,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2000,
+      "name": {
+        "en": "Gatling Pea",
+        "zh_hans": "机枪豌豆"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your repeaters to turn them into gatling peas! Gatling peas shoot four peas at a time!",
+        "zh_hans": "\n{NO_SOUND}{NO_CLICK}把这些种在你的双重射手上，让它们变成机枪豌豆！机枪豌豆一次能射出 4 颗豌豆！"
+      }
+    },
+    {
+      "m_Name": "Store-TwinSunflower",
+      "m_order": 5,
+      "m_entryName": "$TWIN_SUNFLOWER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "d4a382e72211172409f474e929a94ca1",
+        "m_SubObjectName": "SPR_Store_Item_TwinSunflower"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2001",
+      "m_coinCost": [
+        5000
+      ],
+      "m_storeItem": 1,
+      "m_pageIndex": 0,
+      "m_entryIndex": 5,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2001,
+      "name": {
+        "en": "Twin Sunflower",
+        "zh_hans": "双胞向日葵"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your sunflowers to turn them into twin sunflowers! Twin sunflowers give twice as much sun as a sunflower!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的向日葵上，让它们变成双胞向日葵！双胞向日葵提供的阳光是向日葵的 2 倍！"
+      }
+    },
+    {
+      "m_Name": "Store-GloomShroom",
+      "m_order": 6,
+      "m_entryName": "$GLOOM_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "bfc0969ccbe5890419cd53819f8f1dd0",
+        "m_SubObjectName": "SPR_Store_Item_GloomShroom"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2002",
+      "m_coinCost": [
+        7500
+      ],
+      "m_storeItem": 2,
+      "m_pageIndex": 0,
+      "m_entryIndex": 6,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2002,
+      "name": {
+        "en": "Gloom-shroom",
+        "zh_hans": "忧郁菇"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your fume-shrooms to turn them into gloom-shrooms! Gloom-shrooms do rapid attacks in a small area!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的毒泡蘑菇上，让它们变成忧郁菇！忧郁菇能在小范围内做迅速的攻击！"
+      }
+    },
+    {
+      "m_Name": "Store-Cattail",
+      "m_order": 7,
+      "m_entryName": "$CATTAIL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "c78879535d9ecff48a7c4418a4a92779",
+        "m_SubObjectName": "SPR_Store_Item_Cattail"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2003",
+      "m_coinCost": [
+        10000
+      ],
+      "m_storeItem": 3,
+      "m_pageIndex": 0,
+      "m_entryIndex": 7,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2003,
+      "name": {
+        "en": "Cattail",
+        "zh_hans": "猫尾草"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your lily pads to turn them into cattails! Cattails can attack any lane and take down balloon zombies!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的莲叶上，让它们变成猫尾草！猫尾草能攻击任何一条线路，而且能打下气球僵尸！"
+      }
+    },
+    {
+      "m_Name": "Store-Spikerock",
+      "m_order": 8,
+      "m_entryName": "$SPIKEROCK",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "61023f6935dd5bf4f920f8d098bdc5f4",
+        "m_SubObjectName": "SPR_Store_Item_Spikerock"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2006",
+      "m_coinCost": [
+        7500
+      ],
+      "m_storeItem": 6,
+      "m_pageIndex": 1,
+      "m_entryIndex": 0,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2006,
+      "name": {
+        "en": "Spikerock",
+        "zh_hans": "钢地刺"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your spikeweeds to turn them into spikerocks! Spikerocks do twice the damage and are extremely durable!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的荆棘草上，让它们变成钢地刺！钢地刺有着 2 倍的攻击力，且非常耐用！"
+      }
+    },
+    {
+      "m_Name": "Store-GoldMagnet",
+      "m_order": 9,
+      "m_entryName": "$GOLD_MAGNET",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5f6bb8f9f74eed24f885fc2259fd2ccc",
+        "m_SubObjectName": "SPR_Store_Item_GoldMagnet"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2005",
+      "m_coinCost": [
+        3000
+      ],
+      "m_storeItem": 5,
+      "m_pageIndex": 1,
+      "m_entryIndex": 1,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2005,
+      "name": {
+        "en": "Gold Magnet",
+        "zh_hans": "吸金菇"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your magnet-shrooms to turn them into gold magnets! Gold magnets collect coins and diamonds for you!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的磁力菇上，让它们变成吸金菇！吸金菇会帮助你收集金币和钻石！"
+      }
+    },
+    {
+      "m_Name": "Store-WinterMelon",
+      "m_order": 10,
+      "m_entryName": "$WINTER_MELON",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "a84b3bda57f87244ea2120205315cc95",
+        "m_SubObjectName": "SPR_Store_Item_WinterMelon"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2004",
+      "m_coinCost": [
+        10000
+      ],
+      "m_storeItem": 4,
+      "m_pageIndex": 1,
+      "m_entryIndex": 2,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2004,
+      "name": {
+        "en": "Winter Melon",
+        "zh_hans": "冰西瓜"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your melon-pults to turn them into winter melons! Winter melons do heavy damage and slow groups of zombies!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的西瓜投手上，让它们变成冰西瓜！冰西瓜能造成非常高的伤害，并减缓尸群的速度！"
+      }
+    },
+    {
+      "m_Name": "Store-CobCannon",
+      "m_order": 11,
+      "m_entryName": "$COB_CANNON",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "6e600b8bbd46e2840893204ae406b259",
+        "m_SubObjectName": "SPR_Store_Item_CobCannon"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2007",
+      "m_coinCost": [
+        20000
+      ],
+      "m_storeItem": 7,
+      "m_pageIndex": 1,
+      "m_entryIndex": 3,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2007,
+      "name": {
+        "en": "Cob Cannon",
+        "zh_hans": "玉米加农炮"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Plant these on your kernel-pults to turn them into cob cannons! Click on a cob cannon to launch a deadly attack!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}把这些种在你的玉米投手上，让它们变成玉米加农炮！点击玉米加农炮，发动致命的攻击！",
+        "en_gamepad": "{NO_SOUND}{NO_CLICK}Plant these on your kernel-pults to turn them into cob cannons! Press <sprite=0> on a cob cannon to launch a deadly attack!",
+        "zh_hans_gamepad": "{NO_SOUND}{NO_CLICK}把这些种在你的玉米投手上，让它们变成玉米加农炮！对玉米加农炮按下<sprite=0>，发动致命的攻击！"
+      }
+    },
+    {
+      "m_Name": "Store-Imitator",
+      "m_order": 12,
+      "m_entryName": "$IMITATER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e7a654214c0bf784fa95f6f42a5d38a8",
+        "m_SubObjectName": "SPR_Store_Item_Imitator"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2008",
+      "m_coinCost": [
+        30000
+      ],
+      "m_storeItem": 8,
+      "m_pageIndex": 1,
+      "m_entryIndex": 4,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2008,
+      "name": {
+        "en": "Imitater",
+        "zh_hans": "模仿者"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Imitater lets you have two of the same plant during a level!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这个模仿者可以让你在一关中拥有两株相同的植物！"
+      }
+    },
+    {
+      "m_Name": "Store-FirstAid",
+      "m_order": 13,
+      "m_entryName": "$FIRST_AID",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "b6c4bffd4cec1e3449d01cdde7aa15f3",
+        "m_SubObjectName": "SPR_Store_Item_FirstAid"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2033",
+      "m_coinCost": [
+        2000
+      ],
+      "m_storeItem": 29,
+      "m_pageIndex": 1,
+      "m_entryIndex": 5,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2033,
+      "name": {
+        "en": "First Aid",
+        "zh_hans": "急救包"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Wall-nut First Aid lets you plant fresh new wall-nuts over damaged ones!  Works for tall-nuts and pumpkins too!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}坚果急救包可以让你将新的坚果墙种在受伤的坚果墙上！对高坚果和南瓜同样有效！"
+      }
+    },
+    {
+      "m_Name": "Store-MarigoldSprout1",
+      "m_order": 14,
+      "m_entryName": "$MARIGOLD_SPROUT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "bfa7e27a845e1b74895b9413601d768c",
+        "m_SubObjectName": "SPR_Store_Item_MarigoldSprout"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2010",
+      "m_coinCost": [
+        2500
+      ],
+      "m_storeItem": 10,
+      "m_pageIndex": 2,
+      "m_entryIndex": 0,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2010,
+      "name": {
+        "en": "Marigold Sprout",
+        "zh_hans": "金盏花苗"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Marigold Sprout goes in your Zen Garden! Grow it to full-size, and it'll reward you nicely!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这株金盏花苗可以种在你的禅境花园！记得把它培养成熟，它会丰厚地回报你的！"
+      }
+    },
+    {
+      "m_Name": "Store-MarigoldSprout2",
+      "m_order": 15,
+      "m_entryName": "$MARIGOLD_SPROUT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "bfa7e27a845e1b74895b9413601d768c",
+        "m_SubObjectName": "SPR_Store_Item_MarigoldSprout"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2010",
+      "m_coinCost": [
+        2500
+      ],
+      "m_storeItem": 11,
+      "m_pageIndex": 2,
+      "m_entryIndex": 1,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2010,
+      "name": {
+        "en": "Marigold Sprout",
+        "zh_hans": "金盏花苗"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Marigold Sprout goes in your Zen Garden! Grow it to full-size, and it'll reward you nicely!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这株金盏花苗可以种在你的禅境花园！记得把它培养成熟，它会丰厚地回报你的！"
+      }
+    },
+    {
+      "m_Name": "Store-MarigoldSprout3",
+      "m_order": 16,
+      "m_entryName": "$MARIGOLD_SPROUT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "bfa7e27a845e1b74895b9413601d768c",
+        "m_SubObjectName": "SPR_Store_Item_MarigoldSprout"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2010",
+      "m_coinCost": [
+        2500
+      ],
+      "m_storeItem": 12,
+      "m_pageIndex": 2,
+      "m_entryIndex": 2,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2010,
+      "name": {
+        "en": "Marigold Sprout",
+        "zh_hans": "金盏花苗"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Marigold Sprout goes in your Zen Garden! Grow it to full-size, and it'll reward you nicely!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这株金盏花苗可以种在你的禅境花园！记得把它培养成熟，它会丰厚地回报你的！"
+      }
+    },
+    {
+      "m_Name": "Store-GoldenWateringCan",
+      "m_order": 17,
+      "m_entryName": "$GOLDEN_WATERING_CAN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "941680cb467b17941b912cf117ff5555",
+        "m_SubObjectName": "SPR_Store_Item_GoldenWateringCan"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2019",
+      "m_coinCost": [
+        10000
+      ],
+      "m_storeItem": 13,
+      "m_pageIndex": 2,
+      "m_entryIndex": 3,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2019,
+      "name": {
+        "en": "Golden Watering Can",
+        "zh_hans": "黄金洒水壶"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}The Golden Watering Can lets you water several plants at once!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}黄金洒水壶，能让你一次为多株植物浇灌！"
+      }
+    },
+    {
+      "m_Name": "Store-Fertilizer",
+      "m_order": 18,
+      "m_entryName": "$FERTILIZER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "ed865106ffcb9924b9a02329946f6a5f",
+        "m_SubObjectName": "SPR_Store_Item_Fertilizer"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2020",
+      "m_coinCost": [
+        750
+      ],
+      "m_storeItem": 14,
+      "m_pageIndex": 2,
+      "m_entryIndex": 4,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2020,
+      "name": {
+        "en": "Fertilizer",
+        "zh_hans": "肥料"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Your Zen Garden plants need fertilizer to grow!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}你禅境花园里的植物需要施肥！"
+      }
+    },
+    {
+      "m_Name": "Store-BugSpray",
+      "m_order": 19,
+      "m_entryName": "$BUG_SPRAY",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "78a8ab05ec9b5c64498088b684bc7f82",
+        "m_SubObjectName": "SPR_Store_Item_BugSpray"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2022",
+      "m_coinCost": [
+        1000
+      ],
+      "m_storeItem": 15,
+      "m_pageIndex": 2,
+      "m_entryIndex": 5,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2022,
+      "name": {
+        "en": "Bug Spray",
+        "zh_hans": "杀虫剂"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Zen Garden plants require Bug Spray from time to time! It keeps them happy for an entire day!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}禅境花园里的植物们需要时不时的喷喷杀虫剂！这能让它们整天都开心！"
+      }
+    },
+    {
+      "m_Name": "Store-Phonograph",
+      "m_order": 20,
+      "m_entryName": "$PHONOGRAPH",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "3e8e06d91dec6dd4c9af9c5036425a50",
+        "m_SubObjectName": "SPR_Store_Item_Phonograph"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2021",
+      "m_coinCost": [
+        15000
+      ],
+      "m_storeItem": 16,
+      "m_pageIndex": 2,
+      "m_entryIndex": 6,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2021,
+      "name": {
+        "en": "Phonograph",
+        "zh_hans": "留声机"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Phonograph lets you play music for your Zen Garden plants! It keeps them happy for an entire day!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这台留声机能为禅境花园里的植物播放音乐！这会让它们整天都保持好心情！"
+      }
+    },
+    {
+      "m_Name": "Store-GardeningGlove",
+      "m_order": 21,
+      "m_entryName": "$GARDENING_GLOVE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "7dae3f3bb58f688478c732d226bc22c5",
+        "m_SubObjectName": "SPR_Store_Item_GardeningGlove"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2023",
+      "m_coinCost": [
+        1000
+      ],
+      "m_storeItem": 17,
+      "m_pageIndex": 2,
+      "m_entryIndex": 7,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2023,
+      "name": {
+        "en": "Gardening Glove",
+        "zh_hans": "园艺手套"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}The Gardening Glove lets you move your Zen Garden plants around!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}园艺手套可以让你移动禅境花园里的植物！"
+      }
+    },
+    {
+      "m_Name": "Store-MushroomGarden",
+      "m_order": 22,
+      "m_entryName": "$MUSHROOM_GARDEN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "271d6adaab31c6d48ac11bdba26ec66d",
+        "m_SubObjectName": "SPR_Store_Item_MushroomGarden"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2032",
+      "m_coinCost": [
+        30000
+      ],
+      "m_storeItem": 18,
+      "m_pageIndex": 3,
+      "m_entryIndex": 0,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2032,
+      "name": {
+        "en": "Mushroom Garden",
+        "zh_hans": "蘑菇花园"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Mushroom Garden is a place you can keep your Zen Garden plants that fall asleep during the day!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这个蘑菇花园可以培植禅境花园里白天睡觉的植物。"
+      }
+    },
+    {
+      "m_Name": "Store-AquariumGardgen",
+      "m_order": 23,
+      "m_entryName": "$AQUARIUM_GARDEN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "cfb66f31e595a7b43adaa920304cf096",
+        "m_SubObjectName": "SPR_Store_Item_AquariumGarden"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2029",
+      "m_coinCost": [
+        30000
+      ],
+      "m_storeItem": 25,
+      "m_pageIndex": 3,
+      "m_entryIndex": 1,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2029,
+      "name": {
+        "en": "Aquarium Garden",
+        "zh_hans": "水族馆花园"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}This Aquarium Garden is a place you can keep your aquatic Zen Garden plants!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}这个水族馆花园可以培植禅境花园里的水生植物。"
+      }
+    },
+    {
+      "m_Name": "Store-Wheelbarrow",
+      "m_order": 24,
+      "m_entryName": "$WHEELBARROW",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "a1561706a4302544e8019173e346faf9",
+        "m_SubObjectName": "SPR_Store_Item_Wheelbarrow"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2024",
+      "m_coinCost": [
+        200
+      ],
+      "m_storeItem": 19,
+      "m_pageIndex": 3,
+      "m_entryIndex": 2,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2024,
+      "name": {
+        "en": "Wheelbarrow",
+        "zh_hans": "独轮手推车"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}You'll need this Wheel Barrow to transport your Zen Garden plants between gardens!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}你需要这辆手推车在花园之间搬运禅境花园的植物！"
+      }
+    },
+    {
+      "m_Name": "Store-Stinky",
+      "m_order": 25,
+      "m_entryName": "$STINKY_THE_SNAIL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5acaceb04902b7c4aa7691e05f338325",
+        "m_SubObjectName": "SPR_Store_Item_Stinky"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2025",
+      "m_coinCost": [
+        3000
+      ],
+      "m_storeItem": 20,
+      "m_pageIndex": 3,
+      "m_entryIndex": 3,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2025,
+      "name": {
+        "en": "Stinky the Snail",
+        "zh_hans": "懒蜗牛"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Stinky the Snail helps you pick up coins in your Zen Garden!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}懒蜗牛能帮你捡拾起禅境花园里的金币！"
+      }
+    },
+    {
+      "m_Name": "Store-TreeOfWisdom",
+      "m_order": 26,
+      "m_entryName": "$TREE_OF_WISDOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "0e8a30200f55a714b8bb73813f8e3a45",
+        "m_SubObjectName": "SPR_Store_Item_TreeOfWisdom"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2030",
+      "m_coinCost": [
+        10000
+      ],
+      "m_storeItem": 27,
+      "m_pageIndex": 3,
+      "m_entryIndex": 4,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2030,
+      "name": {
+        "en": "Tree of Wisdom",
+        "zh_hans": "智慧树"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}The Tree of Wisdom will tell you valuable tips and secrets if you grow it tall enough!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}如果你让智慧树长的足够高，它会告诉你宝贵的提示和秘密！"
+      }
+    },
+    {
+      "m_Name": "Store-Treefood",
+      "m_order": 27,
+      "m_entryName": "$TREE_FOOD",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "78582a4b391e618419d618bc5416188c",
+        "m_SubObjectName": "SPR_Store_Item_Treefood"
+      },
+      "m_entryDescription": "$CRAZY_DAVE_2031",
+      "m_coinCost": [
+        1000
+      ],
+      "m_storeItem": 28,
+      "m_pageIndex": 3,
+      "m_entryIndex": 5,
+      "m_packetUpgrade": 0,
+      "m_entryDescriptionIndex": 2031,
+      "name": {
+        "en": "Tree Food",
+        "zh_hans": "树肥"
+      },
+      "description": {
+        "en": "{NO_SOUND}{NO_CLICK}Purchase some tree food to grow your Tree of Wisdom nice and tall!",
+        "zh_hans": "{NO_SOUND}{NO_CLICK}为你的智慧树购买一些树肥吧，这可以使它长的又茂盛又高大！"
+      }
+    }
+  ]
+}

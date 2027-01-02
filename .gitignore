@@ -22,6 +22,7 @@ build/
 
 # Bridge build & upstream vendor checkout
 third_party/chiaki-ng/
+third_party/pc_replanted/
 bridge/build/
 *.shm
 *.tmp
@@ -29,5 +30,6 @@ bridge/build/
 # Runtime captures & debug dumps
 data/captures/
 data/debug/
+data/replanted/visuals/**/*.png
 *.mp4
 *.log

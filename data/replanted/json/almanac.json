@@ -1,0 +1,2832 @@
+{
+  "source_bundle": "defaultlocalgroup_assets_almanacdata_85918f4e39021c38162e3cf449f5460c.bundle",
+  "localization_bundle": "localization_sony_assets_all_7aa9f8ac638d1cbbf7a8930fe5335d8d.bundle",
+  "count": 75,
+  "entries": [
+    {
+      "m_Name": "Almanac-Plants-Peashooter",
+      "m_order": 0,
+      "m_entryName": "$PEASHOOTER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_PeaShooter"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Peashooters are your first line of defense.  They shoot peas at attacking zombies.</color>\n\n<color=#cc241d>Damage: normal\n\nHow can a single plant grow and shoot so many peas so quickly? Peashooter says, \"Hard work, commitment, and a healthy, well-balanced break-fast of sunlight and high-fiber carbon dioxide make it all possible.\"\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 0,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Peashooter",
+        "zh_hans": "豌豆射手"
+      },
+      "header": {
+        "en": "Peashooters are your first line of defense. They shoot peas at attacking zombies.",
+        "zh_hans": "豌豆射手，你的第一道防线，发射豌豆攻击僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{SHORTLINE}\n{FLAVOR}How can a single plant grow and shoot so many peas so quickly? Peashooter says, \"Hard work, commitment, and a healthy, well-balanced breakfast of sunlight and high-fiber carbon dioxide make it all possible.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{SHORTLINE}\n{FLAVOR}一株植物，怎么能如此快地生长，并发射如此多的豌豆呢？豌豆射手说：“努力工作，奉献自己，加上一份阳光，高纤维和二氧化碳均衡搭配，这种健康早餐让一切皆成可能。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SunFlower",
+      "m_order": 1,
+      "m_entryName": "$SUNFLOWER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Sunflower"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Sunflowers are essential for you to produce extra sun.  Try planting as many as you can!</color>\n\n<color=#cc241d>Sun production: normal\n\nSunflower can't resist bouncing to the beat.  Which beat is that?  Why, the life-giving jazzy rythm of the Earth itself, thumping at a frequency only Sunflower can hear.\"\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 1,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Sunflower",
+        "zh_hans": "向日葵"
+      },
+      "header": {
+        "en": "Sunflowers are essential for you to produce extra sun. Try planting as many as you can!",
+        "zh_hans": "向日葵，为你生产更多阳光的基础作物。尽可能多地种植吧！"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Sun production:{STAT} normal\n{SHORTLINE}\n{FLAVOR}Sunflower can't resist bouncing to the beat. Which beat is that? Why, the life-giving jazzy rhythm of the Earth itself, thumping at a frequency only Sunflower can hear.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}阳光产量：{STAT} 正常\n{SHORTLINE}\n{FLAVOR}向日葵情不自禁地和着节拍起舞。 是什么节拍呢？ 嗨，是大地自己用来提神的爵士节拍， 这种频率的节拍，只有向日葵才能听到。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-CherryBomb",
+      "m_order": 2,
+      "m_entryName": "$CHERRY_BOMB",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_CherryBomb"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 150,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Cherry Bombs can blow up all zombies in an area. They have a short fuse so plant them near zombies.</color>\n\n<color=#cc241d>Damage: massive\nRange: all zombies in a medium area\nUsage: single use, instant\n\n\"I wanna explode,\" says Cherry #1.  \"No, let's detonate instead!\" says his brother, Cherry #2.  After intense consultation they agree to explodonate.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 2,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Cherry Bomb",
+        "zh_hans": "樱桃炸弹"
+      },
+      "header": {
+        "en": "Cherry Bombs can blow up all zombies in an area. They have a short fuse so plant them near zombies.",
+        "zh_hans": "樱桃炸弹，可以炸掉一定范围内的全部僵尸。他们只有很短的引线，一种下就会立刻引爆，所以请把他们种在僵尸身边。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} all zombies in a medium area\n{KEYWORD}Usage:{STAT} single use, instant\n{SHORTLINE}\n{FLAVOR}\"I wanna explode,\" says Cherry #1. \"No, let's detonate instead!\" says his brother, Cherry #2. After intense consultation they agree to explodonate.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}中等范围内的全部僵尸\n{KEYWORD}用法：{STAT}一次性，立即生效\n{SHORTLINE}\n{FLAVOR}“我要‘爆’开了，”樱桃一号说。\n“不，我们是要‘炸’开了！”它弟弟樱桃二号说。经过激烈的商议之后，他们才统一“爆炸”这个说法。"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-WallNut",
+      "m_order": 3,
+      "m_entryName": "$WALL_NUT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Wall-Nut"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Wall-nuts have hard shells which you can use to protect your other plants.</color>\n\n<color=#cc241d>Toughness: high\n\n\"People wonder how I feel about getting constantly chewed on by zombies,\" says Wall-nut.  \"What they don't realize is that with my limited senses all I can feel is a kind of tingling, like a relaxing back rub.\"\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 3,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Wall-nut",
+        "zh_hans": "坚果墙"
+      },
+      "header": {
+        "en": "Wall-nuts have hard shells which you can use to protect your other plants.",
+        "zh_hans": "坚果墙有坚硬的外壳，可以用来保护你的其他植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} high\n{SHORTLINE}\n{FLAVOR}\"People wonder how I feel about getting constantly chewed on by zombies,\" says Wall-nut. \"What they don't realize is that with my limited senses all I can feel is a kind of tingling, like a relaxing back rub.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}高\n{SHORTLINE}\n{FLAVOR}“大家总是好奇我经常被僵尸啃咬的感觉是什么样的，”坚果墙说，“其实他们不知道，以我有限的感官来说，我只会感到一种麻麻的感觉，就像是令人放松的背部按摩。”"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-PotatoMine",
+      "m_order": 4,
+      "m_entryName": "$POTATO_MINE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_PotatoMine"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Potato Mines pack a powerful punch, but they need a while to arm themselves.  You should plant them ahead of zombies.  They will explode on contact.</color>\n\n<color=#cc241d>Damage: massive\nRange: all zombies in a small area\nUsage: single use, delayed activation\n\nSome folks say Potato Mine is lazy, that he leaves everything to the last minute.  Potato Mine says nothing.  He's too busy thinking about his investment strategy.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 4,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Potato Mine",
+        "zh_hans": "土豆地雷"
+      },
+      "header": {
+        "en": "Potato Mines pack a powerful punch, but they need a while to arm themselves. You should plant them ahead of zombies. They will explode on contact.",
+        "zh_hans": "土豆地雷具有强大的威力，但是他们需要点时间来启动自己。你应把他们种在僵尸前进的路上，当他们一被碰到就会爆炸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} all zombies in a small area\n{KEYWORD}Usage:{STAT} single use, delayed activation\n{SHORTLINE}\n{FLAVOR}Some folks say Potato Mine is lazy, that he leaves everything to the last minute. Potato Mine says nothing. He's too busy thinking about his investment strategy.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}小范围内全部的僵尸\n{KEYWORD}用法：{STAT}一次性，延迟激活\n{SHORTLINE}\n{FLAVOR}一些人说土豆地雷很懒，因为他总是把所有事情留到最后。土豆地雷才没空理他们，他正忙着考虑他的投资战略呢。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SnowPea",
+      "m_order": 5,
+      "m_entryName": "$SNOW_PEA",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_SnowPea"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 175,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Snow Peas shoot frozen peas that damage and slow the enemy.</color>\n\n<color=#cc241d>Damage: normal, slows zombies\n\nFolks often tell Snow Pea how \"cool\" he is, or exhort him to \"chill out.\"  They tell him to \"stay frosty.\"  Snow Pea just rolls his eyes.  He's heard 'em all.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 5,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Snow Pea",
+        "zh_hans": "寒冰射手"
+      },
+      "header": {
+        "en": "Snow Peas shoot frozen peas that damage and slow the enemy.",
+        "zh_hans": "寒冰射手会发射寒冰豌豆攻击敌人，并具有减速效果。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal, slows zombies\n{SHORTLINE}\n{FLAVOR}Folks often tell Snow Pea how \"cool\" he is, or exhort him to \"chill out.\" They tell him to \"stay frosty.\" Snow Pea just rolls his eyes. He's heard 'em all.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通，具有减速效果\n{SHORTLINE}\n{FLAVOR}人们经常告诉寒冰射手他是多么的“冷酷”或者告诫他要“冷静”。他们叫他要“保持镇静”。寒冰射手只是翻了个白眼，这些话他早就听腻了。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Chomper",
+      "m_order": 6,
+      "m_entryName": "$CHOMPER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Chomper"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 150,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Chompers can devour a zombie whole, but they are vulnerable while chewing.</color>\n\n<color=#cc241d>Damage: massive\nRange: very short\nSpecial: long delay between chomps\n\nChomper almost got a gig doing stunts for The Little Shop of Horrors but it fell through when his agent demanded too much on the front end. Chomper's not resentful, though. He says it's just part of the business.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 6,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Chomper",
+        "zh_hans": "大嘴花"
+      },
+      "header": {
+        "en": "Chompers can devour a zombie whole, but they are vulnerable while chewing.",
+        "zh_hans": "大嘴花可以一口吞掉一整只僵尸，但在咀嚼僵尸的时候非常脆弱。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} very short\n{KEYWORD}Special:{STAT} long delay between chomps\n{SHORTLINE}\n{FLAVOR}Chomper almost got a gig doing stunts for The Little Shop of Horrors but it fell through when his agent demanded too much on the front end. Chomper's not resentful, though. He says it's just part of the business.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}非常近\n{KEYWORD}特点：{STAT}咀嚼时间长\n{SHORTLINE}\n{FLAVOR}大嘴花差一点就要去“恐怖小店”表演它的绝技了，不过他的经济人榨取了他太多的钱，所以他没去成。尽管如此，大嘴花没有怨言，只说了句：“这只是交易的一部分。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Repeater",
+      "m_order": 7,
+      "m_entryName": "$REPEATER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Repeater"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 200,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Repeaters fire two peas at a time.</color>\n\n<color=#cc241d>Damage: normal (for each pea)\nFiring speed: 2x\n\nRepeater is fierce. He's from the streets. He doesn't take attitude from anybody, plant or zombie, and he shoots peas to keep people at a distance. Secretly, though, Repeater yearns for love.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 7,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Repeater",
+        "zh_hans": "双重射手"
+      },
+      "header": {
+        "en": "Repeaters fire two peas at a time.",
+        "zh_hans": "双重射手可以一次发射两颗豌豆。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal (for each pea)\n{KEYWORD}Firing speed:{STAT} 2x\n{SHORTLINE}\n{FLAVOR}Repeater is fierce. He's from the streets. He doesn't take attitude from anybody, plant or zombie, and he shoots peas to keep people at a distance. Secretly, though, Repeater yearns for love.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通（每发豌豆）\n{KEYWORD}射速：{STAT}两倍\n{SHORTLINE}\n{FLAVOR}双重射手很凶悍，他是在街头混大的。他不在乎任何人的看法，无论是植物还是僵尸，他打出豌豆，是为了能够让别人离他远一点。其实呢，双重射手一直暗暗地渴望着爱情。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-PuffShroom",
+      "m_order": 8,
+      "m_entryName": "$PUFF_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Puff-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Puff-shrooms are cheap, but can only fire a short distance.</color>\n\n<color=#cc241d>Damage: normal\nRange: short</color>\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\n\"I only recently became aware of the existence of zombies,\" says Puff-shroom. \"Like many fungi, I'd just assumed they were fairy tales or movie monsters. This whole experience has been a huge eye-opener for me.\"\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 8,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Puff-shroom",
+        "zh_hans": "小喷菇"
+      },
+      "header": {
+        "en": "Puff-shrooms are cheap, but can only fire a short distance.",
+        "zh_hans": "小喷菇很便宜，不过射程很近。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} short\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}\"I only recently became aware of the existence of zombies,\" says Puff-shroom. \"Like many fungi, I'd just assumed they were fairy tales or movie monsters. This whole experience has been a huge eye-opener for me.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}近\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}小喷菇说：“我也是最近才知道僵尸的存在的，和很多蘑菇一样，我只是把他们想象成童话和电影里的怪物。现在的经历才让我大开了眼界。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SunShroom",
+      "m_order": 9,
+      "m_entryName": "$SUN_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Sun-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Sun-shrooms give small sun at first and normal sun later.</color>\n\n<color=#cc241d>Sun production: low, then normal\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\nSun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 9,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Sun-shroom",
+        "zh_hans": "阳光菇"
+      },
+      "header": {
+        "en": "Sun-shrooms give small sun at first and normal sun later.",
+        "zh_hans": "阳光菇开始时提供少量阳光，稍后提供正常量的阳光。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Sun production:{STAT} low, then normal\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}Sun-shroom hates sun. He hates it so much that when it builds up in his system, he spits it out as fast as he can. He just won't abide it. To him, sun is crass.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}阳光产量：{STAT}开始低，之后正常\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}阳光菇讨厌阳光到了极点，以至于一旦体内积攒了阳光，他就会尽快把它吐出来。他就是无法忍受阳光。对他来说，阳光简直粗俗不堪。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-FumeShroom",
+      "m_order": 10,
+      "m_entryName": "$FUME_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Fume-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 75,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Fume-shrooms shoot fumes that can pass through screen doors.</color>\n\n<color=#cc241d>Damage: normal, penetrates screen doors\nRange: all zombies in the fume cloud\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\n\"I was in a dead-end job producing yeast spores for a bakery,\" says Fume-shroom. \n\"Then Puff-shroom, bless 'im, told me about this great opportunity blasting zombies. Now I really feel like I'm making a difference.\"</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 10,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Fume-shroom",
+        "zh_hans": "毒泡蘑菇"
+      },
+      "header": {
+        "en": "Fume-shrooms shoot fumes that can pass through screen doors.",
+        "zh_hans": "毒泡蘑菇喷射可以穿过纱门的气泡。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal, penetrates screen doors\n{KEYWORD}Range:{STAT} all zombies in the fume cloud\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}\"I was in a dead-end job producing yeast spores for a bakery,\" says Fume-shroom.\n\"Then Puff-shroom, bless 'im, told me about this great opportunity blasting zombies. Now I really feel like I'm making a difference.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通，可以穿透纱门\n{KEYWORD}范围：{STAT}被气泡喷中的僵尸\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}“我以前那份没前途的工作，是为一个面包房生产酵母孢。”毒泡蘑菇说。“后来小喷菇——真得感谢他——告诉了我这个喷杀僵尸的机会。现在我真的觉得自己在做有意义的事情了。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-GraveBuster",
+      "m_order": 11,
+      "m_entryName": "$GRAVE_BUSTER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_GraveBuster"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 75,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Plant Grave Busters on graves to remove the graves.</color>\n\n<color=#cc241d>Usage: single use, must be planted on graves\nSpecial: removes graves\n\nDespite Grave Buster's fearsome appearance, he wants everyone to know that he loves \nkittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 11,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Grave Buster",
+        "zh_hans": "咬咬碑"
+      },
+      "header": {
+        "en": "Plant Grave Busters on graves to remove the graves.",
+        "zh_hans": "在墓碑上种植咬咬碑可清除墓碑。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Usage:{STAT} single use, must be planted on graves\n{KEYWORD}Special:{STAT} removes graves\n{SHORTLINE}\n{FLAVOR}Despite Grave Buster's fearsome appearance, he wants everyone to know that he loves kittens and spends his off hours volunteering at a local zombie rehabilitation center. \"It's just the right thing to do,\" he says.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}用法：{STAT}一次性，必须种植在墓碑上\n{KEYWORD}特点：{STAT}移除墓碑\n{SHORTLINE}\n{FLAVOR}尽管咬咬碑的外表十分吓人，但他想要所有人都知道，其实他喜欢小猫咪。而且他利用业余时间在一家僵尸康复中心做志愿者。“我只是在做正确的事情。”他说。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-HypnoShroom",
+      "m_order": 12,
+      "m_entryName": "$HYPNO_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Hypno-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 75,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>When eaten, Hypno-shrooms will make a zombie turn around and fight for you.</color>\n\n<color=#cc241d>Usage: single use, on contact\nSpecial: makes a zombie fight for you\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\n\"Zombies are our friends,\" asserts Hypno-shroom. \"They're badly misunderstood creatures \nwho play a valuable role in our ecology. We can and should do more to bring them round to our way of thinking.\"</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 12,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Hypno-shroom",
+        "zh_hans": "催眠蘑菇"
+      },
+      "header": {
+        "en": "When eaten, Hypno-shrooms will make a zombie turn around and fight for you.",
+        "zh_hans": "当僵尸吃下催眠蘑菇后，他将会掉转方向为你作战。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Usage:{STAT} single use, on contact\n{KEYWORD}Special:{STAT} makes a zombie fight for you\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}\"Zombies are our friends,\" asserts Hypno-shroom. \"They're badly misunderstood creatures who play a valuable role in our ecology. We can and should do more to bring them round to our way of thinking.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}用法：{STAT}一次性，接触生效\n{KEYWORD}特点：{STAT}让一只僵尸为你作战\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}催眠蘑菇这样说道：“僵尸是我们的朋友，他们被严重误解了，僵尸们在我们的生态环境里扮演着重要角色。我们可以，也应当更努力地让他们学会用我们的方式来思考。”"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-ScaredyShroom",
+      "m_order": 13,
+      "m_entryName": "$SCAREDY_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Scaredy-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Scaredy-shrooms are long-ranged shooters that hide when enemies get near them.</color>\n\n<color=#cc241d>Damage: normal\nSpecial: stops shooting when enemy is close\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\n\"Who's there?\" whispers Scaredy-shroom, voice barely audible. \"Go away. I don't want to see anybody. Unless it's the man from the circus.\"</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 13,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Scaredy-shroom",
+        "zh_hans": "胆小蘑菇"
+      },
+      "header": {
+        "en": "Scaredy-shrooms are long-ranged shooters that hide when enemies get near them.",
+        "zh_hans": "胆小蘑菇是一种远程射手，敌人接近后会躲起来。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Special:{STAT} stops shooting when enemy is close\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}\"Who's there?\" whispers Scaredy-shroom, voice barely audible. \"Go away. I don't want to see anybody. Unless it's the man from the circus.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}特点：{STAT}敌人接近后停止攻击\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}“谁在那？”胆小蘑菇低声说， 声音细微难辨。 “走开！我不想见任何人。 除非……除非你是马戏团的人。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-IceShroom",
+      "m_order": 14,
+      "m_entryName": "$ICE_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Ice-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 75,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Ice-shrooms temporarily immobilize all zombies on the screen.</color>\n\n<color=#cc241d>Damage: very light, immobilizes zombies\nRange: all zombies on the screen\nUsage: single use, instant\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\nIce-shroom frowns, not because he's unhappy or because he disapproves, but because of a childhood injury that left his facial nerves paralyzed.</color>",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 14,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Ice-shroom",
+        "zh_hans": "冰川菇"
+      },
+      "header": {
+        "en": "Ice-shrooms temporarily immobilize all zombies on the screen.",
+        "zh_hans": "冰川菇能使画面中的所有僵尸暂时无法动弹。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} very light, immobilizes zombies\n{KEYWORD}Range:{STAT} all zombies on the screen\n{KEYWORD}Usage:{STAT} single use, instant\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}Ice-shroom frowns, not because he's unhappy or because he disapproves, but because of a childhood injury that left his facial nerves paralyzed.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}非常低，使僵尸无法动弹\n{KEYWORD}范围：{STAT}画面中的所有僵尸\n{KEYWORD}用法：{STAT}一次性，立即生效\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}冰川菇皱着眉头，倒不是因为他不高兴或不满意，只是因为，儿时的一次意外让他的面部神经瘫痪了。"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-DoomShroom",
+      "m_order": 15,
+      "m_entryName": "$DOOM_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Doom-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Doom-shrooms destroy everything in a large area and leave a crater that can't be planted on.</color>\n\n<color=#cc241d>Damage: massive\nRange: all zombies in a huge area\nUsage: single use, instant\n<color=#8832aa>Sleeps during the day</color>\n<color=#cc241d>\n\"You're lucky I'm on your side,\" says Doom-shroom. \"I could destroy everything you hold dear. It wouldn't be hard.\"</color>",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 15,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Doom-shroom",
+        "zh_hans": "末日蘑菇"
+      },
+      "header": {
+        "en": "Doom-shrooms destroy everything in a large area and leave a crater that can't be planted on.",
+        "zh_hans": "末日蘑菇可以摧毁大范围的僵尸，并留下一个不能种植物的大坑洞。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} all zombies in a huge area\n{KEYWORD}Usage:{STAT} single use, instant\n{KEYWORD}Special:{STAT} leaves a crater\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}\"You're lucky I'm on your side,\" says Doom-shroom. \"I could destroy everything you hold dear. It wouldn't be hard.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}大范围内的所有僵尸\n{KEYWORD}用法：{STAT}一次性，立即生效\n{KEYWORD}特点：{STAT}留下一个坑洞\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}“你很幸运，我是和你一伙的，”末日蘑菇说，“我能摧毁任何你所珍视的东西，小菜一碟。”"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-LilyPad",
+      "m_order": 16,
+      "m_entryName": "$LILY_PAD",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_LilyPad"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "1b733a48cd638f94fae3e98b575ec984",
+        "m_SubObjectName": "SPR_Almanac_GroundPool"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Lily pads let you plant non-aquatic plants on top of them.</color>\n\n<color=#cc241d>Special: non-aquatic plants can be planted on top of it\n<color=#0ba1db>Must be planted in water</color>\n<color=#cc241d>\nLily Pad never complains. Lily Pad never wants to know what's going on. Put a plant on top of Lily Pad, \nhe won't say a thing. Does he have startling opinions or shocking secrets? Nobody knows. Lily Pad keeps it all inside.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 16,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Lily Pad",
+        "zh_hans": "莲叶"
+      },
+      "header": {
+        "en": "Lily pads let you plant non-aquatic plants on top of them.",
+        "zh_hans": "莲叶可以让你在他们上面种植非水生植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Special:{STAT} non-aquatic plants can be planted on top of it\n{AQUATIC}Must be planted in water\n{SHORTLINE}\n{FLAVOR}Lily Pad never complains. Lily Pad never wants to know what's going on. Put a plant on top of Lily Pad, he won't say a thing. Does he have startling opinions or shocking secrets? Nobody knows. Lily Pad keeps it all inside.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}特点：{STAT}可以在上面种植非水生植物\n{AQUATIC}必须种植在水面\n{SHORTLINE}\n{FLAVOR}莲叶从不抱怨，他也从来不想知道发生了什么事。在他身上种植植物，他也不会说什么。难道，他有什么惊奇想法或者可怕的秘密？ 没人知道。 莲叶把这些都埋藏在心底。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Squash",
+      "m_order": 17,
+      "m_entryName": "$SQUASH",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Squash"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Squashes will smash the first zombie that gets close to it.</color>\n\n<color=#cc241d>Damage: massive\nRange: short range, hits all zombies that it lands on\nUsage: single use\n<color=#cc241d>\n\"I'm ready!\" yells Squash. \"Let's do it! Put me in! There's nobody better! I'm your guy! C'mon! Whaddya waiting for? I need this!\"</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 17,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Squash",
+        "zh_hans": "倭瓜"
+      },
+      "header": {
+        "en": "Squashes will smash the first zombie that gets close to it.",
+        "zh_hans": "倭瓜会压扁第一个接近它的僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} short range, hits all zombies that it lands on\n{KEYWORD}Usage:{STAT} single use\n{SHORTLINE}\n{FLAVOR}\"I'm ready!\" yells Squash. \"Let's do it! Put me in! There's nobody better! I'm your guy! C'mon! Whaddya waiting for? I need this!\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}近，压扁接近它的僵尸\n{KEYWORD}用法：{STAT}一次性\n{SHORTLINE}\n{FLAVOR}“我准备好了！” 倭瓜大吼道，“开干吧！ 让我上！没人比我厉害！我就是你要的人！赶紧的！ 在磨蹭什么呢？ 我现在就要上场！”"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Threepeater",
+      "m_order": 18,
+      "m_entryName": "$THREEPEATER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Threepeater"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 325,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Threepeaters shoot peas in three lanes.</color>\n\n<color=#cc241d>Damage: normal (for each pea)\nRange: three lanes\n<color=#cc241d>\nThreepeater likes reading, backgammon and long periods of immobility in the park. Threepeater enjoys \ngoing to shows, particularly modern jazz. \"I'm just looking for that special someone,\" he says. Threepeater's favorite number is 5.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 18,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Threepeater",
+        "zh_hans": "三重射手"
+      },
+      "header": {
+        "en": "Threepeaters shoot peas in three lanes.",
+        "zh_hans": "三重射手可以在三条线上同时射出豌豆。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal (for each pea)\n{KEYWORD}Range:{STAT} three lanes\n{SHORTLINE}\n{FLAVOR}Threepeater likes reading, backgammon and long periods of immobility in the park. Threepeater enjoys going to shows, particularly modern jazz. \"I'm just looking for that special someone,\" he says. Threepeater's favorite number is 5.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通（每发豌豆）\n{KEYWORD}范围：{STAT}三线\n{SHORTLINE}\n{FLAVOR}三重射手喜欢读书，下棋以及在公园里呆坐。他也喜欢演出，特别是现代爵士乐。“我正在寻找我生命中的另一半。”他说。三重射手最爱的数字是 5。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-TangleKelp",
+      "m_order": 19,
+      "m_entryName": "$TANGLE_KELP",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_TangleKelp"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "1b733a48cd638f94fae3e98b575ec984",
+        "m_SubObjectName": "SPR_Almanac_GroundPool"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Tangle Kelp are aquatic plants that pull the first zombie that nears them underwater.</color>\n\n<color=#cc241d>Damage: massive\nUsage: single use, on contact\n<color=#0ba1db>Must be planted in water</color>\n<color=#cc241d>\n\"I'm totally invisible,\" Tangle Kelp thinks to himself. \"I'll hide here just below the surface and \nnobody will see me.\" His friends tell him they can see him perfectly well, but he'll never change.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 19,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Tangle Kelp",
+        "zh_hans": "缠绕水草"
+      },
+      "header": {
+        "en": "Tangle Kelp are aquatic plants that pull the first zombie that nears them underwater.",
+        "zh_hans": "缠绕水草是一种可以把靠近他的僵尸拖进水中的水生植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Usage:{STAT} single use, on contact\n{AQUATIC}Must be planted in water\n{SHORTLINE}\n{FLAVOR}\"I'm totally invisible,\" Tangle Kelp thinks to himself. \"I'll hide here just below the surface and nobody will see me.\" His friends tell him they can see him perfectly well, but he'll never change.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}用法：{STAT}一次性，接触生效\n{AQUATIC}必须种植在水中\n{SHORTLINE}\n{FLAVOR}“我是完全隐形的，”缠绕水草心想，“我就藏在水面下，没人会看到我。”他的朋友们告诉他，大家可以清楚地看到他。不过缠绕水草似乎不想改变自己的想法。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Jalapeno",
+      "m_order": 20,
+      "m_entryName": "$JALAPENO",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Jalapeno"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Jalapenos destroy an entire lane of zombies.</color>\n\n<color=#cc241d>Damage: massive\nRange: all zombies in a lane\nUsage: single use, instant\n<color=#cc241d>\n\"NNNNNGGGGGG!!!!!!!!\" Jalapeno says. He's not going to explode, not this time. But soon. Oh, so soon. \nIt's close. He knows it, he can feel it, his whole life's been leading up to this moment.\n</color>",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 20,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Jalapeno",
+        "zh_hans": "火爆辣椒"
+      },
+      "header": {
+        "en": "Jalapenos destroy an entire lane of zombies.",
+        "zh_hans": "火爆辣椒可以摧毁一整条线上的僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} all zombies in a lane\n{KEYWORD}Usage:{STAT} single use, instant\n{SHORTLINE}\n{FLAVOR}\"NNNNNGGGGGG!!!!!!!!\" Jalapeno says. He's not going to explode, not this time. But soon. Oh, so soon.\nIt's close. He knows it, he can feel it, his whole life's been leading up to this moment.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}整条线上的僵尸\n{KEYWORD}用法：{STAT}一次性，立即生效\n{SHORTLINE}\n{FLAVOR}“嘎嘎嘎嘎嘎嘎嘎！！！”火爆辣椒说。他现在不会爆炸，因为还不到时候，不过快了。喔，快了快了，快到了。是的，他感受到了，他一生都在等待这个时刻！"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Spikeweed",
+      "m_order": 21,
+      "m_entryName": "$SPIKEWEED",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Spikeweed"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Spikeweeds pop tires and hurt any zombies that step on them.\n\n\n<color=#cc241d>Damage: normal\nRange: all zombies that walk over it\nSpecial: can't be eaten by zombies\n\n\n<color=#cc241d>Hockey is Spikeweed's obsession. He's got box seat season tickets. He keeps close track of his favorite players. And he consistently cleans up in the office hockey pool. Just one problem: he's terrified of pucks.</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 21,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Spikeweed",
+        "zh_hans": "荆棘草"
+      },
+      "header": {
+        "en": "Spikeweeds pop tires and hurt any zombies that step on them.",
+        "zh_hans": "荆棘草可以扎破轮胎，并对踩到他的僵尸造成伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} all zombies that walk over it\n{KEYWORD}Special:{STAT} can't be eaten by zombies\n{SHORTLINE}\n{FLAVOR}Hockey is Spikeweed's obsession. He's got box seat season tickets. He keeps close track of his favorite players. And he consistently cleans up in the office hockey pool. Just one problem: he's terrified of pucks.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}所有踩到它的僵尸\n{KEYWORD}特点：{STAT}不会被僵尸吃掉\n{SHORTLINE}\n{FLAVOR}荆棘草痴迷冰球运动，他买了包厢的季票。 他一直关注着他喜欢的球员，他也始终如一的在赛后清理冰球场。但有一个问题：他害怕冰球。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Torchwood",
+      "m_order": 22,
+      "m_entryName": "$TORCHWOOD",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Torchwood"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 175,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Torchwoods turn peas that pass through them into fireballs that deal twice as much damage.</color>\n<color=#cc241d>\nSpecial: doubles the damage of peas that pass through it.  Fireballs deal damage to nearby zombies on impact</color>\n\n<color=#cc241d>Everybody likes and respects Torchwood. They like him for his integrity, for his steadfast friendship, for his ability to greatly maximize pea damage. But Torchwood has a secret: he can't read.</color>",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 22,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Torchwood",
+        "zh_hans": "火炬木"
+      },
+      "header": {
+        "en": "Torchwoods turn peas that pass through them into fireballs that deal twice as much damage.",
+        "zh_hans": "火炬木可以把穿过他的豌豆变成火球，让豌豆造成两倍伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Special:{STAT} doubles the damage of peas that pass through it.  Fireballs deal damage to nearby zombies on impact\n{SHORTLINE}\n{FLAVOR}Everybody likes and respects Torchwood. They like him for his integrity, for his steadfast friendship, for his ability to greatly maximize pea damage. But Torchwood has a secret: he can't read.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}特点：{STAT} 让穿过他的豌豆造成两倍伤害。火球也会对附近僵尸造成溅射伤害\n{SHORTLINE}\n{FLAVOR}每个人都喜欢并敬重火炬木。他们喜欢他的诚实和坚贞的友谊，以及增强豌豆伤害的能力。但他也有自己的秘密：他不识字！"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Tall-Nut",
+      "m_order": 23,
+      "m_entryName": "$TALL_NUT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Tall-nut"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Tall-nuts are heavy-duty wall plants that can't be vaulted over.\n\n<color=#cc241d>Toughness: very high\nSpecial:can't be vaulted or jumped over\n\nPeople wonder if there's a rivalry between Wall-nut and Tall-nut. Tall-nut laughs a rich, baritone laugh. \"How could there be anything between us? We are brothers. If you knew what Wall-nut has done for me...\" Tall-nut's voice trails off and he smiles knowingly.</color>",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 23,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Tall-nut",
+        "zh_hans": "高坚果"
+      },
+      "header": {
+        "en": "Tall-nuts are heavy-duty wall plants that can't be vaulted over.",
+        "zh_hans": "高坚果是重型壁垒植物，无法被跳跃越过。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} very high\n{KEYWORD}Special:{STAT} can't be vaulted or jumped over\n{SHORTLINE}\n{FLAVOR}People wonder if there's a rivalry between Wall-nut and Tall-nut. Tall-nut laughs a rich, baritone laugh. \"How could there be anything between us? We are brothers. If you knew what Wall-nut has done for me...\"\nTall-nut's voice trails off and he smiles knowingly.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}非常高\n{KEYWORD}特点：{STAT}不会被跨过或跳过\n{SHORTLINE}\n{FLAVOR}人们想知道，坚果墙和高坚果是否在竞争。高坚果以男中音的声调大声笑了。“我们之间怎么会存在竞争关系？我们是兄弟。如果你知道坚果墙为我做过什么的话……”高坚果的话音渐渐低了下去，脸上露出了意味深长的微笑。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SeaShroom",
+      "m_order": 24,
+      "m_entryName": "$SEA_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Sea-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "f2df806336ad04d44a568bf118393da6",
+        "m_SubObjectName": "SPR_Almanac_GroundNightPool"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Sea-shrooms are aquatic plants that shoot short ranged spores.\n\n<color=#cc241d>Damage: normal\nRange: short\n<color=#0ba1db>Must be planted in water\n<color=#8832aa>Sleeps during the day\n\n<color=#cc241d>Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 24,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Sea-shroom",
+        "zh_hans": "水兵菇"
+      },
+      "header": {
+        "en": "Sea-shrooms are aquatic plants that shoot short ranged spores.",
+        "zh_hans": "水兵菇，能够发射短程孢子的水生植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} short\n{AQUATIC}Must be planted in water\n{NOCTURNAL}Sleeps during the day\n{SHORTLINE}\n{FLAVOR}Sea-shroom has never seen the sea. It's in his name, he's heard loads about it, but he's just never found the time. One day, though, it'll go down.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}近\n{AQUATIC}必须种植在水中\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}水兵菇从没见过大海。虽然字里都带“水”，也听说过很多关于大海的事，但他就是一直没能找到时间去看看。不过，总有一天，他会去的。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Plantern",
+      "m_order": 25,
+      "m_entryName": "$PLANTERN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Plantern"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Planterns light up an area, letting you see through fog.\n\n\n<color=#cc241d>Range: one lane\nSpecial: lets you see through fog\n\n\nPlantern defies science. He just does. Other plants eat light and excrete oxygen; Plantern eats darkness and excretes light. Plantern's cagey about how he does it. \"I'm not gonna say 'sorcery,' I wouldn't use the term 'dark forces,' I just... I think I've said enough.\"",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 25,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Plantern",
+        "zh_hans": "路灯花"
+      },
+      "header": {
+        "en": "Planterns light up an area, letting you see through fog.",
+        "zh_hans": "路灯花，能照亮一片区域，为你驱散战场迷雾。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Range:{STAT} one lane\n{KEYWORD}Special:{STAT} lets you see through fog\n{SHORTLINE}\n{FLAVOR}Plantern defies science. He just does. Other plants eat light and excrete oxygen; Plantern eats darkness and excretes light. Plantern's cagey about how he does it. \"I'm not gonna say 'sorcery,' I wouldn't use the term 'dark forces,' I just... I think I've said enough.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}范围：{STAT}一片区域\n{KEYWORD}特点：{STAT}驱散战场迷雾\n{SHORTLINE}\n{FLAVOR}路灯花完全违背了科学常理。他就是这样。别的植物吸收阳光，释放氧气；路灯花则吞噬黑暗，释放光芒。至于他是怎么做到的，路灯花持谨慎态度。“我不会说这是‘巫术’，也不会用‘黑暗力量’这种词，我只是……我觉得我已经说得够多了。”"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Cactus",
+      "m_order": 26,
+      "m_entryName": "$CACTUS",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Cactus"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Cactuses shoot spikes that can hit both ground and air targets.\n\n\n<color=#cc241d>Damage: normal\nRange: ground and air\n\n\nShe's prickly, sure, but Cactus's spikes belie a spongy heart filled with love and goodwill. She just wants to hug and be hugged. Most folks can't hang with that, but Cactus doesn't mind. She's been seeing an armadillo for a while and it really seems to be working out.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 26,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Cactus",
+        "zh_hans": "仙人掌"
+      },
+      "header": {
+        "en": "Cactuses shoot spikes that can hit both ground and air targets.",
+        "zh_hans": "仙人掌发射的尖刺可以打击地面和空中目标。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} ground and air\n{SHORTLINE}\n{FLAVOR}She's prickly, sure, but Cactus's spikes belie a spongy heart filled with love and goodwill.\nShe just wants to hug and be hugged. Most folks can't hang with that, but Cactus doesn't mind. She's\nbeen seeing an armadillo for a while and it really seems to be working out.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}地面和空中\n{SHORTLINE}\n{FLAVOR}确实，仙人掌非常“刺儿”，但是她的刺下隐藏着颗温柔的心，充满着爱和善良。 她只是想拥抱别人，和被别人拥抱。大多数人都做不到这点，但是仙人掌她并不介意。她已经和一只犰狳交往有一段时间了，双方似乎很合拍。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Blover",
+      "m_order": 27,
+      "m_entryName": "$BLOVER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Blover"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Blovers blow away all balloon zombies and fog.\n\n\n<color=#cc241d>Usage: single use, instant\nSpecial: blows away all balloon zombies\n\n\nWhen Blover was five he got a shiny new birthday cake. Blover made his wish, huffed and puffed, but was able to extinguish only 60% of the candles. Instead of giving up, though, he's used that early defeat as a catalyst to push himself harder ever since.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 27,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Blover",
+        "zh_hans": "扇叶草"
+      },
+      "header": {
+        "en": "Blovers blow away all balloon zombies and fog.",
+        "zh_hans": "扇叶草，能吹走所有气球僵尸和迷雾。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Usage:{STAT} single use, instant\n{KEYWORD}Special:{STAT} blows away all balloon zombies\n{SHORTLINE}\n{FLAVOR}When Blover was five he got a shiny new birthday cake. Blover made his wish, huffed and puffed, but was able to extinguish only 60% of the candles. Instead of giving up, though, he's used that early defeat as a catalyst to push himself harder ever since.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}用法：{STAT}一次性，立即生效\n{KEYWORD}特点：{STAT}吹走所有的气球僵尸\n{SHORTLINE}\n{FLAVOR}当扇叶草五岁生日的时候，他得到了一个闪亮的生日蛋糕。他许好愿，然后深吸一口气却只吹灭了 60% 的蜡烛。然而他没有放弃，小时候的那次失败促使他更加努力直到现在。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SplitPea",
+      "m_order": 28,
+      "m_entryName": "$SPLIT_PEA",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_SplitPea"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Split Peas shoot peas forward and backwards.\n\n\n<color=#cc241d>Damage: normal\nRange: forward and backwards\nFiring Speed: 1x forward, 2x backwards\n\n\n\"Yeah, I'm a Gemini,\" says Split Pea. \"I know, big surprise. But having two heads --or really, one head with a large head-like growth on the back-- pays off big in my line of work.\"",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 28,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Split Pea",
+        "zh_hans": "分裂射手"
+      },
+      "header": {
+        "en": "Split Peas shoot peas forward and backwards.",
+        "zh_hans": "分裂射手可以向前后两个方向发射豌豆"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} forward and backwards\n{KEYWORD}Firing Speed:{STAT} 1x forward, 2x backwards\n{SHORTLINE}\n{FLAVOR}\"Yeah, I'm a Gemini,\" says Split Pea. \"I know, big surprise. But having two heads --or really, one head with a large head-like growth on the back-- pays off big in my line of work.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}前面和后面\n{KEYWORD}射速：{STAT}向前为正常速度，向后为两倍速度\n{SHORTLINE}\n{FLAVOR}分裂射手：“没错，我是双子座。我知道，这的确很令人惊奇。不过有两个头，或者实际上，长着一个头和一个类似头的东西在背上，对我这条线上的防守帮助很大。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Starfruit",
+      "m_order": 29,
+      "m_entryName": "$STARFRUIT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Starfruit"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Starfruits shoot stars in 5 directions.\n\n\n<color=#cc241d>Damage: normal\nRange: 5 directions\n\n\n\"Aw, man,\" says Starfruit. \"I went to the dentist the other day and he said I have four cavities. I've got --count it-- ONE tooth! Four cavities in one tooth? How does this happen?\"",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 29,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Starfruit",
+        "zh_hans": "流星果"
+      },
+      "header": {
+        "en": "Starfruits shoot stars in 5 directions.",
+        "zh_hans": "流星果可以向五个方向发射小星星"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} 5 directions\n{SHORTLINE}\n{FLAVOR}\"Aw, man,\" says Starfruit. \"I went to the dentist the other day and he said I have four cavities. I've got --count it-- ONE tooth! Four cavities in one tooth? How does this happen?\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}五个方向\n{SHORTLINE}\n{FLAVOR}流星果：“嘿，哥们儿，有一天我去看牙医，他说我有四个牙洞。我一数，我就只有一颗牙齿！一颗牙齿长了四个牙洞？怎么会这样啊？”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Pumpkin",
+      "m_order": 30,
+      "m_entryName": "$PUMPKIN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Pumpkin"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Pumpkins protect plants that are within their shells.\n\n\n<color=#cc241d>Toughness: high\nSpecial: can be planted over another plant\n\n\nPumpkin hasn't heard from his cousin Renfield lately. Apparently Renfield's a big star, some kind of... what was it... sports hero? Peggle Master? Pumpkin doesn't really get it. He just does his job.",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 30,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Pumpkin",
+        "zh_hans": "南瓜"
+      },
+      "header": {
+        "en": "Pumpkins protect plants that are within their shells.",
+        "zh_hans": "南瓜，可以用他的外壳保护其他植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} high\n{KEYWORD}Special:{STAT} can be planted over another plant\n{SHORTLINE}\n{FLAVOR}Pumpkin hasn't heard from his cousin Renfield lately. Apparently Renfield's a big star, some kind of... what was it... sports hero? Peggle Master? Pumpkin doesn't really get it. He just does his job.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}高\n{KEYWORD}特点：{STAT}可以种植在其它植物上\n{SHORTLINE}\n{FLAVOR}南瓜最近都没收到关于他表亲伦菲尔德的消息。据说伦菲尔德现在是个大明星，是一种……叫什么运动来着……的体育明星？幻幻球大师？南瓜其实也搞不太懂，他只想做好自己的工作。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-MagnetShroom",
+      "m_order": 31,
+      "m_entryName": "$MAGNET_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Magnet-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Magnet-shrooms remove helmets and other metal objects from zombies.\n\n\n<color=#cc241d>Range: nearby zombies\nSpecial: removes metal objects from zombies\nSleeps during the day\n\n\nMagnetism is a powerful force. Very powerful. Sometimes it scares Magnet-shroom a little. He's not sure if he can handle that kind of responsibility.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 31,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Magnet-shroom",
+        "zh_hans": "磁力菇"
+      },
+      "header": {
+        "en": "Magnet-shrooms remove helmets and other metal objects from zombies.",
+        "zh_hans": "磁力菇能移除僵尸头盔及其他金属物品。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE} \n{KEYWORD}Range:{STAT} nearby zombies \n{KEYWORD}Special:{STAT} removes metal objects from zombies \n{NOCTURNAL}Sleeps during the day \n{SHORTLINE} \n{FLAVOR}Magnetism is a powerful force. Very powerful. Sometimes it scares Magnet-shroom a little. He's not sure if he can handle that kind of responsibility.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}范围：{STAT}靠近的僵尸\n{KEYWORD}特点：{STAT}移除僵尸们所有的金属物品\n{NOCTURNAL}白天要睡觉\n{SHORTLINE}\n{FLAVOR}磁力是一种强大的力量，非常强大，强大到有时都吓到磁力菇自己了。能力越大，责任越大，他不知道自己能否肩负得起这责任。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-CabbagePult",
+      "m_order": 32,
+      "m_entryName": "$CABBAGE_PULT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Cabbage-pult"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Cabbage-pults hurl cabbages at the enemy.\n\n\n<color=#cc241d>Damage: normal\nRange: lobbed\n\n\nCabbage-pult is okay with launching cabbages at zombies. It's what he's paid for, after all, and he's good at it. He just doesn't understand how the zombies get up on the roof in the first place.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 32,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Cabbage-pult",
+        "zh_hans": "卷心菜投手"
+      },
+      "header": {
+        "en": "Cabbage-pults hurl cabbages at the enemy.",
+        "zh_hans": "卷心菜投手会向敌人投掷卷心菜。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal\n{KEYWORD}Range:{STAT} lobbed\n{SHORTLINE}\n{FLAVOR}Cabbage-pult is okay with launching cabbages at zombies. It's what he's paid for, after all, and he's good at it. He just doesn't understand how the zombies get up on the roof in the first place.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通\n{KEYWORD}范围：{STAT}投掷\n{SHORTLINE}\n{FLAVOR}卷心菜投手乐意用卷心菜砸僵尸，毕竟这是他的工作，而且他也擅长此道。只是他一直不明白，僵尸们到底是怎么爬上屋顶的。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-FlowerPot",
+      "m_order": 33,
+      "m_entryName": "$FLOWER_POT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_FlowerPot"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "e53e9ee1169610d4fb9157ba63addb90",
+        "m_SubObjectName": "SPR_Almanac_GroundRoof"
+      },
+      "m_entrySunCost": 25,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Flower Pots let you plant on the roof.\n\n\n<color=#cc241d>Special:allows you to plant on the roof\n\n\n\"I'm a pot for planting. Yet I'm also a plant. HAS YOUR MIND EXPLODED YET?\"",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 33,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Flower Pot",
+        "zh_hans": "花盆"
+      },
+      "header": {
+        "en": "Flower Pots let you plant on the roof.",
+        "zh_hans": "花盆可以让你在屋顶上种植植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Special:{STAT} allows you to plant on the roof\n{SHORTLINE}\n{FLAVOR}\"I'm a pot for planting. Yet I'm also a plant. HAS YOUR MIND EXPLODED YET?\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}特点：{STAT}可以让你在屋顶种植\n{SHORTLINE}\n{FLAVOR}“我是一个让植物栽种的花盆，但我也是一棵植物。是不是很意外？”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-KernelPult",
+      "m_order": 34,
+      "m_entryName": "$KERNEL_PULT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Kernel-pult"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Kernel-pults fling corn kernels and butter at zombies.\n\n\n<color=#cc241d>Damage: light (kernel), normal (butter)\nRange: lobbed\nSpecial: butter immobilizes zombies\n\n\nKernel-Pult is the eldest of the Pult brothers. Of the three of them, Kernel is the only one who consistently remembers the others' birthdays. He bugs them about it a little, too.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 34,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Kernel-pult",
+        "zh_hans": "玉米投手"
+      },
+      "header": {
+        "en": "Kernel-pults fling corn kernels and butter at zombies.",
+        "zh_hans": "玉米投手，向僵尸投掷玉米粒和黄油块。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} light (kernel), normal (butter)\n{KEYWORD}Range:{STAT} lobbed\n{KEYWORD}Special:{STAT} butter immobilizes zombies\n{SHORTLINE}\n{FLAVOR}Kernel-Pult is the eldest of the Pult brothers. Of the three of them, Kernel is the only one who consistently remembers the others' birthdays. He bugs them about it a little, too.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}低（玉米粒），普通（黄油）\n{KEYWORD}范围：{STAT}投掷\n{KEYWORD}特点：{STAT}黄油能使僵尸无法动弹\n{SHORTLINE}\n{FLAVOR}玉米投手是兄弟中的老大。他们三兄弟当中，只有玉米投手记得其他人的生日，只是他记得不太准。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-CoffeeBean",
+      "m_order": 35,
+      "m_entryName": "$COFFEE_BEAN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_CoffeeBean"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 75,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Use Coffee Beans to wake up sleeping mushrooms.\n\n\n<color=#cc241d>Usage: single use, instant\nSpecial: can be planted over another plant, wakes up mushrooms\n\n\n\"Hey, guys, hey!\" says Coffee Bean. \"Hey! What's up? Who's that? Hey! Didja see that thing? What thing? Whoa! Lions!\" Yep, Coffee Bean sure does get excited.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 35,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Coffee Bean",
+        "zh_hans": "咖啡豆"
+      },
+      "header": {
+        "en": "Use Coffee Beans to wake up sleeping mushrooms.",
+        "zh_hans": "咖啡豆，可以唤醒睡眠中的蘑菇们。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Usage:{STAT} single use, instant\n{KEYWORD}Special:{STAT} can be planted over another plant, wakes up mushrooms\n{SHORTLINE}\n{FLAVOR}\"Hey, guys, hey!\" says Coffee Bean. \"Hey! What's up? Who's that? Hey! Didja see that thing?\nWhat thing? Whoa! Lions!\" Yep, Coffee Bean sure does get excited.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}用法：{STAT}一次性，立即生效\n{KEYWORD}特点：{STAT}可以种植在其它植物上，唤醒蘑菇\n{SHORTLINE}\n{FLAVOR}“嘿，朋友！嘿！”咖啡豆说。“怎么回事？是谁？嘿！你瞧见了那个东西没？什么东西？哇！是狮子！”嗯，咖啡豆确实情绪高昂。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Garlic",
+      "m_order": 36,
+      "m_entryName": "$GARLIC",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Garlic"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Garlic diverts zombies into other lanes.\n\n\n<color=#cc241d>Usage: on contact\nSpecial: diverts zombies into other lanes\n\n\nLane-diversion isn't just Garlic's profession. It's his passion. He carries an advanced Doctorate in Redirection from the Brussels University. He'll talk all day about lane vectors and repulse arrays. He even pushes things into alternate avenues at home. Somehow his wife puts up with it.",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 36,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Garlic",
+        "zh_hans": "大蒜"
+      },
+      "header": {
+        "en": "Garlic diverts zombies into other lanes.",
+        "zh_hans": "大蒜可以让僵尸改变前进的路线。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Usage:{STAT} on contact\n{KEYWORD}Special:{STAT} diverts zombies into other lanes\n{SHORTLINE}\n{FLAVOR}Lane-diversion isn't just Garlic's profession. It's his passion. He carries an advanced Doctorate in Redirection from the Brussels University. He'll talk all day about lane vectors and repulse arrays.\nHe even pushes things into alternate avenues at home. Somehow his wife puts up with it.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}范围：{STAT}接触生效\n{KEYWORD}特点：{STAT}改变僵尸的前进路线\n{SHORTLINE}\n{FLAVOR}路线转向，这不仅仅是大蒜的专业，更是他的热情所在。他在布鲁塞尔大学里获得了转向学的博士学位。他能把路线向量和反击阵列，讲上一整天。他甚至会把家里的东西推到街上去。不知道为什么，他的夫人居然能忍受这一切。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-UmbrellaLeaf",
+      "m_order": 37,
+      "m_entryName": "$UMBRELLA_LEAF",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_UmbrellaLeaf"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 100,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Umbrella Leaves protect nearby plants from bungees and catapults.\n\n\n<color=#cc241d>Special: protects adjacent plants from bungees and catapults\n\n\n\"SPROING!\" says Umbrella Leaf. \"Didja like that? I can do it again. SPROING! Woo! That's me popping up to protect stuff around me. Yeah. Just like that. EXACTLY like that. Believe it.\"",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 37,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Umbrella Leaf",
+        "zh_hans": "萝卜伞"
+      },
+      "header": {
+        "en": "Umbrella Leaves protect nearby plants from bungees and catapults.",
+        "zh_hans": "萝卜伞保护临近的植物不被蹦极僵尸和投石车僵尸所伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Special:{STAT} protects adjacent plants from bungees and catapults\n{SHORTLINE}\n{FLAVOR}\"SPROING!\" says Umbrella Leaf. \"Didja like that? I can do it again. SPROING! Woo! That's me popping up to protect stuff around me. Yeah. Just like that. EXACTLY like that. Believe it.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}特点：{STAT}保护周围的植物不被蹦极僵尸和投石车僵尸所伤害\n{SHORTLINE}\n{FLAVOR}“砰！”萝卜伞说，“你喜欢这招吗？我还可以做给你瞧。砰！哇！我快速向上张开我的叶子，来保护我的邻居。耶！就是这样。没错，就是这样，相信我。”"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Marigold",
+      "m_order": 38,
+      "m_entryName": "$MARIGOLD",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Marigold"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Marigolds give you silver and gold coins.\n\n\n<color=#cc241d>Special: gives coins\n\n\nMarigold spends a lot of time deciding whether to spit out a silver coin or a gold one. She thinks about it, weighs the angles. She does solid research and keeps up with current publications. That's how winners stay ahead.",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 38,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Marigold",
+        "zh_hans": "金盏花"
+      },
+      "header": {
+        "en": "Marigolds give you silver and gold coins.",
+        "zh_hans": "金盏花可以提供金币和银币。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Special:{STAT} gives coins\n{SHORTLINE}\n{FLAVOR}Marigold spends a lot of time deciding whether to spit out a silver coin or a gold one. She thinks about it, weighs the angles. She does solid research and keeps up with current publications.\nThat's how winners stay ahead.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}特点：{STAT}提供金币和银币\n{SHORTLINE}\n{FLAVOR}金盏花花了许多时间，来考虑是吐出一枚金币，还是吐出一枚银币。她权衡着各个角度，不停地思索着。她做了相当充足的研究，并且，时刻注意最新的出版资料。这就是赢家领先的关键。"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-MelonPult",
+      "m_order": 39,
+      "m_entryName": "$MELON_PULT",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Melon-pult"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 300,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Melon-pults do heavy damage to groups of zombies.\n\n\n<color=#cc241d>Damage: heavy\nRange: lobbed\nSpecial: melons damage nearby enemies on impact\n\n\nhere's no false modesty with Melon-pult. \"Sun-for-damage, I deliver the biggest punch on the lawn,\" he says. \"I'm not bragging. Run the numbers. You'll see.\"",
+      "m_entryRecharge": "$WAIT_TIME_SHORT",
+      "m_entryType": 0,
+      "m_seedType": 39,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Melon-pult",
+        "zh_hans": "西瓜投手"
+      },
+      "header": {
+        "en": "Melon-pults do heavy damage to groups of zombies.",
+        "zh_hans": "西瓜投手能对成群的僵尸造成非常高的伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} heavy\n{KEYWORD}Range:{STAT} lobbed\n{KEYWORD}Special:{STAT} melons damage nearby enemies on impact\n{SHORTLINE}\n{FLAVOR}There's no false modesty with Melon-pult. \"Sun-for-damage, I deliver the biggest punch on the lawn,\" he says. \"I'm not bragging. Run the numbers. You'll see.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}高\n{KEYWORD}范围：{STAT}投掷\n{KEYWORD}特点：{STAT}西瓜能对目标附近的敌人造成伤害\n{SHORTLINE}\n{FLAVOR}低调从来不是西瓜投手的风格。“论伤害值和阳光消耗的性价比，我在这片草坪上最能打。”他说，“我不是在吹牛，你算算数据就知道了。"
+      },
+      "recharge": {
+        "en": "fast",
+        "zh_hans": "短"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-GatlingPea",
+      "m_order": 40,
+      "m_entryName": "$GATLING_PEA",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_GatlingPea"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 250,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Gatling Peas shoot four peas at a time.\n\n<color=#cc241d>Damage: normal (for each pea)\nFiring Speed: 4x\nMust be planted on repeaters\n\nGatling Pea's parents were concerned when he announced his intention to join the military. \"But honey, it's so dangerous!\" they said in unison. Gatling Pea refused to budge. \"Life is dangerous,\" he replied, eyes glinting with steely conviction.",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 40,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Gatling Pea",
+        "zh_hans": "机枪豌豆"
+      },
+      "header": {
+        "en": "Gatling Peas shoot four peas at a time.",
+        "zh_hans": "机枪豌豆一次可以射出四颗豌豆。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} normal (for each pea)\n{KEYWORD}Firing Speed:{STAT} 4x\n{KEYWORD}Must be planted on repeaters\n{SHORTLINE}\n{FLAVOR}Gatling Pea's parents were concerned when he announced his intention to join the military.\n\"But honey, it's so dangerous!\" they said in unison. Gatling Pea refused to budge. \"Life is dangerous,\" he replied, eyes glinting with steely conviction.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}普通（每颗豌豆）\n{KEYWORD}射速：{STAT}四倍\n{KEYWORD}必须种植在双重射手上\n{SHORTLINE}\n{FLAVOR}当机枪豌豆宣布他要参军的时候，他的父母很为他担心，他们异口同声地对他说：“亲爱的，这太危险了。”但机枪射手拒绝让步。“生活本就危险。”他这样回答，此时他的眼睛里，正闪烁着钢铁般的信念。"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-TwinSunflower",
+      "m_order": 41,
+      "m_entryName": "$TWIN_SUNFLOWER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_TwinSunflower"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 150,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Twin Sunflowers give twice as much sun as a normal sunflower.\n\n<color=#cc241d>Sun production: double\nMust be planted on sunflowers\n\nIt was a crazed night of forbidden science that brought Twin Sunflower into existence. Thunder crashed overhead, strange lights flickered, even the very roaring wind seemed to hiss its angry denial. But to no avail. Twin Sunflower was alive, ALIVE!",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 41,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Twin Sunflower",
+        "zh_hans": "双胞向日葵"
+      },
+      "header": {
+        "en": "Twin Sunflowers give twice as much sun as a normal sunflower.",
+        "zh_hans": "双胞向日葵产出的阳光是普通向日葵的两倍。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Sun production:{STAT} double\n{KEYWORD}Must be planted on sunflowers\n{SHORTLINE}\n{FLAVOR}It was a crazed night of forbidden science that brought Twin Sunflower into existence. Thunder crashed overhead, strange lights flickered, even the very roaring wind seemed to hiss its angry denial.\nBut to no avail. Twin Sunflower was alive, ALIVE!",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}阳光产量：{STAT}两倍\n{KEYWORD}必须种植在向日葵上\n{SHORTLINE}\n{FLAVOR}这是一个疯狂的夜晚，禁忌的科学技术，让双胞向日葵来到这个世界。电闪雷鸣，狂风怒吼，都在表示着这个世界对该植物的拒绝。但是一切都无济于事，双胞向日葵仍然活着！活着！"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-GloomShroom",
+      "m_order": 42,
+      "m_entryName": "$GLOOM_SHROOM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Gloom-shroom"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "8e0949f5ac27758408ec48f94fe016d4",
+        "m_SubObjectName": "SPR_Almanac_GroundNight"
+      },
+      "m_entrySunCost": 150,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Gloom-shrooms release heavy fumes in an area around themselves.\n\n\n<color=#cc241d>Must be planted on fume-shrooms\n\n\n\"I've always enjoyed releasing heavy fumes,\" says Gloom Shroom. \"I know a lot of people aren't cool with that. They say it's rude or that it smells bad. All I can say is, would you rather have your brain eaten by zombies?\"",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 42,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Gloom-shroom",
+        "zh_hans": "忧郁菇"
+      },
+      "header": {
+        "en": "Gloom-shrooms release heavy fumes in an area around themselves.",
+        "zh_hans": "忧郁菇围绕自身释放大量烟雾。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Must be planted on fume-shrooms\n{KEYWORD}Damage:{STAT} heavy\n{KEYWORD}Range:{STAT} all zombies in proximity\n{SHORTLINE}\n{FLAVOR}\"I've always enjoyed releasing heavy fumes,\" says Gloom Shroom. \"I know a lot of people aren't cool with that. They say it's rude or that it smells bad. All I can say is, would you rather have your brain eaten by zombies?\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}必须种植在毒泡蘑菇上\n{KEYWORD}伤害：{STAT}高\n{KEYWORD}射程：{STAT}附近的所有僵尸\n{SHORTLINE}\n{FLAVOR}“我一直很喜欢释放大量烟雾，”忧郁菇说。“我知道很多人受不了这样，他们说这又粗鲁又恶臭。可我只想说，\n你们难道更愿意被僵尸吃掉脑子吗？”"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-CatTail",
+      "m_order": 43,
+      "m_entryName": "$CATTAIL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Cattail"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "1b733a48cd638f94fae3e98b575ec984",
+        "m_SubObjectName": "SPR_Almanac_GroundPool"
+      },
+      "m_entrySunCost": 225,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Cattails can attack any lane and shoot down balloon zombies too.\n\n<color=#cc241d>Must be planted on lily pads\n\n\"Woof!\" says Cattail. \"Woof woof woof! Does this confuse you? Do you expect me to say 'Meow' like a cat just because the word 'cat' is in my name and I also look like a cat? That's not how things work around here. I refuse to be pigeonholed.\"",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 43,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Cattail",
+        "zh_hans": "猫尾草"
+      },
+      "header": {
+        "en": "Cattails can attack any lane and shoot down balloon zombies too.",
+        "zh_hans": "猫尾草能攻击任何线路，也可以打下气球僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Must be planted on lily pads\n{KEYWORD}Damage:{STAT} normal (for each spike)\n{KEYWORD}Range:{STAT} ground/Air in any lane\n{SHORTLINE}\n{FLAVOR}\"Woof!\" says Cattail. \"Woof woof woof! Does this confuse you? Do you expect me to say 'Meow' like a cat just because the word 'cat' is in my name and I also look like a cat? That's not how things work around here. I refuse to be pigeonholed.\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}必须种植在莲叶上\n{KEYWORD}伤害：{STAT}普通（每一个尖刺）\n{KEYWORD}范围：{STAT}任意路径的地面/空中单位\n{SHORTLINE}\n{FLAVOR}“嗷！”猫尾草说。“嗷！嗷！嗷！你是不是一头雾水？你不会就因为我名字里有猫还有我看着像只猫就期待我喵喵叫吧？\n这里可不是这样滴，我可拒绝被随便归类。”"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-WinterMelon",
+      "m_order": 44,
+      "m_entryName": "$WINTER_MELON",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_WinterMelon"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 200,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Winter Melons do heavy damage and slow groups of zombies.\n\n<color=#cc241d>Damage: very heavy\nRange: lobbed\nFiring Speed: 1/2x\nSpecial: melons damage and freeze nearby enemies on impact\nMust be planted on melon-pults\n\nWinter Melon tries to calm his nerves. He hears the zombies approach. Will he make it? Will anyone make it?",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 44,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Winter Melon",
+        "zh_hans": "冰西瓜"
+      },
+      "header": {
+        "en": "Winter Melons do heavy damage and slow groups of zombies.",
+        "zh_hans": "冰西瓜能造成非常高的伤害，并减缓尸群的速度。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Damage:{STAT} very heavy\n{KEYWORD}Range:{STAT} lobbed\n{KEYWORD}Firing Speed:{STAT} 1/2x\n{KEYWORD}Special:{STAT} melons damage and freeze nearby enemies on impact\n{KEYWORD}Must be planted on melon-pults\n{SHORTLINE}\n{FLAVOR}Winter Melon tries to calm his nerves. He hears the zombies approach. Will he make it? Will anyone make it?",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}伤害：{STAT}非常高\n{KEYWORD}范围：{STAT}投掷\n{KEYWORD}射速：{STAT}1/2 倍速\n{KEYWORD}特点：{STAT}西瓜能对目标附近的敌人造成伤害并减速\n{KEYWORD}必须种植在西瓜投手上\n{SHORTLINE}\n{FLAVOR}冰西瓜试着让自己紧绷的神经冷静下来。他听到僵尸的接近。他能做到么？有人能做到么？"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-GoldMagnet",
+      "m_order": 45,
+      "m_entryName": "$GOLD_MAGNET",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_GoldMagnet"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 50,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Gold Magnets collect coins and diamonds for you.\n\n\n<color=#cc241d>Must be planted on magnet-shrooms\n\n\n\"How did I end up here?\" asks Gold Magnet. \"I was on the fast track --corner office, full benefits, stock options. I was gonna be Vice President of Midwestern Operations. Now I'm here, on this lawn, in serious danger of being eaten to death. Ooh! A coin!\"",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 45,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Gold Magnet",
+        "zh_hans": "吸金菇"
+      },
+      "header": {
+        "en": "Gold Magnets collect coins and diamonds for you.",
+        "zh_hans": "吸金菇可以为你收集金币和钻石。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Must be planted on magnet-shrooms\n{SHORTLINE}\n{FLAVOR}\"How did I end up here?\" asks Gold Magnet. \"I was on the fast track --corner office, full benefits, stock options. I was gonna be Vice President of Midwestern Operations. Now I'm here, on this lawn, in serious danger of being eaten to death. Ooh! A coin!\"",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}必须种植在磁力菇上\n{SHORTLINE}\n{FLAVOR}“我怎么会落到这步田地？”吸金菇问道，“我本来前途无量——拥有独立办公室、全套福利、股票期权。我本来要当中西部分公司副总裁的。结果现在却在这片草坪上，随时都有被吃掉的危险。哎！有枚金币！”"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-SpikeRock",
+      "m_order": 46,
+      "m_entryName": "$SPIKEROCK",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Spikerock"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 125,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Spikerocks pop multiple tires and damage zombies that walk over it.\r\n\r\n<color=#cc241d>Must be planted on spikeweeds\r\n\r\nSpikerock just got back from a trip to Europe. He had a great time, met some wonderful people, really broadened his horizons. He never knew they made museums so big, or put so many paintings in them. That was a big surprise for him.\r",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 46,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Spikerock",
+        "zh_hans": "钢地刺"
+      },
+      "header": {
+        "en": "Spikerocks pop multiple tires and damage zombies that walk over it.",
+        "zh_hans": "钢地刺可以扎破多个轮胎，并对踩到他的僵尸造成伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Must be planted on spikeweeds\n{KEYWORD}Damage:{STAT} normal (at double Spikeweed rate)\n{KEYWORD}Range:{STAT} all zombies that walk over it\n{KEYWORD}Special:{STAT} can't be eaten by zombies\n{SHORTLINE}\n{FLAVOR}Spikerock just got back from a trip to Europe. He had a great time, met some wonderful people, really broadened his horizons. He never knew they made museums so big, or put so many paintings in them.\nThat was a big surprise for him.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}必须种植在荆棘草上\n{KEYWORD}伤害：{STAT}普通（双倍荆棘草速率）\n{KEYWORD}范围：{STAT}经过它的所有僵尸\n{KEYWORD}特点：{STAT}无法被僵尸啃食\n{SHORTLINE}\n{FLAVOR}钢地刺刚从欧洲旅行回来。他玩得很开心，遇到了很多很棒的人，视野也确实开阔了不少。他以前从不知道那里的博物馆能建得那么大，也不知道里面能装下那么多画作。这对他来说是个挺大的惊喜。"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-CobCannon",
+      "m_order": 47,
+      "m_entryName": "$COB_CANNON",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_CobCannon"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 500,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Click on the Cob Cannon to launch deadly cobs of corn.\n\n\n<color=#cc241d>Must be planted on 2 side-by-side kernel-pults\n\n\nWhat's the deal with Cob Cannon, anyway?  He went to Harvard. He practices law in a prestigious New York firm. He can explode whole areas of zombies with a single corn-launch. All this is common knowledge. But deep inside, what really makes him tick?",
+      "m_entryRecharge": "$WAIT_TIME_VERY_LONG",
+      "m_entryType": 0,
+      "m_seedType": 47,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Cob Cannon",
+        "zh_hans": "玉米加农炮"
+      },
+      "header": {
+        "en": "Select the Cob Cannon to launch deadly cobs of corn.",
+        "zh_hans": "选择玉米加农炮，发射致命的玉米炮弹。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Must be planted on 2 side-by-side kernel-pults\n{KEYWORD}Damage:{STAT} massive\n{KEYWORD}Range:{STAT} all zombies in a medium area\n{SHORTLINE}\n{FLAVOR}What's the deal with Cob Cannon, anyway?  He went to Harvard. He practices law in a prestigious New York firm. He can explode whole areas of zombies with a single corn-launch. All this is common knowledge.\nBut deep inside, what really makes him tick?",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}必须种植在同一行两个相邻的玉米投手上\n{KEYWORD}伤害：{STAT}巨大\n{KEYWORD}范围：{STAT}中等范围内的所有僵尸\n{SHORTLINE}\n{FLAVOR}玉米加农炮到底是怎样？他曾经在哈佛学习，并就职于一家著名的纽约法律事务所。他发射一次就能炸烂大范围的僵尸。这是大家都知道的事。\n不过往深了想，到底是什么激发了他？"
+      },
+      "recharge": {
+        "en": "very slow",
+        "zh_hans": "非常长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Plants-Imitater",
+      "m_order": 48,
+      "m_entryName": "$IMITATER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "e27c73e451154d94889daee6c05f481e",
+        "m_SubObjectName": "SPR_Almanac_Seedpackets_Imitater"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "???",
+      "m_entryRecharge": "$WAIT_TIME_LONG",
+      "m_entryType": 0,
+      "m_seedType": 48,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Imitater",
+        "zh_hans": "模仿者"
+      },
+      "header": {
+        "en": "Imitaters let you use two of the same plant during a level!",
+        "zh_hans": "模仿者允许你在同一个关卡使用两份相同的植物！"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{FLAVOR}\"I remember the Zombie Wars back in '76,\" says Imitater in a raspy, old-man's voice. \"Back then, we didn't have all these fancy peashooters and jalapenos. All we had was guts. Guts and a spoon.\"",
+        "zh_hans": "{SHORTLINE}\n{FLAVOR}“我还记得 76 年的那次僵尸战争，”模仿者以沙哑的口吻叙述着，“那时候，我们可没有像豌豆射手和火爆辣椒这样的好家伙。我们只能靠自己的勇气，以及手中的小勺子！”"
+      },
+      "recharge": {
+        "en": "slow",
+        "zh_hans": "长"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-Zombie",
+      "m_order": 0,
+      "m_entryName": "$ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_Zombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Regular Garden-variety Zombie</color>\n\n<color=#cc241d>Toughness: low\n\nThis zombie loves brains.  Can't get enough.  Brains, brains, brains, day in and night out.  Old and stinky brains?  Rotten brains?  Brains clearly past their prime?  Doesn't matter.  Regular zombie wants 'em.\n</color>",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 0,
+      "name": {
+        "en": "Zombie",
+        "zh_hans": "僵尸"
+      },
+      "header": {
+        "en": "Regular Garden-variety Zombie",
+        "zh_hans": "普通僵尸"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{SHORTLINE}\n{FLAVOR}This zombie loves brains. Can't get enough. Brains, brains, brains, day in and night out.\nOld and stinky brains? Rotten brains? Brains clearly past their prime? Doesn't matter. Regular zombie wants 'em.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{SHORTLINE}\n{FLAVOR}这种僵尸喜爱脑子，对其欲罢不能。脑子，脑子，脑子，夜以继日地追求着。\n\n老而臭的脑子？腐烂的脑子？都没关系。普通僵尸都想要。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-FlagZombie",
+      "m_order": 1,
+      "m_entryName": "$FLAG_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_FlagZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Flag Zombie marks the arrival of a huge pile or \"wave\" of zombies.\n\n<color=#cc241d>Toughness: low\n\nMake no mistake, Flag Zombie loves brains. But somewhere down the line he also picked up a fascination with flags. Maybe it's because the flags always have brains on them. Hard to say.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 1,
+      "name": {
+        "en": "Flag Zombie",
+        "zh_hans": "旗手僵尸"
+      },
+      "header": {
+        "en": "Flag Zombie marks the arrival of a huge pile or \"wave\" of zombies.",
+        "zh_hans": "旗手僵尸标志着大规模僵尸群“浪潮”即将来袭。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{SHORTLINE}\n{FLAVOR}Make no mistake, Flag Zombie loves brains. But somewhere down the line he also picked up a fascination with flags. Maybe it's because the flags always have brains on them. Hard to say.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{SHORTLINE}\n{FLAVOR}不要误会，旗手僵尸喜欢脑子，但在私下里他也迷恋旗帜。也许是因为旗帜上也画有脑子吧，这很难说。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-ConeheadZombie",
+      "m_order": 2,
+      "m_entryName": "$CONEHEAD_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_ConeheadZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>His traffic cone headpiece makes him twice as tough as normal zombies.\n\n<color=#cc241d>Toughness: medium\n\nConehead Zombie shuffled mindlessly forward like every other zombie. But something made him stop, made him pick up a traffic cone and stick it on his head. Oh yeah. He likes to party.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 2,
+      "name": {
+        "en": "Conehead Zombie",
+        "zh_hans": "交通锥僵尸"
+      },
+      "header": {
+        "en": "His traffic cone headpiece makes him twice as tough as normal zombies.",
+        "zh_hans": "他头上的交通锥让他比普通僵尸坚韧两倍。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {640}\n{SHORTLINE}\n{FLAVOR}Conehead Zombie shuffled mindlessly forward like every other zombie.\nBut something made him stop, made him pick up a traffic cone and stick it on his head. Oh yeah. He likes to party.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{640}\n{SHORTLINE}\n{FLAVOR}和其他僵尸一样，交通锥僵尸盲目地向前。\n但某些事物却使他停下脚步，捡起一个交通锥并戴在头上。哦对了，他很喜欢参加派对。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-PoleVaultingZombie",
+      "m_order": 3,
+      "m_entryName": "$POLE_VAULTING_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_PoleVaultingZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Pole Vaulting Zombie vaults with a pole.\n\n<color=#cc241d>Toughness: medium\nSpeed: fast, then normal (after jump)\nSpecial: jumps the first plant he runs into\n\nSome zombies take it further, aspire more, push themselves beyond the normal into greatness. That's Pole Vaulting Zombie right there. That is so him.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 3,
+      "name": {
+        "en": "Pole Vaulting Zombie",
+        "zh_hans": "撑杆僵尸"
+      },
+      "header": {
+        "en": "Pole Vaulting Zombie vaults with a pole.",
+        "zh_hans": "撑杆僵尸利用撑杆跃过障碍物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Speed:{STAT} fast, then normal (after jump)\n{KEYWORD}Special:{STAT} jumps the first plant he runs into\n{SHORTLINE}\n{FLAVOR}Some zombies take it further, aspire more, push themselves beyond the normal into greatness. That's Pole Vaulting Zombie right there. That is so him.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}速度：{STAT}快，而后慢（跳跃后）\n{KEYWORD}特点：{STAT}跃过他所碰到的第一株植物\n{SHORTLINE}\n{FLAVOR}总有一些僵尸渴望走得更远、努力突破常规，追求卓越。撑杆僵尸就是这样的。这正是他的风格。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-BucketHeadZombie",
+      "m_order": 4,
+      "m_entryName": "$BUCKETHEAD_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_BucketHeadZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>His bucket hat makes him extremely resistant to damage.\r\n\r\n<color=#cc241d>Toughness: high\r\nWeakness: magnet-shroom\r\n\r\nBuckethead Zombie always wore a bucket. Part of it was to assert his uniqueness in an uncaring world. Mostly he just forgot it was there in the first place.\r",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 4,
+      "name": {
+        "en": "Buckethead Zombie",
+        "zh_hans": "铁桶僵尸"
+      },
+      "header": {
+        "en": "His bucket hat makes him extremely resistant to damage.",
+        "zh_hans": "他的铁桶头盔能极大程度地承受伤害。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} high {1370}\n{KEYMETAL}Weakness:{METAL} magnet-shroom\n{SHORTLINE}\n{FLAVOR}Buckethead Zombie always wore a bucket. Part of it was to assert his uniqueness in an uncaring world. Mostly he just forgot it was there in the first place.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}高 {1370}\n{KEYMETAL}弱点：{METAL}磁力菇\n{SHORTLINE}\n{FLAVOR}铁桶僵尸经常戴着水桶，部分原因是想让自己在这个冷漠的世界里显得独一无二。但实际上，他主要是忘记了那铁桶扣在他头上而已。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-NewspaperZombie",
+      "m_order": 5,
+      "m_entryName": "$NEWSPAPER_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_NewspaperZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>His newspaper provides limited defense.\n\n\n<color=#cc241d>Toughness: low\nNewspaper Toughness: low\nSpeed: normal, then fast (after losing newspaper)\n\n\nNewspaper Zombie was *this* close to finishing his sudoku puzzle. No wonder he's freaking out.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 5,
+      "name": {
+        "en": "Newspaper Zombie",
+        "zh_hans": "读报僵尸"
+      },
+      "header": {
+        "en": "His newspaper provides limited defense.",
+        "zh_hans": "他的报纸只能提供有限的防御。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{KEYWORD}Newspaper Toughness:{STAT} low {150}\n{KEYWORD}Speed:{STAT} normal, then fast (after losing newspaper)\n{SHORTLINE}\n{FLAVOR}Newspaper Zombie was *this* close to finishing his sudoku puzzle. No wonder he's freaking out.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{KEYWORD}报纸强度：{STAT}低{150}\n{KEYWORD}速度：{STAT}正常，而后快（失去报纸后）\n{SHORTLINE}\n{FLAVOR}读报僵尸*就差那么一丢丢*就要完成他的数独谜题了。难怪他这么抓狂。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-ScreenDoorZombie",
+      "m_order": 6,
+      "m_entryName": "$SCREEN_DOOR_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_ScreenDoorZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>His screen door is an effective shield.\n\n\n<color=#cc241d>Toughness: low\nScreen Door Toughness: high\nWeakness: fume-shroom and magnet-shroom\n\n\nHe got his screen door from the last inexpertly defended home he visited, after he ATE THE HOMEOWNER'S BRAINS.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 6,
+      "name": {
+        "en": "Screen Door Zombie",
+        "zh_hans": "纱门僵尸"
+      },
+      "header": {
+        "en": "His screen door is an effective shield.",
+        "zh_hans": "他的纱门是个很有效的盾牌。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{KEYWORD}Screen Door Toughness:{STAT} high {1100}\n{KEYWORD}Weakness:{STAT} fume-shroom{METAL} and magnet-shroom{KEYWORD}\n{SHORTLINE}\n{FLAVOR}He got his screen door from the last inexpertly defended home he visited, after he ATE THE HOMEOWNER'S BRAINS.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低 {270}\n{KEYWORD}纱门强度：{STAT}高{1100}\n{KEYWORD}弱点：{STAT}毒泡蘑菇{METAL}和磁力菇{KEYWORD}\n{SHORTLINE}\n{FLAVOR}纱门僵尸上次拜访过的房主防守并不专业，在吃掉那房主的脑子后，他顺便拿走了纱门。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-FootballZombie",
+      "m_order": 7,
+      "m_entryName": "$FOOTBALL_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_FootballZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Football Zombie makes the big plays.\n\n<color=#cc241d>Toughness: very high\nSpeed: fast\nWeakness: magnet-shroom\n\nFootball Zombie gives 110 percent whenever he's on the field. He's a team player who delivers both offensively and defensively. He has no idea what a football is.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 7,
+      "name": {
+        "en": "Football Zombie",
+        "zh_hans": "橄榄球僵尸"
+      },
+      "header": {
+        "en": "Football Zombie makes the big plays.",
+        "zh_hans": "橄榄球僵尸总能制造大场面。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} very high {1670}\n{KEYWORD}Speed:{STAT} fast\n{KEYMETAL}Weakness:{METAL} magnet-shroom\n{SHORTLINE}\n{FLAVOR}Football Zombie gives 110 percent whenever he's on the field. He's a team player who delivers both offensively and defensively. He has no idea what a football is.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}非常高{1670}\n{KEYWORD}速度：{STAT}快\n{KEYMETAL}弱点：{METAL}磁力菇\n{SHORTLINE}\n{FLAVOR}在球场上，橄榄球僵尸表现出 110% 的激情。作为一名队员，他进攻防守样样在行。虽然他完全不知道橄榄球是什么。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-DancingZombie",
+      "m_order": 8,
+      "m_entryName": "$DANCING_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_DancingZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Any resemblance between Dancing Zombie and persons living or dead is purely coincidental.\n\n\n<color=#cc241d>Toughness: medium\nSpecial: summons back-up dancers\n\n\nDancing Zombie's latest album, \"GrarrBRAINSarblarbl,\" is already rocketing up the undead charts.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 8,
+      "name": {
+        "en": "Dancing Zombie",
+        "zh_hans": "舞者僵尸"
+      },
+      "header": {
+        "en": "Any resemblance between Dancing Zombie and persons living or dead is purely coincidental.",
+        "zh_hans": "舞者僵尸与任何人类（无论生死）如有雷同，纯属巧合。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Special:{STAT} summons back-up dancers\n{SHORTLINE}\n{FLAVOR}Dancing Zombie's latest album, \"GrarrBRAINSarblarbl,\" is already rocketing up the undead charts.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}特点：{STAT}召唤伴舞僵尸\n{SHORTLINE}\n{FLAVOR}舞者僵尸的最新唱片 “哇脑子阿卜阿卜”在僵尸界的人气正急速飙升。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-BackupDancerZombie",
+      "m_order": 9,
+      "m_entryName": "$BACKUP_DANCER",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_BackupDancerZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>These zombies appear in sets of four whenever Dancing Zombie rocks out.\n\n\n<color=#cc241d>Toughness: low\n\n\nBackup Dancer Zombie spent six years perfecting his art at the Chewliard Performing Arts School in Zombie New York City.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 9,
+      "name": {
+        "en": "Backup Dancer",
+        "zh_hans": "伴舞僵尸"
+      },
+      "header": {
+        "en": "These zombies appear in sets of four whenever Dancing Zombie rocks out.",
+        "zh_hans": "当舞者僵尸摇摆时，伴舞僵尸会四个同时出现。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{SHORTLINE}\n{FLAVOR}Backup Dancer Zombie spent six years perfecting his art at the Chewliard Performing Arts School in Zombie New York City.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{SHORTLINE}\n{FLAVOR}伴舞僵尸曾在位于僵尸纽约城的\"咀利牙\"表演艺术学院钻研过六年的舞技。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-DuckyTubeZombie",
+      "m_order": 10,
+      "m_entryName": "$DUCKY_TUBE_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_DuckyTubeZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>The ducky tube allows this zombie to float on water.\n\n<color=#cc241d>Toughness: low\n<color=#0ba1db>Only appears in the pool\n\n<color=#cc241d>It takes a certain kind of zombie to be a Ducky Tuber. Not every zombie can handle it. Some crack. They can't take it. They walk away and give up on brains forever.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 10,
+      "name": {
+        "en": "Ducky Tube Zombie",
+        "zh_hans": "鸭子救生圈僵尸"
+      },
+      "header": {
+        "en": "The ducky tube allows this zombie to float on water.",
+        "zh_hans": "鸭子救生圈能让该僵尸浮在水面上。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{AQUATIC}Only appears in the pool\n{SHORTLINE}\n{FLAVOR}It takes a certain kind of zombie to be a Ducky Tuber. Not every zombie can handle it.\nSome crack. They can't take it. They walk away and give up on brains forever.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{AQUATIC}只在泳池关卡出现\n{SHORTLINE}\n{FLAVOR}只有特定的僵尸才能成为鸭子救生圈僵尸。并不是每个僵尸都能胜任的。\n有些僵尸会崩溃，受不了。他们会离开，从此放弃对脑子的追逐。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-SnorkelZombie",
+      "m_order": 11,
+      "m_entryName": "$SNORKEL_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_SnorkelZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Snorkel zombies can swim underwater.\n\n<color=#cc241d>Toughness: low\nSpecial: submerges to avoid attacks\n<color=#0ba1db>Only appears in the pool\n\n<color=#cc241d>Zombies don't breathe. They don't need air. So why does Snorkel Zombie need a snorkel to swim underwater? Answer: peer pressure.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 11,
+      "name": {
+        "en": "Snorkel Zombie",
+        "zh_hans": "潜水僵尸"
+      },
+      "header": {
+        "en": "Snorkel zombies can swim underwater.",
+        "zh_hans": "潜水僵尸可以在水下前行。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{KEYWORD}Special:{STAT} submerges to avoid attacks\n{AQUATIC}Only appears in the pool\n{SHORTLINE}\n{FLAVOR}Zombies don't breathe. They don't need air. So why does Snorkel Zombie need a snorkel to swim underwater?{KEYWORD}\n{FLAVOR}Answer: peer pressure.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{KEYWORD}特点：{STAT}潜水以避免遭到攻击\n{AQUATIC}只在泳池关卡出现\n{SHORTLINE}\n{FLAVOR}僵尸不呼吸。他们不需要空气。那么为什么潜水僵尸需要一套潜水装备来潜水呢？{KEYWORD}\n{FLAVOR}答案：同行的压力。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-Zomboni",
+      "m_order": 12,
+      "m_entryName": "$ZOMBONI",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_Zomboni"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "67d4698c7e715134ea68bb4b464c10a5",
+        "m_SubObjectName": "SPR_Almanac_GroundIce"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>The Zomboni applies ice, steam and pressure to your plants.\n\n<color=#cc241d>Toughness: high\nSpecial: crushes plants, leaves an ice trail\n\nNot to be mistaken for a Zamboni  brand ice resurfacing machine.  Zamboni  and the image of the ice-resurfacing machine are registered trademarks of Frank J. Zamboni & Co., Inc., and \"Zomboni\" is used with permission.  For all your non-zombie-related ice resurfacing needs, visit www.zamboni.com!",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 12,
+      "name": {
+        "en": "Zomboni",
+        "zh_hans": "雪橇车僵尸"
+      },
+      "header": {
+        "en": "The Zomboni applies ice, steam and pressure to your plants.",
+        "zh_hans": "雪橇车僵尸运用冰雪，碾过你的植物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} high {1350}\n{KEYWORD}Special:{STAT} crushes plants, leaves an ice trail\n{SHORTLINE}\n{FLAVOR}Not to be mistaken for a Zamboni® brand ice resurfacing machine.  Zamboni® and the image of the ice-resurfacing machine are registered trademarks of Frank J. Zamboni & Co., Inc., and \"Zomboni\" is used with permission.  For all your non-zombie-related ice resurfacing needs, visit www.zamboni.com!",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}高{1350}\n{KEYWORD}特点：{STAT}碾压植物，留下冰道\n{SHORTLINE}\n{FLAVOR}请不要与 Zamboni® 牌的浇冰机混淆。Zamboni® 及其浇冰机形象是 Frank J. Zamboni & Co., Inc. 的注册商标，而雪橇车僵尸已取得“Zomboni”名称的使用授权。如果你有非僵尸相关的浇冰需求，请访问 www.zamboni.com！"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-ZombieBobsledTeam",
+      "m_order": 13,
+      "m_entryName": "$ZOMBIE_BOBSLED_TEAM",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_ZombieBobsledTeam"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "67d4698c7e715134ea68bb4b464c10a5",
+        "m_SubObjectName": "SPR_Almanac_GroundIce"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>These zombies appear in teams of four.\n\n\n<color=#cc241d>Toughness: low (each zombie)\nBobsled Toughness: low\nSpecial: only appears on ice\n\n\nZombie Bobsled Team worked hard to get where they are. They live together, eat brains together and train together to become a cohesive zombie unit.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 13,
+      "name": {
+        "en": "Zombie Bobsled Team",
+        "zh_hans": "雪橇车僵尸小队"
+      },
+      "header": {
+        "en": "These zombies appear in teams of four.",
+        "zh_hans": "这些僵尸以四人小队形式出现。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low (each zombie) {270}\n{KEYWORD}Bobsled Toughness:{STAT} low {300}\n{KEYWORD}Special:{STAT} only appears on ice\n{SHORTLINE}\n{FLAVOR}Zombie Bobsled Team worked hard to get where they are. They live together, eat brains together and train together to become a cohesive zombie unit.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{KEYWORD}雪橇车强度：{STAT}低{300}\n{KEYWORD}特点：{STAT}只在冰面上出现\n{SHORTLINE}\n{FLAVOR}雪橇车僵尸小队尽力到达他们要去的地方。他们互相依赖、分享脑子，共同训练成为一个合作无间的僵尸小队。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-DolphinRiderZombie",
+      "m_order": 14,
+      "m_entryName": "$DOLPHIN_RIDER_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_DolphinRiderZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Dolphin Rider Zombies use dolphins to exploit weaknesses in your pool defense.\n\n\n<color=#cc241d>Toughness: medium\nSpeed: fast, then slow (after jump)\nSpecial: jumps over the first plant he runs into\n<color=#0ba1db>Only appears in the pool\n\n\n<color=#cc241d>The dolphin is also a zombie.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 14,
+      "name": {
+        "en": "Dolphin Rider Zombie",
+        "zh_hans": "海豚骑手僵尸"
+      },
+      "header": {
+        "en": "Dolphin Rider Zombies use dolphins to exploit weaknesses in your pool defense.",
+        "zh_hans": "海豚骑手僵尸善于利用你泳池防御的弱点。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Speed:{STAT} fast, then slow (after jump)\n{KEYWORD}Special:{STAT} jumps over the first plant he runs into\n{AQUATIC}Only appears in the pool\n{SHORTLINE}\n{FLAVOR}The dolphin is also a zombie.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}速度：{STAT}快，而后慢（跳跃后）\n{KEYWORD}特点：{STAT}跃过他所碰到的第一株植物\n{AQUATIC}只在泳池关卡出现\n{SHORTLINE}\n{FLAVOR}那海豚其实也是只僵尸。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-JackInTheBoxZombie",
+      "m_order": 15,
+      "m_entryName": "$JACK_IN_THE_BOX_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_JackInTheBoxZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>This zombie carries an explosive surprise.\n\n<color=#cc241d>Toughness: medium\nSpeed: fast\nSpecial: jack-in-the-box explodes\nWeakness: magnet-shroom\n\nThis zombie shivers, not because he's cold but because he's crazy.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 15,
+      "name": {
+        "en": "Jack-in-the-Box Zombie",
+        "zh_hans": "玩偶匣僵尸"
+      },
+      "header": {
+        "en": "This zombie carries an explosive surprise.",
+        "zh_hans": "这只僵尸携带着爆炸性的惊喜。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Speed:{STAT} fast\n{KEYWORD}Special:{STAT} jack-in-the-box explodes\n{KEYMETAL}Weakness:{METAL} magnet-shroom\n{SHORTLINE}\n{FLAVOR}This zombie shivers, not because he's cold but because he's crazy.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}速度：{STAT}快\n{KEYWORD}特点：{STAT}玩偶匣会爆炸\n{KEYMETAL}弱点：{METAL}磁力菇\n{SHORTLINE}\n{FLAVOR}这只僵尸之所以颤抖，不是因为寒冷，而是因为他疯了。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-BalloonZombie",
+      "m_order": 16,
+      "m_entryName": "$BALLOON_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_BalloonZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Balloon Zombie floats above the fray, immune to most attacks.\n\n\n<color=#cc241d>Toughness: low\nSpecial: flying\nWeakness: cactus and blover\n\n\nBalloon Zombie really lucked out. The balloon thing really works and none of the other zombies have picked up on it.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 16,
+      "name": {
+        "en": "Balloon Zombie",
+        "zh_hans": "气球僵尸"
+      },
+      "header": {
+        "en": "Balloon Zombie floats above the fray, immune to most attacks.",
+        "zh_hans": "气球僵尸漂浮在空中，躲过大多数攻击。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{KEYWORD}Special:{STAT} flying\n{KEYWORD}Weakness:{STAT} cactus and blover\n{SHORTLINE}\n{FLAVOR}Balloon Zombie really lucked out. The balloon thing really works and none of the other zombies have picked up on it.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{KEYWORD}特点：{STAT}飞行\n{KEYWORD}弱点：{STAT}仙人掌和扇叶草\n{SHORTLINE}\n{FLAVOR}气球僵尸真幸运。气球这招居然真的奏效，而其他僵尸都不曾学会。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-DiggerZombie",
+      "m_order": 17,
+      "m_entryName": "$DIGGER_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_DiggerZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>This zombie digs to bypass your defenses.\n\n\n<color=#cc241d>Toughness: medium\nSpeed: fast, then slow\nSpecial: tunnels underground and appears on the left side of the lawn Weakness: split pea and magnet-shroom\n\n\nDigger Zombie spends three days a week getting his excavation permits in order.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 17,
+      "name": {
+        "en": "Digger Zombie",
+        "zh_hans": "矿工僵尸"
+      },
+      "header": {
+        "en": "This zombie digs to bypass your defenses.",
+        "zh_hans": "这种僵尸通过挖隧道来穿过你的防御。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {370}\n{KEYWORD}Speed:{STAT} fast, then slow\n{KEYWORD}Special:{STAT} tunnels underground and appears on the left side of the lawn\n{KEYWORD}Weakness:{STAT} split pea{METAL} and magnet-shroom{KEYWORD}\n{SHORTLINE}\n{FLAVOR}Digger Zombie spends three days a week getting his excavation permits in order.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{370}\n{KEYWORD}速度：{STAT}快，而后慢\n{KEYWORD}特点：{STAT}穿过地下隧道并出现在草坪的左侧\n{KEYWORD}弱点：{STAT}分裂射手{METAL}和磁力菇{KEYWORD}\n{SHORTLINE}\n{FLAVOR}矿工僵尸每周花费三天时间来申请他的挖掘许可证。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-PogoZombie",
+      "m_order": 18,
+      "m_entryName": "$POGO_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_PogoZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Pogo Zombie hops to bypass your defenses.\n\n\n<color=#cc241d>Toughness: medium\nSpecial: hops over plants\nWeakness: magnet-shroom\n\n\nSproing! Sproing! Sproing! That's the sound of a powerful and effective zombie doing what he does best.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 18,
+      "name": {
+        "en": "Pogo Zombie",
+        "zh_hans": "蹦蹦僵尸"
+      },
+      "header": {
+        "en": "Pogo Zombie hops to bypass your defenses.",
+        "zh_hans": "蹦蹦僵尸能跳过你的防线。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Special:{STAT} hops over plants\n{KEYMETAL}Weakness:{METAL} magnet-shroom\n{SHORTLINE}\n{FLAVOR}Sproing! Sproing! Sproing! That's the sound of a powerful and effective zombie doing what he does best.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}特点：{STAT}跃过植物\n{KEYMETAL}弱点：{METAL}磁力菇\n{SHORTLINE}\n{FLAVOR}蹦！ 蹦！ 蹦！ 那是一个强大又高效的僵尸在发挥他特长时发出的声音。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-YetiZombie",
+      "m_order": 19,
+      "m_entryName": "$ZOMBIE_YETI",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_YetiZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entryHiddenThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_25"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>A rare and curious creature.\r\n\r\n<color=#cc241d>Toughness: high\r\nSpecial: runs away after a short while\r\n\r\nLittle is known about the Zombie Yeti other than his name, birth date, social security number, educational history, past work experience and sandwich preference (roast beef and Swiss).\r",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 19,
+      "name": {
+        "en": "Zombie Yeti",
+        "zh_hans": "雪怪僵尸"
+      },
+      "header": {
+        "en": "A rare and curious creature.",
+        "zh_hans": "一种罕见而古怪的生物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} high {1350}\n{KEYWORD}Special:{STAT} runs away after a short while\n{SHORTLINE}\n{FLAVOR}Little is known about the Zombie Yeti other than his name, birth date, social security number, educational history, past work experience and sandwich preference (roast beef and Swiss).",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}高{1350}\n{KEYWORD}特点：{STAT}一段时间后会逃跑\n{SHORTLINE}\n{FLAVOR}关于雪怪僵尸的资料很少，除了他的名字、出生日期、社会保险号码、受教育程度、工作履历以及喜爱夹心三明治(烤牛肉及瑞士猪肉口味)。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-BungeeZombie",
+      "m_order": 20,
+      "m_entryName": "$BUNGEE_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_BungeeZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Bungee Zombie attacks from above.\n\n\n<color=#cc241d>Toughness: medium\nSpecial: descends from the sky and steals a plant\n\n\nBungee Zombie loves to take risks. After all, what's the point of being dead if you don't live a little?",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 20,
+      "name": {
+        "en": "Bungee Zombie",
+        "zh_hans": "蹦极僵尸"
+      },
+      "header": {
+        "en": "Bungee Zombie attacks from above.",
+        "zh_hans": "蹦极僵尸从天上攻击。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {400}\n{KEYWORD}Special:{STAT} descends from the sky and steals a plant\n{SHORTLINE}\n{FLAVOR}Bungee Zombie loves to take risks. After all, what's the point of being dead if you don't live a little?",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{400}\n{KEYWORD}特点：{STAT}从天而降窃取你的植物\n{SHORTLINE}\n{FLAVOR}蹦极僵尸最爱冒险。毕竟，如果死了还不“活”得精彩点，那还有什么意义呢？"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-LadderZombie",
+      "m_order": 21,
+      "m_entryName": "$LADDER_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_LadderZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Ladder Zombie climbs over obstacles.\n\n\n<color=#cc241d>Toughness: medium\nLadder Toughness: medium\nSpeed: fast, then slow (after placing ladder)\nWeakness: fume-shroom and magnet-shroom\n\n\nHe picked the ladder up for $8.99.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 21,
+      "name": {
+        "en": "Ladder Zombie",
+        "zh_hans": "梯子僵尸"
+      },
+      "header": {
+        "en": "Ladder Zombie climbs over obstacles.",
+        "zh_hans": "梯子僵尸能爬过障碍物。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {500}\n{KEYWORD}Ladder Toughness:{STAT} medium {500}\n{KEYWORD}Speed:{STAT} fast, then slow (after placing ladder)\n{KEYWORD}Weakness:{STAT} fume-shroom{METAL} and magnet-shroom{KEYWORD}\n{SHORTLINE}\n{FLAVOR}He picked the ladder up for $8.99.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{500}\n{KEYWORD}梯子强度：{STAT}中{500}\n{KEYWORD}速度：{STAT}快，而后慢（放置梯子后）\n{KEYWORD}弱点：{STAT}毒泡蘑菇{METAL}和磁力菇{KEYWORD}\n{SHORTLINE}\n{FLAVOR}这架梯子花了他 $8.99。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-CatapultZombie",
+      "m_order": 22,
+      "m_entryName": "$CATAPULT_ZOMBIE",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_CatapultZombie"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Catapult Zombie operates heavy machinery.\n\n\n<color=#cc241d>Toughness: medium\nSpecial: lobs basketballs at your plants\n\n\nOf all the things Catapult Zombie could launch with his catapult, basketballs seemed like the best and most obvious choice.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 22,
+      "name": {
+        "en": "Catapult Zombie",
+        "zh_hans": "投石车僵尸"
+      },
+      "header": {
+        "en": "Catapult Zombie operates heavy machinery.",
+        "zh_hans": "投石车僵尸操作着重型机器。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} medium {850}\n{KEYWORD}Special:{STAT} lobs basketballs at your plants\n{SHORTLINE}\n{FLAVOR}Of all the things Catapult Zombie could launch with his catapult, basketballs seemed like the best and most obvious choice.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}中{850}\n{KEYWORD}特点：{STAT}对你的植物投掷篮球\n{SHORTLINE}\n{FLAVOR}投石车僵尸可以利用弹射器来发射任何东西，但篮球似乎是绝佳选择，也是最明显的选择。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-Gargantuar",
+      "m_order": 23,
+      "m_entryName": "$GARGANTUAR",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_Gargantuar"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Gargantuar is a gigantic zombie.\n\n\n<color=#cc241d>Toughness: extremely high\n\n\nWhen Gargantuar walks, the earth trembles. When he moans, other zombies fall silent. He is the zombie other zombies dream they could be. But he still can't find a girlfriend. ",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 23,
+      "name": {
+        "en": "Gargantuar",
+        "zh_hans": "巨人僵尸"
+      },
+      "header": {
+        "en": "Gargantuar is a gigantic zombie.",
+        "zh_hans": "巨人僵尸是一种巨型僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} extremely high {3000}\n{SHORTLINE}\n{FLAVOR}When Gargantuar walks, the earth trembles. When he moans, other zombies fall silent.\nHe is the zombie other zombies dream they could be. But he still can't find a girlfriend.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}超高{3000}\n{SHORTLINE}\n{FLAVOR}当巨人僵尸走动的时候，大地在震颤。当他悲叹的时候，所有的僵尸都沉寂了。\n他是僵尸们梦想成为的偶像。但他还是交不到女朋友。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-Imp",
+      "m_order": 24,
+      "m_entryName": "$IMP",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_Imp"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Imps are tiny zombies hurled by Gargantuar deep into your defenses.\n\n\n<color=#cc241d>Toughness: low\n\n\nImp may be small, but he's wiry. He's proficient in zombie judo, zombie karate and zombie bare-knuckle brawling. He also plays the melodica.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 24,
+      "name": {
+        "en": "Imp",
+        "zh_hans": "小鬼僵尸"
+      },
+      "header": {
+        "en": "Imps are tiny zombies hurled by Gargantuar deep into your defenses.",
+        "zh_hans": "小鬼僵尸是由巨人僵尸扔进你防御体系深处的小型僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness:{STAT} low {270}\n{SHORTLINE}\n{FLAVOR}Imp may be small, but he's wiry. He's proficient in zombie judo, zombie karate and zombie bare-knuckle brawling. He also plays the melodica.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度：{STAT}低{270}\n{SHORTLINE}\n{FLAVOR}小鬼僵尸虽然瘦小，却很结实。他精通僵尸柔道，僵尸空手道和僵尸关节技。另外，他还会吹口琴。"
+      }
+    },
+    {
+      "m_Name": "Almanac-Zombies-DrZomboss",
+      "m_order": 25,
+      "m_entryName": "$BOSS",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "dae9fb6c5be0643469fa728a9edeb1bd",
+        "m_SubObjectName": "SPR_Almanac_Zombies_DrZomboss"
+      },
+      "m_entryThumbnailBackground": {
+        "m_AssetGUID": "b86eea166023cfe4f83495f20acbd520",
+        "m_SubObjectName": "SPR_Almanac_GroundDay"
+      },
+      "m_entrySunCost": 0,
+      "m_entryPortrait": {
+        "m_AssetGUID": "fe5391fc50f02a544ad78e926b171830",
+        "m_SubObjectName": "SPR_Almanac_SelectedItem_TEMP"
+      },
+      "m_entryDescription": "<color=#28325a>Dr. Zomboss rules them all.\n\n\n<color=#cc241d>Toughness (in Zombot shell): extreme\n\n\nEdgar George Zomboss achieved his Doctorate in Thanatology in only two years. Quickly mastering thanatological technology, he built his fearsome Zombot and set about establishing absolute dominance of his local subdivision.",
+      "m_entryRecharge": "",
+      "m_entryType": 1,
+      "m_seedType": 0,
+      "m_zombieType": 25,
+      "name": {
+        "en": "Dr. Zomboss",
+        "zh_hans": "僵王博士"
+      },
+      "header": {
+        "en": "Dr. Zomboss rules them all.",
+        "zh_hans": "僵王博士统治所有的僵尸。"
+      },
+      "description_localized": {
+        "en": "{SHORTLINE}\n{KEYWORD}Toughness (in Zombot shell):{STAT} extreme\n{SHORTLINE}\n{FLAVOR}Edgar George Zomboss achieved his Doctorate in Thanatology in only two years. Quickly mastering thanatological technology, he built his fearsome Zombot and set about establishing absolute dominance of his local subdivision.",
+        "zh_hans": "{SHORTLINE}\n{KEYWORD}强度（僵尸机器人状态）：{STAT}极高\n{SHORTLINE}\n{FLAVOR}僵王博士乔治·埃德加只花了两年就获得了死亡学的博士学位。他很快就掌握了死亡学技术，制造出了可怕的僵尸机器人，着手建立起一个独裁的地方势力。"
+      }
+    }
+  ]
+}
