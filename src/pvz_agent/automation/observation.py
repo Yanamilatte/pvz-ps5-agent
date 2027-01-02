@@ -28,5 +28,11 @@ def observe(frame, ref_empty, lawn, centers, planted):
     threatened, earliest = detect_zombies(
         frame, ref_empty, lawn, centers, planted, cursor_cell=cursor, hsv=hsv
     )
-    return Observation(cursor, detect_mowers(frame, lawn, hsv=hsv), threatened, earliest,
-                       detect_sun_orbs(frame, centers), detect_wave_progress(frame))
+    return Observation(
+        cursor,
+        detect_mowers(frame, lawn, hsv=hsv),
+        threatened,
+        earliest,
+        detect_sun_orbs(frame, centers, hsv=hsv),
+        detect_wave_progress(frame, hsv=hsv),
+    )

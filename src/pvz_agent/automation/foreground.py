@@ -4,6 +4,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 from pvz_agent.vision.common import validate_frame
@@ -37,18 +38,16 @@ def foreground(frame, ref_empty, hsv, threshold):
             raise RuntimeError(f"foreground kernel failed: {status}")
         return out.view(np.bool_)
 
-    diff = np.max(
-        np.abs(frame.astype(np.int16) - ref_empty.astype(np.int16)), axis=2
-    )
-    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    # OpenCV uint8 SIMD absdiff + channel max + inRange masks (bit-exact with
+    # the Rust kernel while avoiding ~24 MB of int16 temporary allocations).
+    b, g, r = cv2.split(cv2.absdiff(frame, ref_empty))
+    diff = cv2.max(cv2.max(b, g), r)
 
     # Mask out bright yellow suns/coins, saturated green grass/peas/previews,
     # and animated cyan-blue pool water shimmer (H in 82..125, S >= 35) so
     # empty pool lanes (rows 3..4) NEVER false-trigger as zombies!
-    is_sun = (
-        ((h >= 18) & (h <= 40) & (s >= 90) & (v >= 175))
-        | ((s < 50) & (v >= 240))
-    )
-    is_green = (h >= 38) & (h <= 82) & (s >= 110) & (v >= 40)
-    is_water = (h >= 82) & (h <= 125) & (s >= 35) & (v >= 95)
-    return (diff > threshold) & (~is_sun) & (~is_green) & (~is_water)
+    excluded = cv2.inRange(hsv, (18, 90, 175), (40, 255, 255))
+    cv2.bitwise_or(excluded, cv2.inRange(hsv, (0, 0, 240), (255, 49, 255)), dst=excluded)
+    cv2.bitwise_or(excluded, cv2.inRange(hsv, (38, 110, 40), (82, 255, 255)), dst=excluded)
+    cv2.bitwise_or(excluded, cv2.inRange(hsv, (82, 35, 95), (125, 255, 255)), dst=excluded)
+    return (diff > threshold) & (excluded == 0)
