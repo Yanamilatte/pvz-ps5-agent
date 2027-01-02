@@ -11,6 +11,13 @@ from pvz_agent.automation.actions import LawnActions
 from pvz_agent.automation.day_strategy import DayStrategy
 from pvz_agent.automation.frames import FreshFrames, ObservationExpired, current
 from pvz_agent.automation.observation import Observation, observe
+from pvz_agent.automation.ocr_gate import (
+    RoiDiffGate,
+    SUN_OCR_GATE_MAD,
+    SUN_OCR_ROI,
+    TROPHY_BANNER_ROI,
+    TROPHY_OCR_GATE_MAD,
+)
 from pvz_agent.automation.perception import (
     ANCHOR_LOST_SECONDS,
     ANCHOR_RMSE_ACTION_MAX,
@@ -134,6 +141,10 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         self.port = port
         self.state = PlayerState()
         self._stop_requested = False
+        self._sun_ocr_gate = RoiDiffGate(SUN_OCR_ROI, mad_threshold=SUN_OCR_GATE_MAD)
+        self._trophy_ocr_gate = RoiDiffGate(
+            TROPHY_BANNER_ROI, mad_threshold=TROPHY_OCR_GATE_MAD
+        )
 
     # -------------------------------------------------------------- helpers
     def _cost(self, plant_name: str) -> int:
@@ -150,6 +161,15 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return anchor_occluded_by_fx(frame.bgr, self.anchor)
 
     def _read_sun(self, frame: np.ndarray) -> int:
+        gate = getattr(self, "_sun_ocr_gate", None)
+        if (
+            gate is not None
+            and self.state.sun_initialized
+            and self.state.pending_sun_jump is None
+            and self.state.last_sun_ocr_ts > 0.0
+            and not gate.has_changed(frame)
+        ):
+            return self.state.last_sun
         raw_val = read_sun(frame, self.classifier._get_engine())
         prev = self.state.last_sun if self.state.sun_initialized else None
         accepted, pending = filter_sun_reading(raw_val, prev, self.state.pending_sun_jump)
@@ -157,6 +177,8 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         if accepted is not None:
             self.state.last_sun = accepted
             self.state.sun_initialized = True
+        if gate is not None and raw_val is not None and accepted is not None and pending is None:
+            gate.commit(frame)
         return self.state.last_sun
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
@@ -166,8 +188,13 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         if now - self.state.last_trophy_ts < 8.0:
             return
         # PS5 trophy toast appears in the top-right corner banner area.
+        gate = getattr(self, "_trophy_ocr_gate", None)
+        if gate is not None and not gate.has_changed(frame):
+            return
         banner = Rect(640, 0, 640, 140)
         tokens = self.classifier.ocr(frame, banner)
+        if gate is not None:
+            gate.commit(frame)
         joined = " ".join(t.text for t in tokens)
         if any(kw in joined for kw in TROPHY_KEYWORDS):
             saved = _save_frame("trophy", frame)

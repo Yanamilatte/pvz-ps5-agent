@@ -29,17 +29,23 @@ class FreshFrames:
                     timeout: float = 2.0) -> Frame | None:
         self._observation = None
         deadline = time.monotonic() + timeout
+        can_peek = isinstance(shm, ShmReader)
         while not self._stop_requested and time.monotonic() < deadline:
+            if can_peek:
+                seq = shm.peek_seq()
+                if (seq & 1) or seq <= self._last_seq or seq < min_seq:
+                    time.sleep(0.003)
+                    continue
             try:
                 frame = shm.read(copy=True)
             except ShmReadError:
-                time.sleep(0.01)
+                time.sleep(0.003 if can_peek else 0.01)
                 continue
             if frame.seq > self._last_seq and frame.seq >= min_seq and current(frame):
                 self._last_seq = frame.seq
                 self._observation = frame
                 return frame
-            time.sleep(0.01)
+            time.sleep(0.003 if can_peek else 0.01)
         return None
 
     def _controller(self, shm: ShmReader) -> "GuardedController":

@@ -317,6 +317,14 @@ class ShmReader:
                 # and let Python close the mapping once the view is released.
                 pass
 
+    def peek_seq(self) -> int:
+        """Return the current seqlock counter without copying pixel data."""
+
+        self._ensure_open()
+        mm = self._mm
+        assert mm is not None
+        return _read_u64(mm, SEQ_OFFSET)
+
     def read(self, copy: bool = True) -> Frame:
         """Read the latest frame.
 
@@ -354,9 +362,9 @@ class ShmReader:
             memory_barrier()
             flags = _read_u32(mm, FLAGS_OFFSET)
             timestamp_us = _read_u64(mm, TIMESTAMP_US_OFFSET)
-            bgr = np.frombuffer(
-                mm, dtype=np.uint8, count=PIXEL_BYTES, offset=HEADER_SIZE
-            ).reshape(HEIGHT, WIDTH, 3).copy()
+            live = self._live_view
+            assert live is not None
+            bgr = live.copy()
             # Release-side barrier before re-reading the sequence number.
             memory_barrier()
             seq2 = _read_u64(mm, SEQ_OFFSET)

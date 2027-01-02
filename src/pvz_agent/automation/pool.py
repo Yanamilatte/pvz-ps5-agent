@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import cv2
 import json
 import numpy as np
 from pathlib import Path
@@ -49,6 +50,8 @@ def detect_reward_card(
     ref_empty: np.ndarray,
     lawn: LawnPerception,
     centers: dict[tuple[int, int], tuple[int, int]],
+    *,
+    hsv: np.ndarray | None = None,
 ) -> tuple[int, int] | None:
     """Detect a bright white end-of-level reward seed card sitting on cols 4..8.
 
@@ -58,21 +61,10 @@ def detect_reward_card(
     validate_frame(frame)
     validate_frame(ref_empty)
 
-    diff = np.max(
-        np.abs(frame.astype(np.int16) - ref_empty.astype(np.int16)), axis=2
-    )
-    hsv = to_hsv(frame)
-    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
-
-    white_card = (diff > REWARD_DIFF_THRESH) & (v >= REWARD_WHITE_V_MIN) & (s <= REWARD_WHITE_S_MAX)
-    sun_halo = (h >= 18) & (h <= 38) & (s >= 100) & (v >= 200)
-
     cw = int(round(lawn.calibration.cell_width))
     ch = int(round(lawn.calibration.cell_height))
 
-    best_cell: tuple[int, int] | None = None
-    best_frac = 0.0
-
+    boxes: list[tuple[int, int, int, int, int, int]] = []
     for r in range(1, lawn.rows + 1):
         for c in REWARD_COLS:
             if c > lawn.cols:
@@ -82,16 +74,41 @@ def detect_reward_card(
             x1 = min(frame.shape[1], cx + cw // 2)
             y0 = max(0, cy - ch // 2)
             y1 = min(frame.shape[0], cy + ch // 2)
-            sub_white = white_card[y0:y1, x0:x1]
-            if sub_white.size == 0:
-                continue
-            sub_halo = sun_halo[y0:y1, x0:x1]
-            if float(sub_halo.mean()) > REWARD_MAX_SUN_HALO_FRAC:
-                continue
-            frac = float(sub_white.mean())
-            if frac >= REWARD_MIN_WHITE_FRAC and frac > best_frac:
-                best_frac = frac
-                best_cell = (r, c)
+            if x1 > x0 and y1 > y0:
+                boxes.append((r, c, x0, x1, y0, y1))
+
+    if not boxes:
+        return None
+
+    rx0 = min(b[2] for b in boxes)
+    rx1 = max(b[3] for b in boxes)
+    ry0 = min(b[4] for b in boxes)
+    ry1 = max(b[5] for b in boxes)
+
+    db, dg, dr = cv2.split(
+        cv2.absdiff(frame[ry0:ry1, rx0:rx1], ref_empty[ry0:ry1, rx0:rx1])
+    )
+    diff_roi = cv2.max(cv2.max(db, dg), dr)
+    hsv_roi = to_hsv(frame[ry0:ry1, rx0:rx1]) if hsv is None else hsv[ry0:ry1, rx0:rx1]
+    h, s, v = hsv_roi[:, :, 0], hsv_roi[:, :, 1], hsv_roi[:, :, 2]
+
+    white_card = (diff_roi > REWARD_DIFF_THRESH) & (v >= REWARD_WHITE_V_MIN) & (s <= REWARD_WHITE_S_MAX)
+    sun_halo = (h >= 18) & (h <= 38) & (s >= 100) & (v >= 200)
+
+    best_cell: tuple[int, int] | None = None
+    best_frac = 0.0
+
+    for r, c, x0, x1, y0, y1 in boxes:
+        sub_white = white_card[y0 - ry0 : y1 - ry0, x0 - rx0 : x1 - rx0]
+        if sub_white.size == 0:
+            continue
+        sub_halo = sun_halo[y0 - ry0 : y1 - ry0, x0 - rx0 : x1 - rx0]
+        if float(sub_halo.mean()) > REWARD_MAX_SUN_HALO_FRAC:
+            continue
+        frac = float(sub_white.mean())
+        if frac >= REWARD_MIN_WHITE_FRAC and frac > best_frac:
+            best_frac = frac
+            best_cell = (r, c)
 
     return best_cell
 
@@ -145,6 +162,9 @@ class PoolAutoPlayer(PoolStrategy, DayAutoPlayer):
         val = super()._read_sun(frame)
         if self.mode != "fog" and val % 25 != 0:
             self.state.last_sun = prev
+            gate = getattr(self, "_sun_ocr_gate", None)
+            if gate is not None:
+                gate.invalidate()
             return prev
         return val
 
@@ -154,8 +174,13 @@ class PoolAutoPlayer(PoolStrategy, DayAutoPlayer):
         self.state.last_trophy_check_ts = now
         if now - self.state.last_trophy_ts < 8.0:
             return
+        gate = getattr(self, "_trophy_ocr_gate", None)
+        if gate is not None and not gate.has_changed(frame):
+            return
         banner = Rect(640, 0, 640, 140)
         tokens = self.classifier.ocr(frame, banner)
+        if gate is not None:
+            gate.commit(frame)
         joined = " ".join(t.text for t in tokens)
         upper = joined.upper()
         if any(kw in joined or kw in upper for kw in POOL_TROPHY_KEYWORDS):

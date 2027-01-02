@@ -394,6 +394,8 @@ def read_sun(
 def detect_sun_orbs(
     frame: np.ndarray,
     centers: dict[tuple[int, int], tuple[int, int]] | None = None,
+    *,
+    hsv: np.ndarray | None = None,
 ) -> list[tuple[int, int]]:
     """Detect active sun orbs on the lawn and return sorted unique ``(row, col)`` cells.
 
@@ -412,13 +414,12 @@ def detect_sun_orbs(
     x0, x1 = SUN_ORB_LAWN_X
     y0, y1 = SUN_ORB_LAWN_Y
     roi = frame[y0:y1, x0:x1]
-    hsv = to_hsv(roi)
-    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    hsv_roi = to_hsv(roi) if hsv is None else hsv[y0:y1, x0:x1]
 
-    core = ((v >= SUN_ORB_CORE_V_MIN) & (s <= SUN_ORB_CORE_S_MAX)).astype(np.uint8)
-    halo = (
-        (h >= 18) & (h <= 38) & (s >= 100) & (v >= 200)
-    ).astype(np.uint8)
+    core = cv2.inRange(
+        hsv_roi, (0, 0, SUN_ORB_CORE_V_MIN), (255, SUN_ORB_CORE_S_MAX, 255)
+    )
+    halo = cv2.inRange(hsv_roi, (18, 100, 200), (38, 255, 255))
 
     n_labels, _labels, stats, centroids = cv2.connectedComponentsWithStats(core)
     found: set[tuple[int, int]] = set()
@@ -440,7 +441,7 @@ def detect_sun_orbs(
         hx1 = min(roi.shape[1], int(cx) + rad)
         hy0 = max(0, int(cy) - rad)
         hy1 = min(roi.shape[0], int(cy) + rad)
-        halo_px = int(halo[hy0:hy1, hx0:hx1].sum())
+        halo_px = cv2.countNonZero(halo[hy0:hy1, hx0:hx1])
         if halo_px < SUN_ORB_HALO_MIN_PX:
             continue
 
@@ -541,13 +542,20 @@ def cell_diff_fraction(
     x1 = min(frame.shape[1], cx + cw // 2 - 10)
     y0 = max(0, cy - ch // 2 + 10)
     y1 = min(frame.shape[0], cy + ch // 2 - 10)
-    crop = frame[y0:y1, x0:x1].astype(np.int16)
-    ref = ref_empty[y0:y1, x0:x1].astype(np.int16)
-    diff = np.max(np.abs(crop - ref), axis=2)
-    return float((diff > ZOMBIE_DIFF_THRESH).mean()) if diff.size else 0.0
+    crop = frame[y0:y1, x0:x1]
+    ref = ref_empty[y0:y1, x0:x1]
+    if crop.size == 0:
+        return 0.0
+    b, g, r = cv2.split(cv2.absdiff(crop, ref))
+    diff = cv2.max(cv2.max(b, g), r)
+    return float((diff > ZOMBIE_DIFF_THRESH).mean())
 
 
-def detect_wave_progress(frame: np.ndarray) -> float:
+def detect_wave_progress(
+    frame: np.ndarray,
+    *,
+    hsv: np.ndarray | None = None,
+) -> float:
     """Return wave progress in ``[0.0, 1.0]`` from the bottom-right HUD bar (pure NumPy).
 
     Returns ``0.0`` when the wave progress bar is not yet visible (e.g. before
@@ -556,11 +564,11 @@ def detect_wave_progress(frame: np.ndarray) -> float:
     frame border at ``y=692..694``.
     """
     validate_frame(frame)
-    frame_top = to_hsv(frame[692:694, 1075:1223])
+    frame_top = to_hsv(frame[692:694, 1075:1223]) if hsv is None else hsv[692:694, 1075:1223]
     dark_top = float((frame_top[:, :, 2] < 75).mean())
     if dark_top < 0.50:
         return 0.0
-    track = to_hsv(frame[696:700, 1075:1223])
+    track = to_hsv(frame[696:700, 1075:1223]) if hsv is None else hsv[696:700, 1075:1223]
     lime = (
         (track[:, :, 0] >= 28)
         & (track[:, :, 0] <= 52)
@@ -577,6 +585,8 @@ def detect_reward_card(
     lawn: LawnPerception,
     centers: dict[tuple[int, int], tuple[int, int]],
     planted: set[tuple[int, int]] | dict[tuple[int, int], str] | None = None,
+    *,
+    hsv: np.ndarray | None = None,
 ) -> tuple[int, int] | None:
     """Detect an end-of-level bright white seed card or tan zombie note on cols 2..8.
 
@@ -587,13 +597,6 @@ def detect_reward_card(
     """
     validate_frame(frame)
     validate_frame(ref_empty)
-
-    diff = np.max(
-        np.abs(frame.astype(np.int16) - ref_empty.astype(np.int16)), axis=2
-    )
-    hsv = to_hsv(frame)
-    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
-    sun_halo = (h >= 18) & (h <= 38) & (s >= 100) & (v >= 200)
 
     cw = int(round(lawn.calibration.cell_width))
     ch = int(round(lawn.calibration.cell_height))
@@ -606,15 +609,35 @@ def detect_reward_card(
     lx1 = min(frame.shape[1], centers[(1, max_c)][0] + cw // 2)
     ly0 = max(0, centers[(1, min_c)][1] - ch)
     ly1 = min(frame.shape[0], centers[(lawn.rows, min_c)][1] + ch // 2)
+    if lx1 <= lx0 or ly1 <= ly0:
+        return None
+
+    # Include the 15 px sun-halo margin around the lawn search box so HSV and
+    # diff never touch pixels outside the candidate region.
+    rx0, rx1 = max(0, lx0 - 15), min(frame.shape[1], lx1 + 15)
+    ry0, ry1 = max(0, ly0 - 15), min(frame.shape[0], ly1 + 15)
+    ox, oy = lx0 - rx0, ly0 - ry0
+    lw, lh = lx1 - lx0, ly1 - ly0
+
+    db, dg, dr = cv2.split(
+        cv2.absdiff(frame[ly0:ly1, lx0:lx1], ref_empty[ly0:ly1, lx0:lx1])
+    )
+    diff_local = cv2.max(cv2.max(db, dg), dr)
+    hsv_roi = to_hsv(frame[ry0:ry1, rx0:rx1]) if hsv is None else hsv[ry0:ry1, rx0:rx1]
+    h_roi, s_roi, v_roi = hsv_roi[:, :, 0], hsv_roi[:, :, 1], hsv_roi[:, :, 2]
+    sun_halo_roi = (h_roi >= 18) & (h_roi <= 38) & (s_roi >= 100) & (v_roi >= 200)
+    h_loc = h_roi[oy : oy + lh, ox : ox + lw]
+    s_loc = s_roi[oy : oy + lh, ox : ox + lw]
+    v_loc = v_roi[oy : oy + lh, ox : ox + lw]
 
     # 1. Bright white seed packet (V >= 220, S <= 40, ~68x94 px on 720p).
-    white_mask = (
-        (diff > REWARD_DIFF_THRESH)
-        & (v >= REWARD_WHITE_V_MIN)
-        & (s <= REWARD_WHITE_S_MAX)
+    white_local = (
+        (diff_local > REWARD_DIFF_THRESH)
+        & (v_loc >= REWARD_WHITE_V_MIN)
+        & (s_loc <= REWARD_WHITE_S_MAX)
     ).astype(np.uint8)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (9, 9))
-    closed_white = cv2.morphologyEx(white_mask[ly0:ly1, lx0:lx1], cv2.MORPH_CLOSE, kernel)
+    closed_white = cv2.morphologyEx(white_local, cv2.MORPH_CLOSE, kernel)
     n_labels, _labels, stats, _centroids = cv2.connectedComponentsWithStats(closed_white)
 
     best_cell: tuple[int, int] | None = None
@@ -626,14 +649,16 @@ def detect_reward_card(
         bh = int(stats[i, cv2.CC_STAT_HEIGHT])
         if area < 400 or not (25 <= bw <= 115) or not (35 <= bh <= 135):
             continue
-        bx = int(stats[i, cv2.CC_STAT_LEFT]) + lx0
-        by = int(stats[i, cv2.CC_STAT_TOP]) + ly0
-        raw_white = int(white_mask[by : by + bh, bx : bx + bw].sum())
+        sx = int(stats[i, cv2.CC_STAT_LEFT])
+        sy = int(stats[i, cv2.CC_STAT_TOP])
+        bx = sx + lx0
+        by = sy + ly0
+        raw_white = int(white_local[sy : sy + bh, sx : sx + bw].sum())
         if raw_white < 250:
             continue
         hx0, hx1 = max(0, bx - 15), min(frame.shape[1], bx + bw + 15)
         hy0, hy1 = max(0, by - 15), min(frame.shape[0], by + bh + 15)
-        if float(sun_halo[hy0:hy1, hx0:hx1].mean()) > REWARD_MAX_SUN_HALO_FRAC:
+        if float(sun_halo_roi[hy0 - ry0 : hy1 - ry0, hx0 - rx0 : hx1 - rx0].mean()) > REWARD_MAX_SUN_HALO_FRAC:
             continue
         # Standing reward card rests on the tile near its lower-center.
         fx = bx + bw * 0.5
@@ -652,16 +677,16 @@ def detect_reward_card(
         return best_cell
 
     # 2. Tan zombie note parchment fallback (unplanted cells in cols 2..8).
-    tan_mask = (
-        (diff > REWARD_DIFF_THRESH)
-        & (h >= 14)
-        & (h <= 30)
-        & (s >= 35)
-        & (s <= 120)
-        & (v >= 175)
-        & (v <= 245)
+    tan_local = (
+        (diff_local > REWARD_DIFF_THRESH)
+        & (h_loc >= 14)
+        & (h_loc <= 30)
+        & (s_loc >= 35)
+        & (s_loc <= 120)
+        & (v_loc >= 175)
+        & (v_loc <= 245)
     ).astype(np.uint8)
-    closed_tan = cv2.morphologyEx(tan_mask[ly0:ly1, lx0:lx1], cv2.MORPH_CLOSE, kernel)
+    closed_tan = cv2.morphologyEx(tan_local, cv2.MORPH_CLOSE, kernel)
     n_tan, _tl, tstats, _tc = cv2.connectedComponentsWithStats(closed_tan)
     planted_set = set(planted.keys()) if isinstance(planted, dict) else (set(planted) if planted else set())
 
@@ -671,14 +696,16 @@ def detect_reward_card(
         bh = int(tstats[i, cv2.CC_STAT_HEIGHT])
         if area < 500 or not (35 <= bw <= 105) or not (30 <= bh <= 95):
             continue
-        bx = int(tstats[i, cv2.CC_STAT_LEFT]) + lx0
-        by = int(tstats[i, cv2.CC_STAT_TOP]) + ly0
-        raw_tan = int(tan_mask[by : by + bh, bx : bx + bw].sum())
+        sx = int(tstats[i, cv2.CC_STAT_LEFT])
+        sy = int(tstats[i, cv2.CC_STAT_TOP])
+        bx = sx + lx0
+        by = sy + ly0
+        raw_tan = int(tan_local[sy : sy + bh, sx : sx + bw].sum())
         if raw_tan < 400:
             continue
         hx0, hx1 = max(0, bx - 15), min(frame.shape[1], bx + bw + 15)
         hy0, hy1 = max(0, by - 15), min(frame.shape[0], by + bh + 15)
-        if float(sun_halo[hy0:hy1, hx0:hx1].mean()) > 0.15:
+        if float(sun_halo_roi[hy0 - ry0 : hy1 - ry0, hx0 - rx0 : hx1 - rx0].mean()) > 0.15:
             continue
         fx = bx + bw * 0.5
         fy = by + bh * 0.65
