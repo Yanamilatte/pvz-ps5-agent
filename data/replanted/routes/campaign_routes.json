@@ -1,0 +1,7338 @@
+{
+  "game_version": "v1.4.1461.0",
+  "counts": {
+    "adventure_w2_w5": 40,
+    "cloudy_day": 12,
+    "rip_adventure": 50
+  },
+  "campaigns": {
+    "adventure_w2_w5": [
+      {
+        "campaign": "adventure",
+        "level_key": "2-1",
+        "unity_name": "Level-AdventureArea2Level1",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "newspaper"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 7,
+        "turbo_steps": 2,
+        "deck": [
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,4;1,3",
+        "counter_reasons": {},
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-2",
+        "unity_name": "Level-AdventureArea2Level2",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "newspaper"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 8,
+        "turbo_steps": 2,
+        "deck": [
+          "puff_shroom",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,1;1,4;1,3",
+        "counter_reasons": {
+          "puff_shroom": "night: 0-sun early defense & stall"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-3",
+        "unity_name": "Level-AdventureArea2Level3",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 9,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-4",
+        "unity_name": "Level-AdventureArea2Level4",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "screen_door"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 10,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-5",
+        "unity_name": "Level-AdventureArea2Level5",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 0,
+        "execution_mode": "special_minigame",
+        "runner": "scripts/play_whack.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "newspaper"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 11,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped."
+        ]
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-6",
+        "unity_name": "Level-AdventureArea2Level6",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 11,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,4;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-7",
+        "unity_name": "Level-AdventureArea2Level7",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "football"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 12,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,4;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-8",
+        "unity_name": "Level-AdventureArea2Level8",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 13,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-9",
+        "unity_name": "Level-AdventureArea2Level9",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 14,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "2-10",
+        "unity_name": "Level-AdventureArea2Level10",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "football",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 7,
+        "unlocked_max_seed": 15,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-1",
+        "unity_name": "Level-AdventureArea3Level1",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 15,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,6;1,1;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-2",
+        "unity_name": "Level-AdventureArea3Level2",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "newspaper",
+          "football"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 16,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;1,8;1,6;1,1;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-3",
+        "unity_name": "Level-AdventureArea3Level3",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 17,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;1,8;1,6;1,1;3,2;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-4",
+        "unity_name": "Level-AdventureArea3Level4",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "newspaper",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 18,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;1,8;1,6;1,1;3,2;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-5",
+        "unity_name": "Level-AdventureArea3Level5",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 19,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped."
+        ]
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-6",
+        "unity_name": "Level-AdventureArea3Level6",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 19,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "squash",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,2;1,8;1,6;1,1;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "squash": "cheap instant kill on Zomboni"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-7",
+        "unity_name": "Level-AdventureArea3Level7",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "snorkel",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 20,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "jalapeno",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,5;3,4;1,8;1,6;1,1;3,2",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-8",
+        "unity_name": "Level-AdventureArea3Level8",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 21,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "wall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,4;1,8;1,6;1,1;3,2;1,4",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-9",
+        "unity_name": "Level-AdventureArea3Level9",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "zomboni",
+          "bobsled",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 22,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "peashooter"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;3,4;1,8;1,6;1,1",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "3-10",
+        "unity_name": "Level-AdventureArea3Level10",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "snorkel",
+          "zomboni",
+          "bobsled",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 23,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-1",
+        "unity_name": "Level-AdventureArea4Level1",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "jack_in_the_box"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 23,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "squash",
+          "fume_shroom",
+          "scaredy_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;3,2;2,3;2,6;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-2",
+        "unity_name": "Level-AdventureArea4Level2",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "jack_in_the_box"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 24,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "squash",
+          "fume_shroom",
+          "sea_shroom",
+          "scaredy_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;3,2;2,3;4,1;2,6;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-3",
+        "unity_name": "Level-AdventureArea4Level3",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "balloon"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 25,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "fume_shroom",
+          "sea_shroom",
+          "scaredy_shroom",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;2,3;4,1;2,6;3,2",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility"
+        },
+        "warnings": [
+          "Balloon Zombie present but neither Blover nor Cactus is allowed/unlocked."
+        ]
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-4",
+        "unity_name": "Level-AdventureArea4Level4",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dolphin_rider",
+          "balloon"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 26,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "cactus",
+          "tangle_kelp",
+          "tall_nut",
+          "fume_shroom"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,3;3,4;3,8;2,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "cactus": "counters Balloon Zombie",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-5",
+        "unity_name": "Level-AdventureArea4Level5",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 0,
+        "execution_mode": "special_minigame",
+        "runner": "scripts/play_vasebreaker.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 27,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped."
+        ]
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-6",
+        "unity_name": "Level-AdventureArea4Level6",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "digger"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 27,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "fume_shroom",
+          "sea_shroom",
+          "scaredy_shroom",
+          "blover"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;2,3;4,1;2,6;4,4",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-7",
+        "unity_name": "Level-AdventureArea4Level7",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "digger"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 28,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "split_pea",
+          "squash",
+          "fume_shroom",
+          "sea_shroom"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,5;3,2;2,3;4,1",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "split_pea": "double rear fire kills surfaced Digger Zombies",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-8",
+        "unity_name": "Level-AdventureArea4Level8",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 29,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "tall_nut",
+          "fume_shroom",
+          "sea_shroom",
+          "scaredy_shroom"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;3,8;2,3;4,1;2,6",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "tall_nut": "blocks Pogo Zombie jumps"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-9",
+        "unity_name": "Level-AdventureArea4Level9",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "balloon",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 30,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "blover",
+          "tall_nut",
+          "fume_shroom",
+          "sea_shroom"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,4;3,8;2,3;4,1",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "tall_nut": "blocks Pogo Zombie jumps"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "4-10",
+        "unity_name": "Level-AdventureArea4Level10",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "balloon",
+          "digger",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 31,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "magnet_shroom": "pulls Digger pickaxe to force early surfacing",
+          "pumpkin": "protects col-1 backline from Digger Zombies"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-1",
+        "unity_name": "Level-AdventureArea5Level1",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "bungee"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 31,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "squash",
+          "cherry_bomb",
+          "jalapeno",
+          "wall_nut",
+          "tall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,2;1,3;3,5;1,4;3,8",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-2",
+        "unity_name": "Level-AdventureArea5Level2",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "bungee"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 32,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "cabbage_pult",
+          "squash",
+          "cherry_bomb",
+          "jalapeno",
+          "wall_nut",
+          "tall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,1;3,2;1,3;3,5;1,4;3,8",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-3",
+        "unity_name": "Level-AdventureArea5Level3",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 33,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "cherry_bomb",
+          "jalapeno",
+          "wall_nut",
+          "tall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;1,3;3,5;1,4;3,8",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-4",
+        "unity_name": "Level-AdventureArea5Level4",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "pogo",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 34,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "tall_nut",
+          "kernel_pult",
+          "squash",
+          "cherry_bomb",
+          "jalapeno"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,8;5,3;3,2;1,3;3,5",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "tall_nut": "blocks Pogo Zombie jumps"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-5",
+        "unity_name": "Level-AdventureArea5Level5",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 35,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-6",
+        "unity_name": "Level-AdventureArea5Level6",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 35,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "kernel_pult",
+          "squash",
+          "cherry_bomb",
+          "jalapeno",
+          "wall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;5,3;3,2;1,3;3,5;1,4",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-7",
+        "unity_name": "Level-AdventureArea5Level7",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "bungee",
+          "ladder",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 36,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "kernel_pult",
+          "cherry_bomb",
+          "jalapeno",
+          "wall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,3;1,3;3,5;1,4",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-8",
+        "unity_name": "Level-AdventureArea5Level8",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 37,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "cherry_bomb",
+          "squash",
+          "jalapeno",
+          "kernel_pult",
+          "wall_nut"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;1,3;3,2;3,5;5,3;1,4",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "squash": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-9",
+        "unity_name": "Level-AdventureArea5Level9",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "bungee",
+          "ladder",
+          "catapult",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 38,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "umbrella_leaf",
+          "cherry_bomb",
+          "jalapeno",
+          "kernel_pult"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,6;1,3;3,5;5,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": []
+      },
+      {
+        "campaign": "adventure",
+        "level_key": "5-10",
+        "unity_name": "Level-AdventureArea5Level10",
+        "terrain": "boss",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "boss",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "boss",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "bungee",
+          "ladder",
+          "catapult",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "boss: core sun producer",
+          "flower_pot": "boss: required roof tile base",
+          "cabbage_pult": "boss: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": []
+      }
+    ],
+    "cloudy_day": [
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-1",
+        "unity_name": "Level-CloudyDayLevel1",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "potato_mine",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,5;1,8;1,1;1,6;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "wall_nut": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-2",
+        "unity_name": "Level-CloudyDayLevel2",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "potato_mine",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,5;1,8;1,1;1,6;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "wall_nut": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-3",
+        "unity_name": "Level-CloudyDayLevel3",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "potato_mine",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,5;1,8;1,1;1,6;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "wall_nut": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-4",
+        "unity_name": "Level-CloudyDayLevel4",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "potato_mine",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,5;1,8;1,1;1,6;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "wall_nut": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-5",
+        "unity_name": "Level-CloudyDayLevel5",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "potato_mine",
+          "repeater",
+          "snow_pea",
+          "peashooter"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;1,5;1,8;1,6;1,1",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "lily_pad": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "spikeweed": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "jalapeno": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-6",
+        "unity_name": "Level-CloudyDayLevel6",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "snorkel",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "tangle_kelp",
+          "potato_mine",
+          "repeater",
+          "snow_pea"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;3,4;1,5;1,8;1,6",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "lily_pad": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "spikeweed": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "jalapeno": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "tangle_kelp": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-7",
+        "unity_name": "Level-CloudyDayLevel7",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "tangle_kelp",
+          "tall_nut",
+          "potato_mine",
+          "repeater",
+          "snow_pea",
+          "peashooter"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,4;3,8;1,5;1,8;1,6;1,1",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "lily_pad": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "tangle_kelp": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "tall_nut": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "snow_pea": {
+            "normal_sun": 175,
+            "cloudy_sun": 90,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "peashooter": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-8",
+        "unity_name": "Level-CloudyDayLevel8",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "zomboni",
+          "bobsled",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "tangle_kelp",
+          "tall_nut",
+          "potato_mine",
+          "repeater"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;3,4;3,8;1,5;1,8",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "lily_pad": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "spikeweed": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "jalapeno": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "tangle_kelp": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "tall_nut": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "repeater": {
+            "normal_sun": 200,
+            "cloudy_sun": 100,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-9",
+        "unity_name": "Level-CloudyDayLevel9",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "umbrella_leaf",
+          "potato_mine",
+          "kernel_pult",
+          "melon_pult",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;5,6;1,5;5,3;5,8;3,2",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "flower_pot": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cabbage_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "umbrella_leaf": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "kernel_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "melon_pult": {
+            "normal_sun": 300,
+            "cloudy_sun": 150,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-10",
+        "unity_name": "Level-CloudyDayLevel10",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "bungee",
+          "ladder",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "umbrella_leaf",
+          "potato_mine",
+          "kernel_pult",
+          "melon_pult"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,6;1,5;5,3;5,8",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "flower_pot": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cabbage_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "umbrella_leaf": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "kernel_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "melon_pult": {
+            "normal_sun": 300,
+            "cloudy_sun": 150,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-11",
+        "unity_name": "Level-CloudyDayLevel11",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "cherry_bomb",
+          "squash",
+          "jalapeno",
+          "kernel_pult",
+          "potato_mine"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;1,3;3,2;3,5;5,3;1,5",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "squash": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "flower_pot": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cabbage_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "jalapeno": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "kernel_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "potato_mine": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 1.562
+          }
+        }
+      },
+      {
+        "campaign": "cloudy_day",
+        "level_key": "cloudy-12",
+        "unity_name": "Level-CloudyDayLevel12",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 100,
+        "execution_mode": "cloudy_day",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "bungee",
+          "ladder",
+          "catapult",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 39,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "umbrella_leaf",
+          "cherry_bomb",
+          "jalapeno",
+          "kernel_pult"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,6;1,3;3,5;5,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar",
+          "potato_mine": "Cloudy Day: 15-sun ultra-cheap early stall/kill"
+        },
+        "warnings": [
+          "Cloudy Day mode: sun stops during clouds, but plants cost 50% (rounded up to 5) and recharge at 12.5% (8x faster)!"
+        ],
+        "cloudy_day_deck_costs": {
+          "sunflower": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "flower_pot": {
+            "normal_sun": 25,
+            "cloudy_sun": 15,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cabbage_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "squash": {
+            "normal_sun": 50,
+            "cloudy_sun": 25,
+            "cloudy_cd_2x_s": 1.562
+          },
+          "umbrella_leaf": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          },
+          "cherry_bomb": {
+            "normal_sun": 150,
+            "cloudy_sun": 75,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "jalapeno": {
+            "normal_sun": 125,
+            "cloudy_sun": 65,
+            "cloudy_cd_2x_s": 2.604
+          },
+          "kernel_pult": {
+            "normal_sun": 100,
+            "cloudy_sun": 50,
+            "cloudy_cd_2x_s": 0.388
+          }
+        }
+      }
+    ],
+    "rip_adventure": [
+      {
+        "campaign": "rip",
+        "level_key": "1-1",
+        "unity_name": "Level-AdventureArea1Level1",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 4,
+        "initial_sun": 150,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-2",
+        "unity_name": "Level-AdventureArea1Level2",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 6,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-3",
+        "unity_name": "Level-AdventureArea1Level3",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 8,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-4",
+        "unity_name": "Level-AdventureArea1Level4",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-5",
+        "unity_name": "Level-AdventureArea1Level5",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 8,
+        "initial_sun": 50,
+        "execution_mode": "special_minigame",
+        "runner": "wall_nut_bowling",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped.",
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-6",
+        "unity_name": "Level-AdventureArea1Level6",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-7",
+        "unity_name": "Level-AdventureArea1Level7",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-8",
+        "unity_name": "Level-AdventureArea1Level8",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-9",
+        "unity_name": "Level-AdventureArea1Level9",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "repeater",
+          "peashooter",
+          "snow_pea",
+          "wall_nut",
+          "potato_mine",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;1,8;1,1;1,6;1,4;1,5;1,3;3,2",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "1-10",
+        "unity_name": "Level-AdventureArea1Level10",
+        "terrain": "day",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "day",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "day: core sun producer"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-1",
+        "unity_name": "Level-AdventureArea2Level1",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "newspaper"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-2",
+        "unity_name": "Level-AdventureArea2Level2",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "newspaper"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-3",
+        "unity_name": "Level-AdventureArea2Level3",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-4",
+        "unity_name": "Level-AdventureArea2Level4",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "screen_door"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-5",
+        "unity_name": "Level-AdventureArea2Level5",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 0,
+        "execution_mode": "special_minigame",
+        "runner": "scripts/play_whack.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "newspaper"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped.",
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-6",
+        "unity_name": "Level-AdventureArea2Level6",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "magnet_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;4,8;2,3;2,6;2,4;1,4;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-7",
+        "unity_name": "Level-AdventureArea2Level7",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "football"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "magnet_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;4,8;2,3;2,6;2,4;1,4;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "fume_shroom": "pierces Screen Door shield directly",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-8",
+        "unity_name": "Level-AdventureArea2Level8",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-9",
+        "unity_name": "Level-AdventureArea2Level9",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "fume_shroom",
+          "scaredy_shroom",
+          "grave_buster",
+          "wall_nut",
+          "cherry_bomb",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;2,3;2,6;2,4;1,4;1,3;3,2",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "fume_shroom": "pierces Screen Door shield directly",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "2-10",
+        "unity_name": "Level-AdventureArea2Level10",
+        "terrain": "night",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "night",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "screen_door",
+          "football",
+          "dancing",
+          "backup_dancer"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "night: cheap nocturnal sun producer",
+          "puff_shroom": "night: 0-sun early defense & stall",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "fume_shroom": "pierces Screen Door shield directly",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-1",
+        "unity_name": "Level-AdventureArea3Level1",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;1,8;1,6;1,1;3,2;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-2",
+        "unity_name": "Level-AdventureArea3Level2",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "newspaper",
+          "football"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "squash",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "wall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,2;1,8;1,6;1,1;1,4;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-3",
+        "unity_name": "Level-AdventureArea3Level3",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,4;1,8;1,6;1,1;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-4",
+        "unity_name": "Level-AdventureArea3Level4",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "newspaper",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,4;1,8;1,6;1,1;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-5",
+        "unity_name": "Level-AdventureArea3Level5",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "snorkel"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped.",
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-6",
+        "unity_name": "Level-AdventureArea3Level6",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;1,8;1,6;1,1;3,2",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-7",
+        "unity_name": "Level-AdventureArea3Level7",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "snorkel",
+          "zomboni",
+          "bobsled"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "tangle_kelp",
+          "repeater",
+          "snow_pea",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;3,4;1,8;1,6;3,2",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-8",
+        "unity_name": "Level-AdventureArea3Level8",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "tangle_kelp",
+          "tall_nut",
+          "repeater",
+          "snow_pea",
+          "peashooter",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,4;3,8;1,8;1,6;1,1;1,3",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-9",
+        "unity_name": "Level-AdventureArea3Level9",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "zomboni",
+          "bobsled",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "lily_pad",
+          "spikeweed",
+          "jalapeno",
+          "tangle_kelp",
+          "tall_nut",
+          "repeater",
+          "squash"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "seed_picker_targets": "1,2;3,1;3,6;3,5;3,4;3,8;1,8;3,2",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "3-10",
+        "unity_name": "Level-AdventureArea3Level10",
+        "terrain": "pool",
+        "rows": 6,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "pool",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "snorkel",
+          "zomboni",
+          "bobsled",
+          "dolphin_rider"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "pool: core sun producer",
+          "lily_pad": "pool: required water base for rows 3-4",
+          "spikeweed": "1-for-1 instant kill on Zomboni",
+          "jalapeno": "kills Zomboni and melts full-lane ice trail",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-1",
+        "unity_name": "Level-AdventureArea4Level1",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "jack_in_the_box"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "magnet_shroom",
+          "fume_shroom",
+          "sea_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,8;2,3;4,1;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-2",
+        "unity_name": "Level-AdventureArea4Level2",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "jack_in_the_box"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "magnet_shroom",
+          "fume_shroom",
+          "sea_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,8;2,3;4,1;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-3",
+        "unity_name": "Level-AdventureArea4Level3",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "balloon"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "blover",
+          "fume_shroom",
+          "sea_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,4;2,3;4,1;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-4",
+        "unity_name": "Level-AdventureArea4Level4",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "dolphin_rider",
+          "balloon"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "blover",
+          "tangle_kelp",
+          "tall_nut",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,4;3,4;3,8;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "tangle_kelp": "instant water removal for Snorkel / Dolphin Rider",
+          "tall_nut": "blocks Dolphin Rider vault in pool lanes",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-5",
+        "unity_name": "Level-AdventureArea4Level5",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 0,
+        "execution_mode": "special_minigame",
+        "runner": "scripts/play_vasebreaker.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "Special/conveyor or minigame level: seed selection may be skipped.",
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-6",
+        "unity_name": "Level-AdventureArea4Level6",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "digger"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "magnet_shroom",
+          "pumpkin",
+          "fume_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,8;4,7;2,3;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "magnet_shroom": "pulls Digger pickaxe to force early surfacing",
+          "pumpkin": "protects col-1 backline from Digger Zombies",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-7",
+        "unity_name": "Level-AdventureArea4Level7",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "digger"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "magnet_shroom",
+          "pumpkin",
+          "fume_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,8;4,7;2,3;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "magnet_shroom": "pulls Digger pickaxe to force early surfacing",
+          "pumpkin": "protects col-1 backline from Digger Zombies",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-8",
+        "unity_name": "Level-AdventureArea4Level8",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "magnet_shroom",
+          "fume_shroom",
+          "sea_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,8;2,3;4,1;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-9",
+        "unity_name": "Level-AdventureArea4Level9",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_pool.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "balloon",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sun_shroom",
+          "puff_shroom",
+          "lily_pad",
+          "plantern",
+          "blover",
+          "magnet_shroom",
+          "fume_shroom",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "2,2;2,1;3,1;4,2;4,4;4,8;2,3;1,3",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "magnet_shroom": "strips metallic tools/armor (Jack/Pogo/Ladder/Football)",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "4-10",
+        "unity_name": "Level-AdventureArea4Level10",
+        "terrain": "fog",
+        "rows": 6,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "fog",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "balloon",
+          "digger",
+          "pogo"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sun_shroom": "fog: cheap nocturnal sun producer",
+          "puff_shroom": "fog: 0-sun early defense & stall",
+          "lily_pad": "fog: required water base for rows 3-4",
+          "plantern": "fog: permanent 5x7 visibility",
+          "blover": "counters Balloon Zombie full-screen + clears fog",
+          "magnet_shroom": "pulls Digger pickaxe to force early surfacing",
+          "pumpkin": "protects col-1 backline from Digger Zombies",
+          "squash": "R.I.P. zero-mower safety reserve (Life Well Lived)",
+          "cherry_bomb": "R.I.P. zero-mower safety reserve (Life Well Lived)"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-1",
+        "unity_name": "Level-AdventureArea5Level1",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 10,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "bungee"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "umbrella_leaf",
+          "kernel_pult",
+          "melon_pult",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;5,6;5,3;5,8;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-2",
+        "unity_name": "Level-AdventureArea5Level2",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "pole_vaulting",
+          "buckethead",
+          "bungee"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "umbrella_leaf",
+          "kernel_pult",
+          "melon_pult",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;5,6;5,3;5,8;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-3",
+        "unity_name": "Level-AdventureArea5Level3",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "kernel_pult",
+          "melon_pult",
+          "cherry_bomb",
+          "jalapeno"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,3;5,8;1,3;3,5",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-4",
+        "unity_name": "Level-AdventureArea5Level4",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "football",
+          "pogo",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "tall_nut",
+          "kernel_pult",
+          "melon_pult",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,8;5,3;5,8;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "tall_nut": "blocks Pogo Zombie jumps"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-5",
+        "unity_name": "Level-AdventureArea5Level5",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "conveyor",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "ladder"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-6",
+        "unity_name": "Level-AdventureArea5Level6",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "umbrella_leaf",
+          "kernel_pult",
+          "melon_pult",
+          "squash",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;5,6;5,3;5,8;3,2;1,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-7",
+        "unity_name": "Level-AdventureArea5Level7",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "bungee",
+          "ladder",
+          "catapult"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 2,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "umbrella_leaf",
+          "kernel_pult",
+          "melon_pult",
+          "cherry_bomb"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,6;5,3;5,8;1,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-8",
+        "unity_name": "Level-AdventureArea5Level8",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 20,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "cherry_bomb",
+          "squash",
+          "jalapeno",
+          "kernel_pult",
+          "melon_pult"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;1,3;3,2;3,5;5,3;5,8",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "squash": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-9",
+        "unity_name": "Level-AdventureArea5Level9",
+        "terrain": "roof",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "standard",
+        "runner": "scripts/play_day.py",
+        "background_template": "roof",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "bungee",
+          "ladder",
+          "catapult",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [
+          "sunflower",
+          "flower_pot",
+          "cabbage_pult",
+          "squash",
+          "umbrella_leaf",
+          "cherry_bomb",
+          "jalapeno",
+          "kernel_pult"
+        ],
+        "chooser_targets": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "seed_picker_targets": "1,2;5,2;5,1;3,2;5,6;1,3;3,5;5,3",
+        "counter_reasons": {
+          "sunflower": "roof: core sun producer",
+          "flower_pot": "roof: required roof tile base",
+          "cabbage_pult": "roof: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      },
+      {
+        "campaign": "rip",
+        "level_key": "5-10",
+        "unity_name": "Level-AdventureArea5Level10",
+        "terrain": "boss",
+        "rows": 5,
+        "waves": 30,
+        "initial_sun": 50,
+        "execution_mode": "boss",
+        "runner": "scripts/play_conveyor.py",
+        "background_template": "boss",
+        "zombies": [
+          "zombie",
+          "flag",
+          "conehead",
+          "buckethead",
+          "jack_in_the_box",
+          "bungee",
+          "ladder",
+          "catapult",
+          "gargantuar",
+          "imp"
+        ],
+        "max_slots": 8,
+        "unlocked_max_seed": 47,
+        "turbo_steps": 1,
+        "deck": [],
+        "chooser_targets": [],
+        "seed_picker_targets": "",
+        "counter_reasons": {
+          "sunflower": "boss: core sun producer",
+          "flower_pot": "boss: required roof tile base",
+          "cabbage_pult": "boss: lobbed attacker clears roof slope",
+          "squash": "emergency instant kill for fast armored/pogo threats",
+          "umbrella_leaf": "3x3 protection against Bungee / Catapult basketballs",
+          "cherry_bomb": "burst damage (1800) for Gargantuar",
+          "jalapeno": "burst damage (1800) for Gargantuar",
+          "kernel_pult": "butter stun stalls Gargantuar"
+        },
+        "warnings": [
+          "R.I.P. permadeath: only 1 random lawnmower spawns; any mower kill voids Life Well Lived."
+        ]
+      }
+    ]
+  }
+}

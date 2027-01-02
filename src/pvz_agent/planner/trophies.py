@@ -53,21 +53,13 @@ def _slug(value: str) -> str:
 
 
 _RAW_TROPHIES: tuple[Trophy, ...] = (
-    # ----- Tier 0: UI easter eggs -------------------------------------
-    Trophy(
-        "ask_me_about_mustache_mode",
-        "Ask Me About Mustache Mode",
-        "T0",
-        "bronze",
-        "Pause menu retro glasses: enable Mustache Mode.",
-        profiles=("t0_mustache_mode", "t0_easter_eggs"),
-    ),
+    # ----- Tier 0: UI easter eggs (available from Level 1) ------------
     Trophy(
         "life_half_empty",
         "Life Half Empty",
         "T0",
         "bronze",
-        "Pause menu retro glasses: enable Retro Zombie skin.",
+        "Pause menu retro glasses: enable Retro Zombie skin (available from Level 1).",
         profiles=("t0_retro_zombies", "t0_easter_eggs"),
     ),
     Trophy(
@@ -75,7 +67,7 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Life Half Full",
         "T0",
         "bronze",
-        "Pause menu retro glasses: enable Crab Head Zombie skin.",
+        "Pause menu retro glasses: enable Crab Head Zombie skin (available from Level 1).",
         profiles=("t0_crab_head", "t0_easter_eggs"),
     ),
     # ----- Tier 1: low-pressure single-level and idle macros -----------
@@ -120,7 +112,7 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Penny Pincher",
         "T1",
         "bronze",
-        "Collect 30 coins in a row in one level without any disappearing.",
+        "Collect 30 Silver/Gold coins in a row in one level (Diamonds excluded).",
         profiles=("t1_penny_pincher", "t1_money_farm"),
         card_preset="penny_pincher",
     ),
@@ -171,8 +163,17 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Cryptozombologist",
         "T2",
         "silver",
-        "Discover the Yeti Zombie in Adventure+ 4-10.",
+        "Discover the Yeti Zombie in Adventure+ 4-10 (grants immediately on spawn).",
         depends_on=("home_lawn_security",),
+    ),
+    Trophy(
+        "ask_me_about_mustache_mode",
+        "Ask Me About Mustache Mode",
+        "T2",
+        "bronze",
+        "Enable Mustache Mode on an active board (unlocks at Adventure 5-2 / post-Adventure).",
+        depends_on=("home_lawn_security",),
+        profiles=("t0_mustache_mode", "t0_easter_eggs"),
     ),
     Trophy(
         "dont_pea_in_the_pool",
@@ -300,13 +301,12 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Nobel Peas Prize",
         "T3",
         "gold",
-        "Earn the Golden Sunflower (adventure + 20 minigames + 18 puzzles + 10 survival).",
+        "Earn the Golden Sunflower (adventure + 20 minigames + 18 puzzles + 10 survival; excludes Endless/Cloudy/R.I.P.).",
         depends_on=(
             "home_lawn_security",
             "beyond_the_grave",
             "i_win",
             "smashing",
-            "immortal",
         ),
     ),
     # ----- Tier 4: endless solvers and Zen Garden idle -----------------
@@ -315,7 +315,7 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Immortal",
         "T4",
         "silver",
-        "Survive 20 waves in Survival Endless.",
+        "Survive 20 flags (10 two-flag rounds) in Survival Endless.",
         depends_on=("home_lawn_security",),
     ),
     Trophy(
@@ -347,7 +347,7 @@ _RAW_TROPHIES: tuple[Trophy, ...] = (
         "Enlightened",
         "T4",
         "bronze",
-        "Collect all 39 Zen/Mushroom/Aquarium plants (idle care + auto-sell).",
+        "Collect all 38 distinct Zen Garden plant species (excluding Flower Pot & Marigold; historical flags allow selling immediately).",
         depends_on=("alive_and_planting", "sol_invictus"),
         profiles=("t1_zen_garden",),
     ),

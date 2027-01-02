@@ -1,0 +1,3182 @@
+{
+  "game_version": "v1.4.1461.0",
+  "source_bundles": {
+    "gameplay_scene": "defaultlocalgroup_scenes_gameplayscene_03cd1d1609c91bc413f766a86449bb78.bundle",
+    "ui_panels": "uipanels_assets_all_2638235419774b4d9a180eac8584e6d1.bundle"
+  },
+  "coordinate_system": {
+    "canvas_4k_center": [
+      3840,
+      2160
+    ],
+    "target_ps5_capture": [
+      1280,
+      720
+    ],
+    "scale_4k_to_720p": 0.333333,
+    "cameras": {
+      "Main Camera": {
+        "orthographic": true,
+        "orthographic_size": 1080.0,
+        "world_position": [
+          1920.0,
+          -1079.0,
+          -348.0
+        ]
+      },
+      "DaveRenderCamera": {
+        "orthographic": true,
+        "orthographic_size": 2160.0,
+        "world_position": [
+          -5558.0,
+          -8876.0,
+          -446.0
+        ]
+      }
+    }
+  },
+  "areas": {
+    "area1_day": {
+      "label": "Area 1 - Day",
+      "terrain": "day",
+      "grid_dimensions": {
+        "rows": 5,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 195,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        975.0,
+        -350.0,
+        0.0
+      ],
+      "bowling_line_world_4k": [
+        1770.27,
+        -1257.26,
+        0.0
+      ],
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "BackgroundParallax",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -45.0
+        },
+        {
+          "gameobject": "BackgroundParallax",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -45.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -844.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 844.0,
+          "y_from_top_720p": 281.33
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1144.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1144.0,
+          "y_from_top_720p": 381.33
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1421.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1421.0,
+          "y_from_top_720p": 473.67
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1708.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1708.0,
+          "y_from_top_720p": 569.33
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1998.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1998.0,
+          "y_from_top_720p": 666.0
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "Sky Background Sprite",
+          "sprite_name": "Area1_Sky_Gradient",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            4,
+            512
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            263000.0,
+            135.0
+          ]
+        },
+        {
+          "go_name": "Mid Background Sprite",
+          "sprite_name": "Area1_Background 1",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            4754,
+            617
+          ],
+          "world_pos_4k": [
+            265.86,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Sprite",
+          "sprite_name": "Area1_Lawn",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 5,
+          "sprite_size": [
+            5260,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Roof Overlay",
+          "sprite_name": "Area1_Roof_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 9,
+          "sprite_size": [
+            169,
+            233
+          ],
+          "world_pos_4k": [
+            881.09,
+            -529.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Plant Overlay",
+          "sprite_name": "Area1_Plant_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": -15069,
+          "sprite_size": [
+            236,
+            368
+          ],
+          "world_pos_4k": [
+            872.29,
+            -998.7
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Tricycle Overlay",
+          "sprite_name": "Area1_Tricycle_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": -12860,
+          "sprite_size": [
+            275,
+            247
+          ],
+          "world_pos_4k": [
+            807.99,
+            -1770.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        }
+      ]
+    },
+    "area2_night": {
+      "label": "Area 2 - Night",
+      "terrain": "night",
+      "grid_dimensions": {
+        "rows": 5,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 195,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        986.0,
+        -360.0,
+        0.0
+      ],
+      "bowling_line_world_4k": [
+        1978.64,
+        -1262.26,
+        0.0
+      ],
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "BackgroundParallax",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -45.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -844.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 844.0,
+          "y_from_top_720p": 281.33
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1144.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1144.0,
+          "y_from_top_720p": 381.33
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1421.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1421.0,
+          "y_from_top_720p": 473.67
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1708.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1708.0,
+          "y_from_top_720p": 569.33
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1998.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1998.0,
+          "y_from_top_720p": 666.0
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "Sky Background Sprite",
+          "sprite_name": "Area2_Sky",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -10,
+          "sprite_size": [
+            5260,
+            632
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Mid Background Sprite",
+          "sprite_name": "Area2_Background",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            5260,
+            724
+          ],
+          "world_pos_4k": [
+            -2.14,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Sprite",
+          "sprite_name": "Area2_Lawn",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 0,
+          "sprite_size": [
+            5260,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Roof Overlay",
+          "sprite_name": "Area2_Roof_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 9,
+          "sprite_size": [
+            169,
+            233
+          ],
+          "world_pos_4k": [
+            881.09,
+            -529.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Plant Overlay",
+          "sprite_name": "Area2_Plant_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": -15069,
+          "sprite_size": [
+            263,
+            371
+          ],
+          "world_pos_4k": [
+            883.09,
+            -998.7
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Tricycle Overlay",
+          "sprite_name": "Area2_Tricycle_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": -12613,
+          "sprite_size": [
+            290,
+            251
+          ],
+          "world_pos_4k": [
+            800.29,
+            -1772.1
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        }
+      ]
+    },
+    "area3_pool": {
+      "label": "Area 3 - Pool",
+      "terrain": "pool",
+      "grid_dimensions": {
+        "rows": 6,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 200,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        990.0,
+        -365.0,
+        0.0
+      ],
+      "bowling_line_world_4k": null,
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "Parralax Layer",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1420.0,
+          "object_min_x": 0.0,
+          "object_max_x": -20.0
+        },
+        {
+          "gameobject": "Foreground Parralax",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1420.0,
+          "object_min_x": 0.0,
+          "object_max_x": -100.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -875.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 875.0,
+          "y_from_top_720p": 291.67
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1127.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1127.0,
+          "y_from_top_720p": 375.67
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1402.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1402.0,
+          "y_from_top_720p": 467.33
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1616.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1616.0,
+          "y_from_top_720p": 538.67
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1867.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1867.0,
+          "y_from_top_720p": 622.33
+        },
+        "Ground6": {
+          "world_pos_4k": [
+            2338.18,
+            -2128.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 2128.0,
+          "y_from_top_720p": 709.33
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "Sky Background Sprite",
+          "sprite_name": "Area3_Sky_Gradient",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            2,
+            512
+          ],
+          "world_pos_4k": [
+            0.0,
+            3.5
+          ],
+          "world_scale": [
+            263000.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Parralax",
+          "sprite_name": "Area3_Lawn_ParralaxLayer",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            790,
+            176
+          ],
+          "world_pos_4k": [
+            4198.18,
+            -361.4
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Sprite",
+          "sprite_name": "Area3_Lawn",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 0,
+          "sprite_size": [
+            5260,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Area3_PoolWater_Overlay",
+          "sprite_name": "Area3_PoolWater_Overlay",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 1,
+          "sprite_size": [
+            2048,
+            512
+          ],
+          "world_pos_4k": [
+            1057.51,
+            -1107.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "PoolEdgeOL",
+          "sprite_name": "PoolEdgeOL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 2,
+          "sprite_size": [
+            2033,
+            27
+          ],
+          "world_pos_4k": [
+            1059.0,
+            -1590.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "BBQ Overlay",
+          "sprite_name": "Area3_BBQ_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            256,
+            512
+          ],
+          "world_pos_4k": [
+            759.2,
+            -1786.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "PatioTable Overlay",
+          "sprite_name": "Area3_PatioTable_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            331,
+            499
+          ],
+          "world_pos_4k": [
+            788.7,
+            -734.3
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Potted Plant Overlay",
+          "sprite_name": "Area3_PottedPlant_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            256,
+            512
+          ],
+          "world_pos_4k": [
+            743.0,
+            -1013.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Bush Overlay",
+          "sprite_name": "Area3_LawnBush_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 9,
+          "sprite_size": [
+            1051,
+            398
+          ],
+          "world_pos_4k": [
+            529.92,
+            -1961.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Overlay2",
+          "sprite_name": "Area3_House_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": 1,
+          "sprite_size": [
+            596,
+            644
+          ],
+          "world_pos_4k": [
+            0.0,
+            -1027.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Fence Overlay",
+          "sprite_name": "Area3_Fence_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": 10000,
+          "sprite_size": [
+            4324,
+            256
+          ],
+          "world_pos_4k": [
+            -14.08,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        }
+      ]
+    },
+    "area4_fog": {
+      "label": "Area 4 - Fog",
+      "terrain": "fog",
+      "grid_dimensions": {
+        "rows": 6,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 200,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        990.0,
+        -365.0,
+        0.0
+      ],
+      "bowling_line_world_4k": null,
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "Parralax Layer",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1420.0,
+          "object_min_x": 0.0,
+          "object_max_x": -20.0
+        },
+        {
+          "gameobject": "Foreground Parralax",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1420.0,
+          "object_min_x": 0.0,
+          "object_max_x": -100.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -875.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 875.0,
+          "y_from_top_720p": 291.67
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1127.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1127.0,
+          "y_from_top_720p": 375.67
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1402.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1402.0,
+          "y_from_top_720p": 467.33
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1616.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1616.0,
+          "y_from_top_720p": 538.67
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1867.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 1867.0,
+          "y_from_top_720p": 622.33
+        },
+        "Ground6": {
+          "world_pos_4k": [
+            2338.18,
+            -2128.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            3500.0,
+            30.0
+          ],
+          "y_from_top_4k": 2128.0,
+          "y_from_top_720p": 709.33
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "Sky Background Sprite",
+          "sprite_name": "Area4_Sky",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -3,
+          "sprite_size": [
+            5260,
+            631
+          ],
+          "world_pos_4k": [
+            0.0,
+            3.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Parralax",
+          "sprite_name": "Area4_Lawn_ParralaxLayer",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            842,
+            166
+          ],
+          "world_pos_4k": [
+            4190.48,
+            -367.3
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Background Sprite",
+          "sprite_name": "Area4_Lawn",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 0,
+          "sprite_size": [
+            5260,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Area4_PoolWater_Overlay",
+          "sprite_name": "Area4_PoolWater_Overlay",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 1,
+          "sprite_size": [
+            2048,
+            512
+          ],
+          "world_pos_4k": [
+            2088.49,
+            -1361.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "PoolEdgeOL",
+          "sprite_name": "PoolEdgeOL_Night",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 2,
+          "sprite_size": [
+            2033,
+            27
+          ],
+          "world_pos_4k": [
+            1059.0,
+            -1590.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "BBQ Overlay",
+          "sprite_name": "Area4_BBQ_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            256,
+            512
+          ],
+          "world_pos_4k": [
+            759.2,
+            -1786.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "PatioTable Overlay",
+          "sprite_name": "Area4_PatioTable_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            512,
+            512
+          ],
+          "world_pos_4k": [
+            788.7,
+            -734.3
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Potted Plant Overlay",
+          "sprite_name": "Area4_PottedPlant_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 8,
+          "sprite_size": [
+            256,
+            512
+          ],
+          "world_pos_4k": [
+            743.0,
+            -1013.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Bush Overlay",
+          "sprite_name": "Area4_LawnBush_OL",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 9,
+          "sprite_size": [
+            1051,
+            512
+          ],
+          "world_pos_4k": [
+            524.92,
+            -1896.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Fence Overlay",
+          "sprite_name": "Area4_Fence_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": -2,
+          "sprite_size": [
+            4324,
+            256
+          ],
+          "world_pos_4k": [
+            -14.08,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Overlay2",
+          "sprite_name": "Area4_House_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": 1,
+          "sprite_size": [
+            596,
+            644
+          ],
+          "world_pos_4k": [
+            0.0,
+            -1027.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        }
+      ]
+    },
+    "area5_roof": {
+      "label": "Area 5 - Roof",
+      "terrain": "roof",
+      "grid_dimensions": {
+        "rows": 5,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        4825,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 0,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        982.0,
+        -360.0,
+        0.0
+      ],
+      "bowling_line_world_4k": null,
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "OL",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 350.0,
+          "object_max_x": -1500.0
+        },
+        {
+          "gameobject": "Ground_Background",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -75.0
+        },
+        {
+          "gameobject": "Mountains_Background",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -25.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -844.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 844.0,
+          "y_from_top_720p": 281.33
+        },
+        "Ground1Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1049.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1049.0,
+          "y_from_top_720p": 349.67
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1087.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1087.0,
+          "y_from_top_720p": 362.33
+        },
+        "Ground2Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1292.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1292.0,
+          "y_from_top_720p": 430.67
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1340.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1340.0,
+          "y_from_top_720p": 446.67
+        },
+        "Ground3Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1545.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1545.0,
+          "y_from_top_720p": 515.0
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1547.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1547.0,
+          "y_from_top_720p": 515.67
+        },
+        "Ground4Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1752.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1752.0,
+          "y_from_top_720p": 584.0
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1793.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1793.0,
+          "y_from_top_720p": 597.67
+        },
+        "Ground5Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1998.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1998.0,
+          "y_from_top_720p": 666.0
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "SkyGradient",
+          "sprite_name": "Area5_Sky_Gradient",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -10,
+          "sprite_size": [
+            4,
+            512
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            142900.0,
+            421.0
+          ]
+        },
+        {
+          "go_name": "Clouds_Left",
+          "sprite_name": "Area5_Clouds",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            8049,
+            1967
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Clouds_Right",
+          "sprite_name": "Area5_Clouds",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            8049,
+            1967
+          ],
+          "world_pos_4k": [
+            8100.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Mountains_Background",
+          "sprite_name": "Area5_Mountains",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -4,
+          "sprite_size": [
+            5728,
+            717
+          ],
+          "world_pos_4k": [
+            0.0,
+            -1368.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Ground_Background",
+          "sprite_name": "Area5_Ground",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            5715,
+            1387
+          ],
+          "world_pos_4k": [
+            0.0,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Roof_Background",
+          "sprite_name": "Area5_Roof",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 0,
+          "sprite_size": [
+            4825,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            0.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Chimney_Overlay",
+          "sprite_name": "Area5_Chimney_OL",
+          "sorting_layer_id": 1200598651,
+          "sorting_order": 18,
+          "sprite_size": [
+            632,
+            1095
+          ],
+          "world_pos_4k": [
+            585.0,
+            -1386.5
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Trees_OL ",
+          "sprite_name": "Roof_OL_Tree",
+          "sorting_layer_id": 1200598651,
+          "sorting_order": 20,
+          "sprite_size": [
+            1991,
+            2292
+          ],
+          "world_pos_4k": [
+            3131.0,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "PowerPole_OL ",
+          "sprite_name": "Roof_OL_Pole",
+          "sorting_layer_id": 1200598651,
+          "sorting_order": 22,
+          "sprite_size": [
+            1057,
+            2160
+          ],
+          "world_pos_4k": [
+            3392.0,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.1
+          ]
+        }
+      ]
+    },
+    "area6_boss": {
+      "label": "Area 6 - Boss (Roof Night)",
+      "terrain": "boss",
+      "grid_dimensions": {
+        "rows": 5,
+        "cols": 9
+      },
+      "composition_type": "multi_layered_prefab",
+      "world_size_4k": [
+        4825,
+        2160
+      ],
+      "gameplay_viewport_4k": {
+        "x_left": 0,
+        "y_top": 0,
+        "width": 3840,
+        "height": 2160
+      },
+      "grid_offset_world_4k": [
+        982.0,
+        -360.0,
+        0.0
+      ],
+      "bowling_line_world_4k": null,
+      "parallax_camera_bounds": [
+        {
+          "gameobject": "Ground_Background",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 0.0,
+          "object_max_x": -75.0
+        },
+        {
+          "gameobject": "OL",
+          "camera_min_x": 0.0,
+          "camera_max_x": 1430.0,
+          "object_min_x": 350.0,
+          "object_max_x": -1500.0
+        }
+      ],
+      "ground_colliders": {
+        "Ground1": {
+          "world_pos_4k": [
+            2338.18,
+            -844.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 844.0,
+          "y_from_top_720p": 281.33
+        },
+        "Ground1Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1049.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1049.0,
+          "y_from_top_720p": 349.67
+        },
+        "Ground2": {
+          "world_pos_4k": [
+            2338.18,
+            -1087.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1087.0,
+          "y_from_top_720p": 362.33
+        },
+        "Ground2Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1292.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1292.0,
+          "y_from_top_720p": 430.67
+        },
+        "Ground3": {
+          "world_pos_4k": [
+            2338.18,
+            -1340.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1340.0,
+          "y_from_top_720p": 446.67
+        },
+        "Ground3Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1545.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1545.0,
+          "y_from_top_720p": 515.0
+        },
+        "Ground4": {
+          "world_pos_4k": [
+            2338.18,
+            -1547.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1547.0,
+          "y_from_top_720p": 515.67
+        },
+        "Ground4Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1752.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1752.0,
+          "y_from_top_720p": 584.0
+        },
+        "Ground5": {
+          "world_pos_4k": [
+            2338.18,
+            -1793.0
+          ],
+          "offset": [
+            750.09,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1793.0,
+          "y_from_top_720p": 597.67
+        },
+        "Ground5Slope": {
+          "world_pos_4k": [
+            1430.18,
+            -1998.0
+          ],
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1700.0,
+            30.0
+          ],
+          "y_from_top_4k": 1998.0,
+          "y_from_top_720p": 666.0
+        }
+      },
+      "static_layers_composited": [
+        {
+          "go_name": "SkyGradient",
+          "sprite_name": "Area6_Sky",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -10,
+          "sprite_size": [
+            5260,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Clouds_Left",
+          "sprite_name": "Area6_Clouds",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            7067,
+            990
+          ],
+          "world_pos_4k": [
+            0.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Clouds_Right",
+          "sprite_name": "Area6_Clouds",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -5,
+          "sprite_size": [
+            7067,
+            990
+          ],
+          "world_pos_4k": [
+            7150.0,
+            1.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Mountains_Background",
+          "sprite_name": "Area6_Mountains",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -4,
+          "sprite_size": [
+            5728,
+            717
+          ],
+          "world_pos_4k": [
+            0.0,
+            -1288.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Ground_Background",
+          "sprite_name": "Area6_Ground",
+          "sorting_layer_id": -932889863,
+          "sorting_order": -1,
+          "sprite_size": [
+            5715,
+            1387
+          ],
+          "world_pos_4k": [
+            0.0,
+            -2160.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Roof_Background",
+          "sprite_name": "Area6_Roof",
+          "sorting_layer_id": -932889863,
+          "sorting_order": 0,
+          "sprite_size": [
+            4825,
+            2160
+          ],
+          "world_pos_4k": [
+            0.0,
+            0.0
+          ],
+          "world_scale": [
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "go_name": "Trees_OL ",
+          "sprite_name": "Area6_Trees_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": 20,
+          "sprite_size": [
+            1934,
+            2160
+          ],
+          "world_pos_4k": [
+            3188.0,
+            -2161.16
+          ],
+          "world_scale": [
+            100.0,
+            100.1
+          ]
+        },
+        {
+          "go_name": "PowerPole_OL ",
+          "sprite_name": "Area6_PowerPole_OL",
+          "sorting_layer_id": 0,
+          "sorting_order": 22,
+          "sprite_size": [
+            1057,
+            2160
+          ],
+          "world_pos_4k": [
+            3392.0,
+            -2161.16
+          ],
+          "world_scale": [
+            100.0,
+            100.2
+          ]
+        }
+      ]
+    }
+  },
+  "hud_panels": {
+    "seed_bank": {
+      "top_left_layout": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/TopLeftLayout",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            1.0
+          ],
+          "anchor_max": [
+            0.0,
+            1.0
+          ],
+          "pivot": [
+            0.0,
+            1.0
+          ],
+          "anchored_pos": [
+            35.0,
+            -35.0
+          ],
+          "size_delta": [
+            0.0,
+            100.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": 0.0,
+          "cell_size": null
+        }
+      },
+      "sun_amount_background": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/TopLeftLayout/SeedBankContainer/SeedBank/SunAmount_Background",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            0.0,
+            314.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_element": {
+          "min_width": -1.0,
+          "min_height": -1.0,
+          "preferred_width": 275.0,
+          "preferred_height": -1.0
+        },
+        "rect_4k": [
+          35.0,
+          35.0,
+          275.0,
+          314.0
+        ],
+        "rect_720p": [
+          11.67,
+          11.67,
+          91.67,
+          104.67
+        ]
+      },
+      "sun_amount_label": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/TopLeftLayout/SeedBankContainer/SeedBank/SunAmount_Background/SunAmountLabel",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            1.0,
+            0.0
+          ],
+          "anchored_pos": [
+            215.0,
+            20.0
+          ],
+          "size_delta": [
+            151.8,
+            70.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          98.2,
+          259.0,
+          151.8,
+          70.0
+        ],
+        "rect_720p": [
+          32.73,
+          86.33,
+          50.6,
+          23.33
+        ]
+      },
+      "seed_packs_layout": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/TopLeftLayout/SeedBankContainer/SeedBank/SeedPacks_Layout",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            0.0,
+            314.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 30,
+            "right": 60,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": 20.0,
+          "cell_size": null
+        },
+        "layout_element": {
+          "min_width": 278.0,
+          "min_height": -1.0,
+          "preferred_width": -1.0,
+          "preferred_height": -1.0
+        }
+      },
+      "slot_0": {
+        "rect_4k": [
+          340.0,
+          61.75,
+          188.5,
+          260.5
+        ],
+        "rect_720p": [
+          113.33,
+          20.58,
+          62.83,
+          86.83
+        ],
+        "slot_gap_4k": 20.0,
+        "slot_gap_720p": 6.67,
+        "slot_pitch_4k": 208.5,
+        "slot_pitch_720p": 69.5
+      },
+      "shovel_bank": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/TopLeftLayout/ShovelContainer/ShovelBank",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            1.0
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            0.0,
+            259.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_element": {
+          "min_width": -1.0,
+          "min_height": -1.0,
+          "preferred_width": 259.0,
+          "preferred_height": 259.0
+        }
+      }
+    },
+    "conveyor_seed_bank": {
+      "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/ConveyorSeedBank",
+      "rect_transform": {
+        "anchor_min": [
+          0.0,
+          1.0
+        ],
+        "anchor_max": [
+          0.0,
+          1.0
+        ],
+        "pivot": [
+          0.0,
+          1.0
+        ],
+        "anchored_pos": [
+          30.0,
+          -40.0
+        ],
+        "size_delta": [
+          2400.0,
+          314.0
+        ],
+        "local_scale": [
+          1.0,
+          1.0
+        ]
+      },
+      "layout_group": {
+        "padding": {
+          "left": 330,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "spacing": 40.0,
+        "cell_size": null
+      },
+      "rect_4k": [
+        30.0,
+        40.0,
+        2400.0,
+        314.0
+      ],
+      "rect_720p": [
+        10.0,
+        13.33,
+        800.0,
+        104.67
+      ]
+    },
+    "flag_meter": {
+      "container": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/BottomRight/FlagMeter",
+        "rect_transform": {
+          "anchor_min": [
+            1.0,
+            0.0
+          ],
+          "anchor_max": [
+            1.0,
+            0.0
+          ],
+          "pivot": [
+            1.0,
+            0.0
+          ],
+          "anchored_pos": [
+            -140.0,
+            20.0
+          ],
+          "size_delta": [
+            569.0,
+            88.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          3131.0,
+          2052.0,
+          569.0,
+          88.0
+        ],
+        "rect_720p": [
+          1043.67,
+          684.0,
+          189.67,
+          29.33
+        ]
+      },
+      "progress_fill": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/BottomRight/FlagMeter/ProgressFill",
+        "rect_transform": {
+          "anchor_min": [
+            1.0,
+            0.5
+          ],
+          "anchor_max": [
+            1.0,
+            0.5
+          ],
+          "pivot": [
+            1.0,
+            0.5
+          ],
+          "anchored_pos": [
+            -24.0,
+            2.0
+          ],
+          "size_delta": [
+            255.0,
+            29.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          3421.0,
+          2079.5,
+          255.0,
+          29.0
+        ],
+        "rect_720p": [
+          1140.33,
+          693.17,
+          85.0,
+          9.67
+        ]
+      },
+      "zombie_head": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/BottomRight/FlagMeter/ZombieHead",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.5
+          ],
+          "anchor_max": [
+            0.0,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            334.0,
+            2.0
+          ],
+          "size_delta": [
+            88.0,
+            87.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "level_label": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/BottomRight/FlagMeter/LevelLabel",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.5
+          ],
+          "anchor_max": [
+            0.0,
+            0.5
+          ],
+          "pivot": [
+            1.0,
+            0.5
+          ],
+          "anchored_pos": [
+            -20.0,
+            0.0
+          ],
+          "size_delta": [
+            250.0,
+            75.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          2861.0,
+          2058.5,
+          250.0,
+          75.0
+        ],
+        "rect_720p": [
+          953.67,
+          686.17,
+          83.33,
+          25.0
+        ]
+      },
+      "acceleration_bar": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/BottomRight/AccelerationVisibilityContainer/P_Acceleration",
+        "rect_transform": {
+          "anchor_min": [
+            1.0,
+            0.0
+          ],
+          "anchor_max": [
+            1.0,
+            0.0
+          ],
+          "pivot": [
+            1.0,
+            0.0
+          ],
+          "anchored_pos": [
+            -142.0,
+            135.0
+          ],
+          "size_delta": [
+            868.89,
+            100.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          2829.11,
+          1925.0,
+          868.89,
+          100.0
+        ],
+        "rect_720p": [
+          943.04,
+          641.67,
+          289.63,
+          33.33
+        ]
+      }
+    },
+    "coin_bank": {
+      "prefab_standalone": {
+        "scene_path": "P_CoinBank",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "anchored_pos": [
+            140.0,
+            20.0
+          ],
+          "size_delta": [
+            425.74,
+            112.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 140,
+            "right": 28,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": 0.0,
+          "cell_size": null
+        },
+        "rect_4k": [
+          140.0,
+          2028.0,
+          425.74,
+          112.0
+        ],
+        "rect_720p": [
+          46.67,
+          676.0,
+          141.91,
+          37.33
+        ]
+      },
+      "notes": "In GameplayScene MainHUD, P_CoinBank is placed inside GameplayLegend/Bottom Layout (bottom-left corner, y_720p ~ 670..713), not top-right. Standalone prefab sits at (140, 20) from bottom-left in 4K."
+    },
+    "seed_chooser": {
+      "panel": {
+        "scene_path": "Panels/SeedChooserPanels/P_SeedChooser/Canvas/Layout/Center/Panel/SeedChooser",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            0.0
+          ],
+          "anchor_max": [
+            0.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "anchored_pos": [
+            25.0,
+            90.0
+          ],
+          "size_delta": [
+            1800.0,
+            1780.0
+          ],
+          "local_scale": [
+            0.96,
+            0.96
+          ]
+        },
+        "rect_4k": [
+          35.0,
+          361.2,
+          1728.0,
+          1708.8
+        ],
+        "rect_720p": [
+          11.67,
+          120.4,
+          576.0,
+          569.6
+        ]
+      },
+      "grid": {
+        "scene_path": "Panels/SeedChooserPanels/P_SeedChooser/Canvas/Layout/Center/Panel/SeedChooser/Grid",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            1.0
+          ],
+          "anchor_max": [
+            0.5,
+            1.0
+          ],
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "anchored_pos": [
+            0.0,
+            -151.3
+          ],
+          "size_delta": [
+            1644.0,
+            260.5
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": {
+            "x": 20.0,
+            "y": 0.0
+          },
+          "cell_size": {
+            "x": 188.0,
+            "y": 260.5
+          }
+        },
+        "rect_4k": [
+          77.0,
+          512.5,
+          1644.0,
+          260.5
+        ],
+        "rect_720p": [
+          25.67,
+          170.83,
+          548.0,
+          86.83
+        ]
+      },
+      "lets_rock_button": {
+        "scene_path": "Panels/SeedChooserPanels/P_SeedChooser/Canvas/Layout/Center/Panel/SeedChooser/P_BasicButton02_LetsRock",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.0
+          ],
+          "anchor_max": [
+            0.5,
+            0.0
+          ],
+          "pivot": [
+            0.5,
+            0.0
+          ],
+          "anchored_pos": [
+            0.0,
+            -79.0
+          ],
+          "size_delta": [
+            565.0,
+            148.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 16,
+            "right": 16,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": 0.0,
+          "cell_size": null
+        },
+        "rect_4k": [
+          616.5,
+          2001.0,
+          565.0,
+          148.0
+        ],
+        "rect_720p": [
+          205.5,
+          667.0,
+          188.33,
+          49.33
+        ]
+      },
+      "imitator_addon": {
+        "scene_path": "Panels/SeedChooserPanels/P_SeedChooser/Canvas/Layout/Center/Panel/SeedChooser/Imitator",
+        "rect_transform": {
+          "anchor_min": [
+            1.0,
+            0.0
+          ],
+          "anchor_max": [
+            1.0,
+            0.0
+          ],
+          "pivot": [
+            0.0,
+            0.0
+          ],
+          "anchored_pos": [
+            -18.0,
+            30.0
+          ],
+          "size_delta": [
+            255.0,
+            335.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "pause_dialog": {
+      "window": {
+        "scene_path": "Panels/P_Gameplay_MainHUD/Canvas/Layout/Center/P_PopUp_GamePaused/Canvas/Window",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            -72.0
+          ],
+          "size_delta": [
+            1500.0,
+            1280.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          1170.0,
+          512.0,
+          1500.0,
+          1280.0
+        ],
+        "rect_720p": [
+          390.0,
+          170.67,
+          500.0,
+          426.67
+        ]
+      }
+    },
+    "options_panel": {
+      "panel": {
+        "scene_path": "Panels/P_GamePlay_OptionsPanel/P_OptionsPanel_Canvas/Layout/Center/Panel",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            -97.0
+          ],
+          "size_delta": [
+            1500.0,
+            1952.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "spacing": 0.0,
+          "cell_size": null
+        },
+        "rect_4k": [
+          1170.0,
+          201.0,
+          1500.0,
+          1952.0
+        ],
+        "rect_720p": [
+          390.0,
+          67.0,
+          500.0,
+          650.67
+        ]
+      }
+    },
+    "game_over": {
+      "zombies_won_foreground_at_scale_1": {
+        "scene_path": "Panels/P_Zombies_Won/Canvas/ZombiesWon/Foreground",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            1914.83,
+            1898.64
+          ],
+          "local_scale": [
+            0.0,
+            0.0
+          ]
+        },
+        "rect_4k": [
+          962.59,
+          130.68,
+          1914.83,
+          1898.64
+        ],
+        "rect_720p": [
+          320.86,
+          43.56,
+          638.28,
+          632.88
+        ]
+      }
+    },
+    "award_screen": {
+      "header": {
+        "scene_path": "P_AwardScreen/Canvas/Layout/Center/Panel/Header",
+        "rect_transform": {
+          "anchor_min": [
+            0.0,
+            1.0
+          ],
+          "anchor_max": [
+            1.0,
+            1.0
+          ],
+          "pivot": [
+            0.5,
+            1.0
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            0.0,
+            330.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          0.0,
+          0.0,
+          3840.0,
+          330.0
+        ],
+        "rect_720p": [
+          0.0,
+          0.0,
+          1280.0,
+          110.0
+        ]
+      },
+      "inset": {
+        "scene_path": "P_AwardScreen/Canvas/Layout/Center/Panel/Inset",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            18.0,
+            0.0
+          ],
+          "size_delta": [
+            1167.0,
+            1556.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          1354.5,
+          302.0,
+          1167.0,
+          1556.0
+        ],
+        "rect_720p": [
+          451.5,
+          100.67,
+          389.0,
+          518.67
+        ]
+      },
+      "main_menu_button": {
+        "scene_path": "P_AwardScreen/Canvas/Layout/Center/Panel/MainMenu",
+        "rect_transform": {
+          "anchor_min": [
+            1.0,
+            1.0
+          ],
+          "anchor_max": [
+            1.0,
+            1.0
+          ],
+          "pivot": [
+            1.0,
+            1.0
+          ],
+          "anchored_pos": [
+            -42.0,
+            -51.0
+          ],
+          "size_delta": [
+            400.0,
+            94.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          3398.0,
+          51.0,
+          400.0,
+          94.0
+        ],
+        "rect_720p": [
+          1132.67,
+          17.0,
+          133.33,
+          31.33
+        ]
+      }
+    },
+    "restart_popup": {
+      "window": {
+        "scene_path": "P_PopUp_RestartGame/Canvas/Layout/Center/Window",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            -72.0
+          ],
+          "size_delta": [
+            1814.91,
+            0.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "layout_group": {
+          "padding": {
+            "left": 200,
+            "right": 200,
+            "top": 140,
+            "bottom": 400
+          },
+          "spacing": 40.0,
+          "cell_size": null
+        }
+      }
+    },
+    "ready_set_plant": {
+      "message": {
+        "scene_path": "Panels/ReadySetPlantPanel/P_Message_ReadySetPlant",
+        "rect_transform": {
+          "anchor_min": [
+            0.5,
+            0.5
+          ],
+          "anchor_max": [
+            0.5,
+            0.5
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "anchored_pos": [
+            0.0,
+            0.0
+          ],
+          "size_delta": [
+            1600.0,
+            800.0
+          ],
+          "local_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "rect_4k": [
+          1120.0,
+          680.0,
+          1600.0,
+          800.0
+        ],
+        "rect_720p": [
+          373.33,
+          226.67,
+          533.33,
+          266.67
+        ]
+      }
+    }
+  },
+  "profile_comparison_1280x720": {
+    "target_resolution": [
+      1280,
+      720
+    ],
+    "pc_canvas_to_720p_scale": 0.333333,
+    "hud_comparison": {
+      "sun_roi": {
+        "profile_day_1_7": [
+          14,
+          85,
+          74,
+          26
+        ],
+        "pc_sun_label_720p": [
+          32.73,
+          86.33,
+          50.6,
+          23.33
+        ],
+        "pc_sun_bank_bg_720p": [
+          11.67,
+          11.67,
+          91.67,
+          104.67
+        ],
+        "note": "Exact Y match (86.3..109.7 vs 85..111); profile ROI widens X left to 14..88 covering the full SunAmountLabel digits (32.7..83.3)."
+      },
+      "seed_slots": {
+        "profile_origin_size_gap": {
+          "slot_origin": [
+            116,
+            22
+          ],
+          "slot_size": [
+            59,
+            83
+          ],
+          "slot_gap": 10,
+          "pitch": 69
+        },
+        "pc_derived_720p": {
+          "slot_origin": [
+            113.33,
+            20.58
+          ],
+          "slot_size": [
+            62.83,
+            86.83
+          ],
+          "slot_gap": 6.67,
+          "pitch": 69.5
+        },
+        "delta_px": {
+          "origin_dx": 2.67,
+          "origin_dy": 1.42,
+          "pitch_delta": -0.5
+        },
+        "note": "Profile slot_size [59,83] is inset ~2px from the 62.8x86.8 outer seed packet frame (pitch matches within 0.5px!)."
+      },
+      "wave_roi_vs_flag_meter": {
+        "profile_wave_roi": [
+          920,
+          676,
+          300,
+          18
+        ],
+        "pc_flag_meter_720p": [
+          1043.67,
+          684.0,
+          189.67,
+          29.33
+        ],
+        "pc_progress_fill_720p": [
+          1140.33,
+          693.17,
+          85.0,
+          9.67
+        ],
+        "note": "FlagMeter container spans x=1043.7..1233.3, y=684..713.3 in 720p (progress fill bar at y=693..703, x=1140..1225). Profile wave_roi [920,676,300,18] sits ~8px above the bar center."
+      },
+      "coin_roi": {
+        "profile_coin_roi": [
+          1090,
+          12,
+          170,
+          46
+        ],
+        "pc_coin_bank_standalone_720p": [
+          46.67,
+          676.0,
+          141.91,
+          37.33
+        ],
+        "note": "Profile coin_roi [1090,12,170,46] points to top-right (legacy default), whereas Replanted MainHUD places P_CoinBank at bottom-left inside GameplayLegend (approx x=47..189, y=676..713)."
+      }
+    },
+    "lawn_comparison": {
+      "day_5x9": {
+        "profile_row_centers": [
+          232.0,
+          327.0,
+          422.0,
+          517.0,
+          612.0
+        ],
+        "profile_row_bottoms": [
+          279.5,
+          374.5,
+          469.5,
+          564.5,
+          659.5
+        ],
+        "pc_ground_colliders_y_720p": [
+          281.33,
+          381.33,
+          473.67,
+          569.33,
+          666.0
+        ],
+        "profile_col_centers": [
+          332.0,
+          408.0,
+          484.0,
+          560.0,
+          636.0,
+          712.0,
+          788.0,
+          864.0,
+          940.0
+        ],
+        "profile_cell_size": [
+          76.0,
+          95.0
+        ],
+        "pc_grid_offset_world_4k": [
+          975.0,
+          -350.0,
+          0.0
+        ],
+        "inferred_gameplay_camera_x_left_4k": 195,
+        "note": "Day ground colliders (Ground1..5) at y_720p=[281.3, 381.3, 473.7, 569.3, 666.0] match calibrated row bottoms [279.5, 374.5, 469.5, 564.5, 659.5] within 2-7px (lane floor line sits slightly below cell bottom). Calibrated 9-col lawn center 636px (=1908 in 4K) vs Area1_Lawn art center 2103 gives gameplay camera_x_left ≈ 195."
+      },
+      "pool_6x9": {
+        "profile_row_centers": [
+          237,
+          318,
+          399,
+          480,
+          560,
+          640
+        ],
+        "profile_row_bottoms": [
+          279.0,
+          360.0,
+          441.0,
+          522.0,
+          602.0,
+          682.0
+        ],
+        "pc_ground_colliders_y_720p": [
+          291.67,
+          375.67,
+          467.33,
+          538.67,
+          622.33,
+          709.33
+        ],
+        "profile_col_centers": [
+          336,
+          409,
+          482,
+          554,
+          627,
+          700,
+          772,
+          845,
+          918
+        ],
+        "profile_cell_size": [
+          73,
+          84
+        ],
+        "pc_grid_offset_world_4k": [
+          990.0,
+          -365.0,
+          0.0
+        ],
+        "inferred_gameplay_camera_x_left_4k": 200,
+        "note": "Pool ground colliders (Ground1..6) at y_720p=[291.7, 375.7, 467.3, 538.7, 622.3, 709.3] align with calibrated 6-row pool layout (row_centers=[237..640], cell_height=84). Pool water art (x_world=1057.5..3105.5, center=2081.5) vs calibrated center 627*3=1881 gives gameplay camera_x_left ≈ 200."
+      },
+      "roof_5x9_derived": {
+        "flat_right_ground_y_720p": [
+          281.33,
+          362.33,
+          446.67,
+          515.67,
+          597.67
+        ],
+        "sloped_left_ground_y_720p": [
+          349.67,
+          430.67,
+          515.0,
+          584.0,
+          666.0
+        ],
+        "note": "Roof/Boss has 5 lanes split into sloped left half (cols 1-5, lower by ~68.3px in 720p) and flat right half (cols 6-9, Ground1..5 at y_720p=[281.3, 362.3, 446.7, 515.7, 597.7])."
+      }
+    },
+    "key_notes": [
+      "Replanted uses a 4K-height (2160px) CanvasScaler with matchWidthOrHeight=1.0 and a 3840px-wide Center container; 1280x720 PS5 Remote Play captures are an exact 1/3 scale.",
+      "Main Camera is orthographic with orthoSize=1080 (vertical span = 2160 world units, 1 world unit = 1 pixel at 4K).",
+      "All 6 backgrounds (Day, Night, Pool, Fog, Roof, Boss) are multi-layered prefabs compositing sky gradients, parallax mid-ground, lawn/roof sprite, pool water overlays, and foreground props.",
+      "SeedBank slot pitch (69.5px in 720p) and sun label Y (86.3..109.7px) match the live-calibrated PS5 profiles to within ~1-2px.",
+      "PS5 DualSense button prompts are packed in SPR_ControllerPrompt_Playstation5_0..29 (28 active icons + 2 blank slots #25/#27); <sprite=0>=Cross, <sprite=1>=Circle (Shovel), <sprite=2>=Square, <sprite=3>=Triangle, <sprite=19>=L3 (Speed/Pause), <sprite=26>=Options."
+    ]
+  }
+}

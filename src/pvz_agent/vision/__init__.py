@@ -23,6 +23,7 @@ from .hud_parser import (
     WaveInfo,
     Weather,
     fingerprint24,
+    replanted_hud_calibration,
 )
 from .lawn_perception import (
     LawnCalibration,
@@ -31,6 +32,7 @@ from .lawn_perception import (
     Terrain,
     Threat,
     default_lawn_calibration,
+    replanted_lawn_calibration,
 )
 from .screen_classifier import (
     OcrToken,
@@ -67,10 +69,12 @@ __all__ = [
     "WaveInfo",
     "Weather",
     "fingerprint24",
+    "replanted_hud_calibration",
     "LawnCalibration",
     "LawnPerception",
     "PumpkinStatus",
     "Terrain",
     "Threat",
     "default_lawn_calibration",
+    "replanted_lawn_calibration",
 ]

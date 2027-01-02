@@ -74,13 +74,13 @@ def test_proof_marks_complete_and_prevents_replay(tmp_path):
     route = {"unlocked": proof, "wait": 0.1, "steps": [
         {"before": before, "button": "cross"},
         {"before": before, "profile": "level.json", "seconds": 1}]}
-    tasks = {"ask_me_about_mustache_mode": route}
+    tasks = {"life_half_empty": route}
     client, play = _Client(), _Play()
     first = campaign(tmp_path, tasks, 2, True, _Read(frame), client, play)
-    assert first["completed"] == ["ask_me_about_mustache_mode"] and first["stop"] == "no_ready_route"
+    assert first["completed"] == ["life_half_empty"] and first["stop"] == "no_ready_route"
     assert client.pulses == [(["cross"], 35, 45)]
     assert play.calls == [(str(tmp_path / "level.json"), True)]
-    assert "ask_me_about_mustache_mode" in Scheduler().store.load().completed
+    assert "life_half_empty" in Scheduler().store.load().completed
     client, play = _Client(), _Play()
     second = campaign(tmp_path, tasks, 2, True, _Read(frame), client, play)
     assert second["stop"] == "no_ready_route" and second["completed"] == []
@@ -92,7 +92,7 @@ def test_missing_proof_does_not_mark_complete(tmp_path):
     good, missing = _img(tmp_path, before, proof), _img(tmp_path, before)
     route = {"unlocked": proof, "wait": 0.05, "steps": [{"before": before, "button": "cross"}]}
     client, play = _Client(), _Play()
-    result = campaign(tmp_path, {"ask_me_about_mustache_mode": route}, 1, True,
+    result = campaign(tmp_path, {"life_half_empty": route}, 1, True,
                       _Read(good, good, missing), client, play)
     assert result["stop"] == "unconfirmed_trophy" and result["completed"] == []
     assert client.pulses == [(["cross"], 35, 45)]

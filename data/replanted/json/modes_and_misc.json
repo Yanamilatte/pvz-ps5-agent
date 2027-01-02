@@ -1,0 +1,1767 @@
+{
+  "source_bundles": {
+    "reloaded_mode_config": "defaultlocalgroup_assets_assets/data/reloadedmodeconfig_8257097a588d254be7da18dc53e68ce2.bundle",
+    "gamepad_cursor_definitions": "defaultlocalgroup_assets_gamepadcursordefinitions_13c20270b436d785004fad660c1f5641.bundle",
+    "controller_data": "defaultlocalgroup_assets_controllerdata_94ff3cf40b6387fc06ec86bdc530b2e1.bundle",
+    "lawn_mower_definitions": "defaultlocalgroup_assets_assets/data/lawnmowerdefinitions_721083f31d9739b90cf4d0adfd4ead58.bundle",
+    "grid_item_definitions": "defaultlocalgroup_assets_assets/data/griditemdefinitions_d11de01d4fd120894567c4c15c9734f1.bundle",
+    "magnet_item_data": "defaultlocalgroup_assets_assets/data/magnetitemdata_a4b0e49612d9badc8244a083189fd5cb.bundle",
+    "board_tool_definitions": "defaultlocalgroup_assets_boardtooldefinitions_bffbfff90a22dddfdc01e839a93cec29.bundle",
+    "seed_bank_data": "defaultlocalgroup_assets_seedbankdata_70cdc8cf2009b94049ccadfb3e096276.bundle",
+    "award_screen_data": "defaultlocalgroup_assets_awardscreendata_53946e0e05ded90e1c1756f6474c2081.bundle"
+  },
+  "reloaded_mode_config": [
+    {
+      "m_Name": "CloudyDayModeConfig",
+      "NumWavesTillCloudyDay": 3,
+      "NumWavesTillSunnyDay": 2,
+      "WavesVarianceFactor": 1,
+      "CountDownVarianceFactor": 100,
+      "WeatherMessageDelay": 1800,
+      "BaseSunChance": 54,
+      "CostReductionFactor": 0.5,
+      "CoolDownReductionFactor": 0.125,
+      "SunChanceReductionFactor": 1.8,
+      "SunflowerAnimationDelayMin": 2.0,
+      "SunflowerAnimationDelayMax": 3.5
+    }
+  ],
+  "gamepad_cursor_definitions": [
+    {
+      "m_Name": "GamepadCursorDefinition-Player0",
+      "m_playerIndex": 0,
+      "m_cursorSpeed": 10.0,
+      "m_cursorResetTime": 2.0,
+      "m_extraCoinCollectSize": 100,
+      "m_shovelHoldTime": 1.0,
+      "m_butterHoldTime": 1.0,
+      "m_prefab": {
+        "m_AssetGUID": "d780517863866e546b4fe941b60dc9ea"
+      }
+    },
+    {
+      "m_Name": "GamepadCursorDefinition-Player1",
+      "m_playerIndex": 1,
+      "m_cursorSpeed": 10.0,
+      "m_cursorResetTime": 2.0,
+      "m_extraCoinCollectSize": 100,
+      "m_shovelHoldTime": 1.0,
+      "m_butterHoldTime": 1.0,
+      "m_prefab": {
+        "m_AssetGUID": "d780517863866e546b4fe941b60dc9ea"
+      }
+    }
+  ],
+  "controller_data": [
+    {
+      "m_Name": "ControllerData-Generic",
+      "m_order": 0,
+      "m_name": "Generic",
+      "m_deviceType": 32766,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": -2566990407551978557
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "57d9181facd031f43a6e8496a79ef947",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Generic"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "e168cb13e5f9f9d4ebe670d29eef97fd",
+        "m_SubObjectName": "SPR_Controllers_Generic"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "27f638cf93497ea4ebec247605f7a5c1",
+        "m_SubObjectName": "SPR_Controllers_Generic_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "6a719f1058ed1674791239ad95867751",
+        "m_SubObjectName": "SPR_Vs_Side_Generic_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "cf87720f4d7c4664d8e291dc39ba5374",
+        "m_SubObjectName": "SPR_Vs_Side_Generic_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-MKB",
+      "m_order": 0,
+      "m_name": "MKB",
+      "m_deviceType": 1,
+      "m_diagramReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "e168cb13e5f9f9d4ebe670d29eef97fd",
+        "m_SubObjectName": "SPR_Controllers_Generic"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "27f638cf93497ea4ebec247605f7a5c1",
+        "m_SubObjectName": "SPR_Controllers_Generic_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "6a719f1058ed1674791239ad95867751",
+        "m_SubObjectName": "SPR_Vs_Side_Generic_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "cf87720f4d7c4664d8e291dc39ba5374",
+        "m_SubObjectName": "SPR_Vs_Side_Generic_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-None",
+      "m_order": 0,
+      "m_name": "None",
+      "m_deviceType": 0,
+      "m_plantIconReference": {
+        "m_AssetGUID": "b3ebf14d908c9294cbf91156bad6305f"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "ab959da1f639832479365e3bb2ef161c"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-PS5",
+      "m_order": 0,
+      "m_name": "PS5",
+      "m_deviceType": 8192,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": -8994840207018056298
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "f5a8a180ef20e1d42a5372459d1996d6",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_PS5"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "5a9687541a63f314c8176ca14a0f950e",
+        "m_SubObjectName": "SPR_Controllers_PS5"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "33f24728cb206f546a5defcf65be0795",
+        "m_SubObjectName": "SPR_Controllers_PS5_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "6eee9c7d33452f744a44f515eb29ee26",
+        "m_SubObjectName": "SPR_Vs_Side_PS5_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "a10aaea794924c8478fbd6acc0e36664",
+        "m_SubObjectName": "SPR_Vs_Side_PS5_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Playstation",
+      "m_order": 0,
+      "m_name": "PS4",
+      "m_deviceType": 2,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": -7049167289656322187
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "b875eb2d51dc65b42b74fc36747e7a0c",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_PS4"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "37b3118c640b94a40b982d52e005a210",
+        "m_SubObjectName": "SPR_Controllers_PS4"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "349fe6caff975b245a52913fb0a8f75c",
+        "m_SubObjectName": "SPR_Controllers_PS4_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "cf3d0583e3fc35c43ac26adf9036ec2b",
+        "m_SubObjectName": "SPR_Vs_Side_PS4_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "fb06fc7a390a4b542b94d6f120b94b16",
+        "m_SubObjectName": "SPR_Vs_Side_PS4_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch",
+      "m_order": 0,
+      "m_name": "Switch",
+      "m_deviceType": 8,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "baee1b36dd6e49c468d94621e454ff3c",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "b710476879f95634b974ccf7597c61f7",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Full"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "066985cdddefe6c459f4c10ccfcc2b99",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Full_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "ccdd6ca842e536c4d965f54926164af9",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "73328c0fc1927ea46b9cc7e90dc7c38d",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch2",
+      "m_order": 0,
+      "m_name": "Switch2",
+      "m_deviceType": 256,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "7e098a22e334b6f48a67a8e76b373087",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch2"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "c32e97b2e3adea042af0afd94039abdc",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Full"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "adbe58a3a0c3f2e41bafae8976ae5c9b",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Full_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "024089bfbb0a89b47b2f3b7a5ad77dd5",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Red_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "bc9a52726f99ce847b5506abd82ee478",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch2JoyDual",
+      "m_order": 0,
+      "m_name": "Switch2JoyDual",
+      "m_deviceType": 512,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "7e098a22e334b6f48a67a8e76b373087",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch2"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "c32e97b2e3adea042af0afd94039abdc",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Full"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "adbe58a3a0c3f2e41bafae8976ae5c9b",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Full_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "5b799dd1300b85647b3dca48c4d3cca6",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "bc9a52726f99ce847b5506abd82ee478",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch2JoyLeft",
+      "m_order": 0,
+      "m_name": "Switch2JoyLeft",
+      "m_deviceType": 1024,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553640955781803890
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "eea64b3f7b59ea5448ef41d194685be5",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch2_JoyconBlue"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "4b3336890f3b0a049a6323bfe2aae4a1",
+        "m_SubObjectName": "SPR_Controllers_Switch2Blue"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "1d3a607f3c169a24db02628c700976a2",
+        "m_SubObjectName": "SPR_Controllers_Switch2Blue_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "5b799dd1300b85647b3dca48c4d3cca6",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "bc9a52726f99ce847b5506abd82ee478",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch2JoyRight",
+      "m_order": 0,
+      "m_name": "Switch2JoyRight",
+      "m_deviceType": 2048,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553640955781803890
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "ecb5dafc53d375b4ebd51ea4a75bd478",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch2_Joycon"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "fbd7da5f0e3d2a147be7ef65b0e2786e",
+        "m_SubObjectName": "SPR_Controllers_Switch2Red"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "d9da65fbe05722e409f459628ff91a1c",
+        "m_SubObjectName": "SPR_Controllers_Switch2Red_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "024089bfbb0a89b47b2f3b7a5ad77dd5",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Red_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "20290604d0d5e564cb49dbb457d1b6b0",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Red_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Switch2Pro",
+      "m_order": 0,
+      "m_name": "Switch2Pro",
+      "m_deviceType": 4096,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "f647352d4263a2d46ae7fd49fe59f37f",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch2_Pro"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "ffe2f87cd03606a4fabda0f4e3b8e34b",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Pro"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "1907a2e0e70456e458769240d7932e22",
+        "m_SubObjectName": "SPR_Controllers_Switch2_Pro_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "024089bfbb0a89b47b2f3b7a5ad77dd5",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Red_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "bc9a52726f99ce847b5506abd82ee478",
+        "m_SubObjectName": "SPR_Vs_Side_Switch2Blue_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-SwitchJoyDual",
+      "m_order": 0,
+      "m_name": "SwitchJoyDual",
+      "m_deviceType": 16,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "baee1b36dd6e49c468d94621e454ff3c",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "b710476879f95634b974ccf7597c61f7",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Full"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "066985cdddefe6c459f4c10ccfcc2b99",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Full_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "ccdd6ca842e536c4d965f54926164af9",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "73328c0fc1927ea46b9cc7e90dc7c38d",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-SwitchJoyLeft",
+      "m_order": 0,
+      "m_name": "SwitchJoyLeft",
+      "m_deviceType": 32,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553640955781803890
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "09e3cdd1f04a30c4cb4fde378b0b2df0",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch_JoyconBlue"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "78a6c7bd7f9742148910fc2e44aabe08",
+        "m_SubObjectName": "SPR_Controllers_Switch1Blue"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "e81f29691bff9954ea5e86e1cfcc3fbc",
+        "m_SubObjectName": "SPR_Controllers_Switch1Blue_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "8052ae708b942dd4c85a59f3c67b80c0",
+        "m_SubObjectName": "SPR_Vs_Side_Switch1Blue_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "73328c0fc1927ea46b9cc7e90dc7c38d",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-SwitchJoyRight",
+      "m_order": 0,
+      "m_name": "SwitchJoyRight",
+      "m_deviceType": 64,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553640955781803890
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "224c856243282444183c8c77ee390e46",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch_Joycon"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "fe08d098bcfd178439756bef7f7ca657",
+        "m_SubObjectName": "SPR_Controllers_Switch1Red"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "2c2d259595e6a2f4693e1ec60d428dd9",
+        "m_SubObjectName": "SPR_Controllers_Switch1Red_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "ec6fd60f47770ef4f8e7d4d729efe730",
+        "m_SubObjectName": "SPR_Vs_Side_Switch1Red_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "4b4f30281ef6ffd41b66e1579d8d5238",
+        "m_SubObjectName": "SPR_Vs_Side_Switch1Red_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-SwitchPro",
+      "m_order": 0,
+      "m_name": "SwitchPro",
+      "m_deviceType": 128,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": 3553568621210236363
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "e9d2c0c39a04aa7448af1cb0d12a7017",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Switch_Pro"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "83fa4d1f599647d4788ab61ec2338cfb",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Pro"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "cd868539835e113409420ec721b9e67d",
+        "m_SubObjectName": "SPR_Controllers_Switch1_Pro_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "ccdd6ca842e536c4d965f54926164af9",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "73328c0fc1927ea46b9cc7e90dc7c38d",
+        "m_SubObjectName": "SPR_Vs_Side_Switch_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-Xbox",
+      "m_order": 0,
+      "m_name": "Xbox",
+      "m_deviceType": 4,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": -2004665516887609112
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "6b39f01614c3ee741b3e6535275ad38f",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_Xbox"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "c1fafa9fc0ec5484a90d5a56f4e0acc9",
+        "m_SubObjectName": "SPR_Controllers_XboxOne"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "fc0ce9d6770fde34885fad08f3d4885d",
+        "m_SubObjectName": "SPR_Controllers_XboxOne_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "ba8a2006220c87146a41308367ae81a6",
+        "m_SubObjectName": "SPR_Vs_Side_XboxOne_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "251f612b82810274ebf9e12ab226a1ee",
+        "m_SubObjectName": "SPR_Vs_Side_XboxOne_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    },
+    {
+      "m_Name": "ControllerData-XboxSeries",
+      "m_order": 0,
+      "m_name": "XboxSeries",
+      "m_deviceType": 16384,
+      "m_promptsAsset": {
+        "m_FileID": 2,
+        "m_PathID": -3533173961998216255
+      },
+      "m_diagramReference": {
+        "m_AssetGUID": "11cc9e4575cec7a40b3a295b176167c0",
+        "m_SubObjectName": "SPR_ZombieNote_Help_05_ControllerDiagram_XboxSeries"
+      },
+      "m_iconReference": {
+        "m_AssetGUID": "4d240391b702b084d84571c6b1949774",
+        "m_SubObjectName": "SPR_Controllers_XboxS"
+      },
+      "m_iconGlowReference": {
+        "m_AssetGUID": "7944fee2a937b614792715bf388b7bb4",
+        "m_SubObjectName": "SPR_Controllers_XboxS_glow"
+      },
+      "m_plantIconReference": {
+        "m_AssetGUID": "24d920157b2e4de4b89cb6473e08eeb8",
+        "m_SubObjectName": "SPR_Vs_Side_XBoxS_Plant"
+      },
+      "m_zombieIconReference": {
+        "m_AssetGUID": "baf6cfb358aa25b4dbf4ee6ff4b4a04d",
+        "m_SubObjectName": "SPR_Vs_Side_XboxS_Zombie"
+      },
+      "m_vsHelpIconReference": {
+        "m_AssetGUID": "98123da20d3f9e849b589d3c93b1f1ff",
+        "m_SubObjectName": "SPR_ZombieNote_Help_04_Image01_KMB"
+      }
+    }
+  ],
+  "lawn_mower_definitions": [
+    {
+      "m_Name": "LawnMowerDefinition-Lawn",
+      "m_lawnMowerType": 0,
+      "m_prefab": {
+        "m_AssetGUID": "2c4e3fcc93e60e44aaa4bd7b54ab6999"
+      }
+    },
+    {
+      "m_Name": "LawnMowerDefinition-Pool",
+      "m_lawnMowerType": 1,
+      "m_prefab": {
+        "m_AssetGUID": "073e858800ec9554ab1cdf4c7dbae86d"
+      }
+    },
+    {
+      "m_Name": "LawnMowerDefinition-Roof",
+      "m_lawnMowerType": 2,
+      "m_prefab": {
+        "m_AssetGUID": "af51bdaf7de1fb54b868718b5616bd00"
+      }
+    },
+    {
+      "m_Name": "LawnMowerDefinition-SuperMower",
+      "m_lawnMowerType": 3,
+      "m_prefab": {
+        "m_AssetGUID": "2c4e3fcc93e60e44aaa4bd7b54ab6999"
+      }
+    }
+  ],
+  "grid_item_definitions": [
+    {
+      "m_Name": "GridItemDefinition-Gravestone",
+      "m_gridItemType": 1,
+      "m_prefab": {
+        "m_AssetGUID": "446da3110b41c384ebeffa6b3a3e686e"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Crater",
+      "m_gridItemType": 2,
+      "m_prefab": {
+        "m_AssetGUID": "9df7a770b7f2d2b4ca0e0e5143c598e2"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Ladder",
+      "m_gridItemType": 3,
+      "m_prefab": {
+        "m_AssetGUID": "1daa245245b09294d8745e1e6623e836"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-PortalCircle",
+      "m_gridItemType": 4,
+      "m_prefab": {
+        "m_AssetGUID": "b0f3cb4ce4d9e2a4cb7d4b5cc78115d8"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-PortalSquare",
+      "m_gridItemType": 5,
+      "m_prefab": {
+        "m_AssetGUID": "bdcbd01361d4c3744957f7f1ee3a10ff"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Brain",
+      "m_gridItemType": 6,
+      "m_prefab": {
+        "m_AssetGUID": "4d0005affb3de694fa4dfbccb0f58218"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-ScaryPot",
+      "m_gridItemType": 7,
+      "m_prefab": {
+        "m_AssetGUID": "f8dcff91f439a854bb912db263cfcd6c"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Squirrel",
+      "m_gridItemType": 8,
+      "m_prefab": {
+        "m_AssetGUID": "6c76843d62041e741880bb2f185bf3a2"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-ZenTool",
+      "m_gridItemType": 9,
+      "m_prefab": {
+        "m_AssetGUID": "bea3d2e768a85924b8e534480ad78a98"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Stinky",
+      "m_gridItemType": 10,
+      "m_prefab": {
+        "m_AssetGUID": "1bd4f2f8acbefd545a92f2eec64f7d73"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-Rake",
+      "m_gridItemType": 11,
+      "m_prefab": {
+        "m_AssetGUID": "ad22c9475772905438b9bcc859708186"
+      }
+    },
+    {
+      "m_Name": "GridItemDefinition-IZombieBrain",
+      "m_gridItemType": 12,
+      "m_prefab": {
+        "m_AssetGUID": "4d0005affb3de694fa4dfbccb0f58218"
+      }
+    }
+  ],
+  "magnet_item_data": [
+    {
+      "m_Name": "MagnetItemData-Pail1",
+      "m_order": 0,
+      "m_magnetItemType": 1,
+      "m_prefab": {
+        "m_AssetGUID": "6f0c683e216368d4daa9a65855179931"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Pail2",
+      "m_order": 0,
+      "m_magnetItemType": 2,
+      "m_prefab": {
+        "m_AssetGUID": "07f669f67fc85e24c9f5f9faa697c522"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Pail3",
+      "m_order": 0,
+      "m_magnetItemType": 3,
+      "m_prefab": {
+        "m_AssetGUID": "6ae0dacdc5f630b4bbc8995ddb9dc13b"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-FootballHelmet1",
+      "m_order": 0,
+      "m_magnetItemType": 4,
+      "m_prefab": {
+        "m_AssetGUID": "8883796d65ec35147b2e4ad830e51b58"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-FootballHelmet2",
+      "m_order": 0,
+      "m_magnetItemType": 5,
+      "m_prefab": {
+        "m_AssetGUID": "a625a6019a03b8445a2eb6ca0a00fd62"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-FootballHelmet3",
+      "m_order": 0,
+      "m_magnetItemType": 6,
+      "m_prefab": {
+        "m_AssetGUID": "beae4a5c955036149b85f9574bfa782f"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Door1",
+      "m_order": 0,
+      "m_magnetItemType": 7,
+      "m_prefab": {
+        "m_AssetGUID": "4e171a2b0e4902c4c851517f3bd9a070"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Door2",
+      "m_order": 0,
+      "m_magnetItemType": 8,
+      "m_prefab": {
+        "m_AssetGUID": "96b231787f577ce42a48b1e5b020d3e6"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Door3",
+      "m_order": 0,
+      "m_magnetItemType": 9,
+      "m_prefab": {
+        "m_AssetGUID": "bb76c227caf07cc4eba19b91e5c60e7f"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Pogo1",
+      "m_order": 0,
+      "m_magnetItemType": 10,
+      "m_prefab": {
+        "m_AssetGUID": "6386c488676dc444d9fc39801945ffdc"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Pogo2",
+      "m_order": 0,
+      "m_magnetItemType": 11,
+      "m_prefab": {
+        "m_AssetGUID": "5efd5cd7842c18b479f761dd0ef5d701"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Pogo3",
+      "m_order": 0,
+      "m_magnetItemType": 12,
+      "m_prefab": {
+        "m_AssetGUID": "d1c5c56e656058149b3a8f2e5b4c072c"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-JackInTheBox",
+      "m_order": 0,
+      "m_magnetItemType": 13,
+      "m_prefab": {
+        "m_AssetGUID": "ce051c898ac41df40aec0d22b7f1c8ba"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Ladder1",
+      "m_order": 0,
+      "m_magnetItemType": 14,
+      "m_prefab": {
+        "m_AssetGUID": "9cba9b0242e34c942950a2a49efc3383"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Ladder2",
+      "m_order": 0,
+      "m_magnetItemType": 15,
+      "m_prefab": {
+        "m_AssetGUID": "54a2027092394ea408353225302eabd5"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Ladder3",
+      "m_order": 0,
+      "m_magnetItemType": 16,
+      "m_prefab": {
+        "m_AssetGUID": "912e7892328207643bccc13be4ad596f"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-LadderPlaced",
+      "m_order": 0,
+      "m_magnetItemType": 17,
+      "m_prefab": {
+        "m_AssetGUID": "857b759ccf6546d40a30f57affff9e33"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-SilverCoin",
+      "m_order": 0,
+      "m_magnetItemType": 18,
+      "m_prefab": {
+        "m_AssetGUID": "8c83fba585e5ffa4096619a672de921e"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-GoldCoin",
+      "m_order": 0,
+      "m_magnetItemType": 19,
+      "m_prefab": {
+        "m_AssetGUID": "1438e54629303824e8b10b74a0d4d17c"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-Diamond",
+      "m_order": 0,
+      "m_magnetItemType": 20,
+      "m_prefab": {
+        "m_AssetGUID": "cba6c9eb725b10c46a1d483e12845044"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-PickAxe",
+      "m_order": 0,
+      "m_magnetItemType": 21,
+      "m_prefab": {
+        "m_AssetGUID": "e787230080b23444fbb19e4829b89989"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-TrashCan1",
+      "m_order": 0,
+      "m_magnetItemType": 22,
+      "m_prefab": {
+        "m_AssetGUID": "f6d744a34c1b3e643a0ac618a3b0585d"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-TrashCan2",
+      "m_order": 0,
+      "m_magnetItemType": 23,
+      "m_prefab": {
+        "m_AssetGUID": "8e2e38555b9a28d4691a45002ffd3c8b"
+      }
+    },
+    {
+      "m_Name": "MagnetItemData-TrashCan3",
+      "m_order": 0,
+      "m_magnetItemType": 24,
+      "m_prefab": {
+        "m_AssetGUID": "1394b5b18ebf2404e86fec21a827dacf"
+      }
+    }
+  ],
+  "board_tool_definitions": [
+    {
+      "m_Name": "BoardTools-Shovel",
+      "m_order": 5,
+      "m_toolName": "Shovel",
+      "m_toolAction": "$SHOVEL_TOOLTIP",
+      "m_toolType": 5,
+      "m_storeItemType": -1,
+      "m_toolImage": {
+        "m_AssetGUID": "9cd575a6dbf321448af6c5335c7870c7",
+        "m_SubObjectName": "SPR_MainHud_Shovel"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Remove a plant",
+        "zh_hans": "移除植物"
+      }
+    },
+    {
+      "m_Name": "BoardTools-WateringCan",
+      "m_order": 6,
+      "m_toolName": "WateringCan",
+      "m_toolAction": "$WATERING_CAN_TOOLTIP",
+      "m_toolType": 6,
+      "m_storeItemType": -1,
+      "m_toolImage": {
+        "m_AssetGUID": "52ac79efa5ee7bc4d97f191a85b1b847",
+        "m_SubObjectName": "SPR_Zen_Icon_WateringCanGreen"
+      },
+      "m_toolVariantImage": {
+        "m_AssetGUID": "0e9781fb590ab3e439a2dde911dfaef4",
+        "m_SubObjectName": "SPR_Zen_Icon_WateringCanGold"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Water a plant",
+        "zh_hans": "浇水"
+      }
+    },
+    {
+      "m_Name": "BoardTools-Fertilizer",
+      "m_order": 7,
+      "m_toolName": "Fertilizer",
+      "m_toolAction": "$FERTILIZER_TOOLTIP",
+      "m_toolType": 7,
+      "m_storeItemType": 14,
+      "m_toolImage": {
+        "m_AssetGUID": "7140f470945ed85468abea4009f63953",
+        "m_SubObjectName": "SPR_Zen_Icon_Fertilizer"
+      },
+      "m_outOfChargesColor": {
+        "r": 0.376471,
+        "g": 0.376471,
+        "b": 0.376471,
+        "a": 1.0
+      },
+      "m_hasCharges": 1,
+      "tool_action_localized": {
+        "en": "Fertilize a plant",
+        "zh_hans": "施肥"
+      }
+    },
+    {
+      "m_Name": "BoardTools-BugSpray",
+      "m_order": 8,
+      "m_toolName": "BugSpray",
+      "m_toolAction": "$BUG_SPRAY_TOOLTIP",
+      "m_toolType": 8,
+      "m_storeItemType": 15,
+      "m_toolImage": {
+        "m_AssetGUID": "c1a4caa2e0cf15140857e6e059743b66",
+        "m_SubObjectName": "SPR_Zen_Icon_BugSpray"
+      },
+      "m_outOfChargesColor": {
+        "r": 0.501961,
+        "g": 0.501961,
+        "b": 0.501961,
+        "a": 1.0
+      },
+      "m_hasCharges": 1,
+      "tool_action_localized": {
+        "en": "Bug spray",
+        "zh_hans": "杀虫剂"
+      }
+    },
+    {
+      "m_Name": "BoardTools-Phonograph",
+      "m_order": 9,
+      "m_toolName": "Phonograph",
+      "m_toolAction": "$PHONOGRAPH_TOOLTIP",
+      "m_toolType": 9,
+      "m_storeItemType": 16,
+      "m_toolImage": {
+        "m_AssetGUID": "0ec86d5cec208d4488e1dad9743a816b",
+        "m_SubObjectName": "SPR_Zen_Icon_Music"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Play music for a plant",
+        "zh_hans": "为植物播放音乐"
+      }
+    },
+    {
+      "m_Name": "BoardTools-Chocolate",
+      "m_order": 10,
+      "m_toolName": "Chocolate",
+      "m_toolAction": "$CHOCOLATE_TOOLTIP",
+      "m_toolType": 10,
+      "m_storeItemType": 26,
+      "m_toolImage": {
+        "m_AssetGUID": "061920ac66dbe8546987393f79b81fdb",
+        "m_SubObjectName": "SPR_Zen_Icon_Chocolate"
+      },
+      "m_outOfChargesColor": {
+        "r": 0.501961,
+        "g": 0.501961,
+        "b": 0.501961,
+        "a": 1.0
+      },
+      "m_hasCharges": 1,
+      "tool_action_localized": {
+        "en": "Chocolate",
+        "zh_hans": "巧克力"
+      }
+    },
+    {
+      "m_Name": "BoardTools-Glove",
+      "m_order": 11,
+      "m_toolName": "Glove",
+      "m_toolAction": "$GLOVE_TOOLTIP",
+      "m_toolType": 11,
+      "m_storeItemType": 17,
+      "m_toolImage": {
+        "m_AssetGUID": "71c17aa42149bfb47ad73ba4365decad",
+        "m_SubObjectName": "SPR_Zen_Icon_Glove"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Move a plant",
+        "zh_hans": "移动植物"
+      }
+    },
+    {
+      "m_Name": "BoardTools-MoneySign",
+      "m_order": 12,
+      "m_toolName": "MoneySign",
+      "m_toolAction": "$MONEY_SIGN_TOOLTIP",
+      "m_toolType": 12,
+      "m_storeItemType": -1,
+      "m_toolImage": {
+        "m_AssetGUID": "dc6a4e156515ab54ba2a0c59f9bb8f37",
+        "m_SubObjectName": "SPR_Zen_Icon_Sell"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Sell a plant",
+        "zh_hans": "出售植物"
+      }
+    },
+    {
+      "m_Name": "BoardTools-Wheelbarrow",
+      "m_order": 13,
+      "m_toolName": "Wheelbarrow",
+      "m_toolAction": "$WHEELBARROW_TOOLTIP",
+      "m_toolType": 13,
+      "m_storeItemType": 19,
+      "m_toolImage": {
+        "m_AssetGUID": "2e2015a71f872f0458b9b44d35144391",
+        "m_SubObjectName": "SPR_Zen_Icon_Wheelbarrow"
+      },
+      "m_outOfChargesColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "m_hasCharges": 0,
+      "tool_action_localized": {
+        "en": "Holds plant for transporting",
+        "zh_hans": "用于搬运植物"
+      }
+    },
+    {
+      "m_Name": "BoardTools-TreeFood",
+      "m_order": 14,
+      "m_toolName": "TreeFood",
+      "m_toolAction": "$TREE_FERTILIZER_TOOLTIP",
+      "m_toolType": 14,
+      "m_storeItemType": 28,
+      "m_toolImage": {
+        "m_AssetGUID": "fc060dd1b0ba00943843df1307a13729",
+        "m_SubObjectName": "SPR_Zen_Icon_TreeFood"
+      },
+      "m_outOfChargesColor": {
+        "r": 0.501961,
+        "g": 0.501961,
+        "b": 0.501961,
+        "a": 1.0
+      },
+      "m_hasCharges": 1,
+      "tool_action_localized": {
+        "en": "Give tree food",
+        "zh_hans": "施树肥"
+      }
+    }
+  ],
+  "seed_bank_data": [
+    {
+      "m_Name": "SeedBank-TestSeedPacket0",
+      "m_order": 0,
+      "m_entryName": "Test Seed Packet 0",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -3409947545807227629
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Peashooter"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket1",
+      "m_order": 1,
+      "m_entryName": "Test Seed Packet 1",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 768504604395674223
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Chomper"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket2",
+      "m_order": 2,
+      "m_entryName": "Test Seed Packet 2",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 5350198227591220067
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Cactus"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket3",
+      "m_order": 3,
+      "m_entryName": "Test Seed Packet 3",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -3409947545807227629
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Peashooter"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket4",
+      "m_order": 4,
+      "m_entryName": "Test Seed Packet 4",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 3454467429930103670
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-CherryBomb"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket5",
+      "m_order": 5,
+      "m_entryName": "Test Seed Packet 5",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 8729836504281548545
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Spikeweed"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket6",
+      "m_order": 6,
+      "m_entryName": "Test Seed Packet 6",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket7",
+      "m_order": 7,
+      "m_entryName": "Test Seed Packet 7",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -8466181463943911337
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-GatlingPea"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket8",
+      "m_order": 8,
+      "m_entryName": "Test Seed Packet 8",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 7029857032894828807
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-CabbagePult"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket9",
+      "m_order": 9,
+      "m_entryName": "Test Seed Packet 9",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": 6545075198317757983
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-CobCannon"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket10",
+      "m_order": 10,
+      "m_entryName": "Test Seed Packet 10",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1610254996599381802
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Cattail"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket11",
+      "m_order": 11,
+      "m_entryName": "Test Seed Packet 11",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket12",
+      "m_order": 12,
+      "m_entryName": "Test Seed Packet 12",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket13",
+      "m_order": 13,
+      "m_entryName": "Test Seed Packet 13",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket14",
+      "m_order": 14,
+      "m_entryName": "Test Seed Packet 14",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket15",
+      "m_order": 15,
+      "m_entryName": "Test Seed Packet 15",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket16",
+      "m_order": 16,
+      "m_entryName": "Test Seed Packet 16",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket17",
+      "m_order": 17,
+      "m_entryName": "Test Seed Packet 17",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket18",
+      "m_order": 18,
+      "m_entryName": "Test Seed Packet 18",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    },
+    {
+      "m_Name": "SeedBank-TestSeedPacket19",
+      "m_order": 19,
+      "m_entryName": "Test Seed Packet 19",
+      "m_plantDefinition": {
+        "m_FileID": 2,
+        "m_PathID": -1878488523238396057
+      },
+      "m_imitaterType": -1,
+      "m_plantDefinitionName": "PlantDefinition-Blover"
+    }
+  ],
+  "award_screen_data": [
+    {
+      "m_Name": "AwardScreenData-Shovel",
+      "m_id": "4",
+      "m_entryTitle": "GOT_SHOVEL",
+      "m_entryName": "SHOVEL",
+      "m_entryDescription": "SHOVEL_DESCRIPTION",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "bd60209eac4d8e641b6fdfb39f716c31",
+        "m_SubObjectName": "SPR_ShovelHiRes"
+      },
+      "title_localized": {
+        "en": "You got the shovel!",
+        "zh_hans": "你获得了铲子！"
+      },
+      "name_localized": {
+        "en": "Shovel",
+        "zh_hans": "铲子"
+      },
+      "description_localized": {
+        "en": "Lets you dig up a plant\nto make room for\nanother plant",
+        "zh_hans": "让你挖出一株植物以便给其它植物腾出空间"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Note1",
+      "m_id": "9",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_0",
+      "m_entryDescription": "0",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Almanac",
+      "m_id": "14",
+      "m_entryTitle": "FOUND_SUBURBAN_ALMANAC",
+      "m_entryName": "SUBURBAN_ALMANAC",
+      "m_entryDescription": "SUBURBAN_ALMANAC_DESCRIPTION",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "023a387fdbba1394e91c3f1d437c80a5",
+        "m_SubObjectName": "SPR_Almanac"
+      },
+      "title_localized": {
+        "en": "You found a suburban almanac!",
+        "zh_hans": "你发现了郊区图鉴！"
+      },
+      "name_localized": {
+        "en": "Suburban Almanac",
+        "zh_hans": "郊区图鉴"
+      },
+      "description_localized": {
+        "en": "Keeps track of all plants and zombies you encounter",
+        "zh_hans": "记载所有你遇到的植物和僵尸"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Note2",
+      "m_id": "19",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_1",
+      "m_entryDescription": "1",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Keys",
+      "m_id": "24",
+      "m_entryTitle": "FOUND_KEYS",
+      "m_entryName": "KEYS",
+      "m_entryDescription": "KEYS_DESCRIPTION",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "7b16b057b9e4bb1438125bad4ad4b696",
+        "m_SubObjectName": "SPR_CarKeys"
+      },
+      "title_localized": {
+        "en": "You found Crazy Dave's car key!",
+        "zh_hans": "你发现了疯狂戴夫的车钥匙！"
+      },
+      "name_localized": {
+        "en": "Crazy Dave's Car Key",
+        "zh_hans": "疯狂戴夫的车钥匙"
+      },
+      "description_localized": {
+        "en": "Now you can visit\nCrazy Dave's shop!",
+        "zh_hans": "你现在可以访问\n疯狂戴夫的商店了！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Note3",
+      "m_id": "29",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_2",
+      "m_entryDescription": "2",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Taco",
+      "m_id": "34",
+      "m_entryTitle": "FOUND_TACO",
+      "m_entryName": "TACO",
+      "m_entryDescription": "TACO_DESCRIPTION",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "0b92fa00365e8b44f8ae7bb53f7e5941",
+        "m_SubObjectName": "SPR_Taco"
+      },
+      "title_localized": {
+        "en": "You found a taco!",
+        "zh_hans": "你发现了一个玉米卷！"
+      },
+      "name_localized": {
+        "en": "Taco",
+        "zh_hans": "玉米卷"
+      },
+      "description_localized": {
+        "en": "What are you going to do with a taco?",
+        "zh_hans": "这个玉米卷到底能做什么呢？"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-Note4",
+      "m_id": "39",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_3",
+      "m_entryDescription": "3",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-WateringCan",
+      "m_id": "44",
+      "m_entryTitle": "FOUND_WATERING_CAN",
+      "m_entryName": "WATERING_CAN",
+      "m_entryDescription": "WATERING_CAN_DESCRIPTION",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "509709605b60c81498439aaabf1acb71",
+        "m_SubObjectName": "SPR_WateringCan"
+      },
+      "title_localized": {
+        "en": "You found a watering can!",
+        "zh_hans": "你发现了个洒水壶！"
+      },
+      "name_localized": {
+        "en": "Watering Can",
+        "zh_hans": "洒水壶"
+      },
+      "description_localized": {
+        "en": "Now you can play\nZen Garden Mode!",
+        "zh_hans": "现在你可以游玩禅境花园模式了！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-NoteFinal",
+      "m_id": "49",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_4",
+      "m_entryDescription": "4",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-NoteBossEnd",
+      "m_id": "50",
+      "m_entryTitle": "FOUND_NOTE",
+      "m_entryName": "NOTE_5",
+      "m_entryDescription": "5",
+      "title_localized": {
+        "en": "You found a note:",
+        "zh_hans": "你发现了张纸条："
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-ChallengeTrophy",
+      "m_id": "CHALLENGE_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "CHALLENGE_UNLOCKED",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "You've unlocked a new mini-game!",
+        "zh_hans": "你解锁了一个新的迷你游戏！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-CoOpTrophy",
+      "m_id": "COOP_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "GET_MORE_TROPHIES",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "Keep on collecting those trophies!",
+        "zh_hans": "继续收集奖杯吧！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-DiscoverChina",
+      "m_id": "DISCOVER_CHINA",
+      "m_entryTitle": "CRAZY_DAVE_1560",
+      "m_entryName": "",
+      "m_entryDescription": "DISCOVER_CHINA_WIN",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "c3a31cdb98c2ccd459be0719d876f690",
+        "m_SubObjectName": "SPR_ChinaShovel"
+      },
+      "title_localized": {
+        "en": "All right!",
+        "zh_hans": "好的！"
+      },
+      "description_localized": {
+        "en": "You have most triumphantly fended off the zombie attack… again!",
+        "zh_hans": "你再一次成功抵御了僵尸的入侵！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-IZombieTrophy",
+      "m_id": "IZOMBIE_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "UNLOCKED_I_ZOMBIE_LEVEL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "You've unlocked a new\nI, Zombie level!",
+        "zh_hans": "你解锁了一个新的“僵尸公敌”关卡！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-RIPTrophy",
+      "m_id": "RIP_TROPHY",
+      "m_entryTitle": "WIN_MESSAGE1",
+      "m_entryName": "NEW_RIP_RUN_COMPLETE_TITLE",
+      "m_entryDescription": "WIN_MESSAGE2",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "980e1114ba8bd93419396716f33a79ca",
+        "m_SubObjectName": "SPR_RIPTrophy"
+      },
+      "title_localized": {
+        "en": "You have defeated the Boss Zombie!",
+        "zh_hans": "你击败了僵尸之王！"
+      },
+      "name_localized": {
+        "en": "RIP Run Complete!",
+        "zh_hans": "安息模式挑战完成！"
+      },
+      "description_localized": {
+        "en": "Congratulations!  You have most triumphantly fended off the zombie attack!  Your lawn is safe... for now!",
+        "zh_hans": "祝贺！你成功抵御了僵尸的入侵！现在，你的草坪安全了……不过这只是暂时的！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-SilverSunflower",
+      "m_id": "SILVER_TROPHY",
+      "m_entryTitle": "WIN_MESSAGE1",
+      "m_entryName": "SILVER_SUNFLOWER_TROPHY",
+      "m_entryDescription": "WIN_MESSAGE2",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "cc5eefd8e7cf01249bdf81682b9d6001",
+        "m_SubObjectName": "SPR_MainMenu_Button_AchievementTrophy_Silver"
+      },
+      "title_localized": {
+        "en": "You have defeated the Boss Zombie!",
+        "zh_hans": "你击败了僵尸之王！"
+      },
+      "name_localized": {
+        "en": "Silver Sunflower Trophy",
+        "zh_hans": "白银向日葵奖杯"
+      },
+      "description_localized": {
+        "en": "Congratulations!  You have most triumphantly fended off the zombie attack!  Your lawn is safe... for now!",
+        "zh_hans": "祝贺！你成功抵御了僵尸的入侵！现在，你的草坪安全了……不过这只是暂时的！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-SurvivalTrophy",
+      "m_id": "SURVIVAL_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "YOU_UNLOCKED_A_SURVIVAL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "You've unlocked a new survival mode!",
+        "zh_hans": "你解锁了一个新的生存模式关卡！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-UnlockedEndlessSurvivalTrophy",
+      "m_id": "ENDLESS_SURVIVAL_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "YOU_UNLOCKED_ENDLESS_SURVIVAL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "You've unlocked the endless survival mode!",
+        "zh_hans": "你解锁了无尽生存模式！"
+      }
+    },
+    {
+      "m_Name": "AwardScreenData-VasebreakerTrophy",
+      "m_id": "VASEBREAKER_TROPHY",
+      "m_entryTitle": "GOT_TROPHY",
+      "m_entryName": "TROPHY",
+      "m_entryDescription": "UNLOCKED_VASEBREAKER_LEVEL",
+      "m_entryThumbnail": {
+        "m_AssetGUID": "5a34792d0bbe95a45bc0f03b0ee23be8",
+        "m_SubObjectName": "SPR_GoldTrophy"
+      },
+      "title_localized": {
+        "en": "You got a Trophy!",
+        "zh_hans": "你获得了奖杯！"
+      },
+      "name_localized": {
+        "en": "Trophy",
+        "zh_hans": "奖杯"
+      },
+      "description_localized": {
+        "en": "You've unlocked a new\nVasebreaker level!",
+        "zh_hans": "你解锁了一个新的“破罐者”关卡！"
+      }
+    }
+  ]
+}

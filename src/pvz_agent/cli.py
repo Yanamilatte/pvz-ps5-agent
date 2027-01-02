@@ -156,6 +156,61 @@ def _dispatch(args: argparse.Namespace) -> Any:
             max_slots=args.max_slots,
             sun_budget=args.sun_budget,
         ).to_dict()
+    if command == "gamedata":
+        from pvz_agent.gamedata import get_catalog
+
+        cat = get_catalog(args.gamedata_dir)
+        kind = args.gd_kind
+        if kind == "summary":
+            return cat.summary()
+        if kind == "plant":
+            return cat.get_plant(args.query).to_dict() if args.query else [p.to_dict() for p in cat.list_plants(standard_only=True)]
+        if kind == "zombie":
+            return cat.get_zombie(args.query).to_dict() if args.query else [z.to_dict() for z in cat.list_zombies()]
+        if kind == "level":
+            return cat.get_level(args.query).to_dict() if args.query else [lv.to_dict() for lv in cat.list_levels(category=args.category)]
+        if kind == "deck":
+            if not args.query:
+                raise ValueError("gamedata deck requires a level key, e.g. '3-6' or 'cloudy-1'")
+            return cat.analyze_level(
+                args.query,
+                max_slots=args.max_slots,
+                unlocked_max_seed=args.unlocked_max_seed,
+                banned_plants=tuple(args.ban),
+            ).to_dict()
+        if kind == "trophy":
+            return cat.get_achievement(args.query).to_dict() if args.query else [a.to_dict() for a in cat.list_achievements()]
+        if kind == "loc":
+            if not args.query:
+                raise ValueError("gamedata loc requires a search query or localization key")
+            exact = cat.get_loc(args.query)
+            if exact is not None:
+                return {"key": args.query, **exact}
+            return cat.search_loc(args.query, limit=args.limit)
+        if kind == "layout":
+            layouts = cat.ui_layouts()
+            if args.query:
+                areas = layouts.get("areas", {})
+                if args.query in areas:
+                    return areas[args.query]
+                return layouts.get(args.query, {})
+            return layouts.get("profile_comparison_1280x720", layouts)
+        if kind == "route":
+            from pvz_agent.gamedata.routes import build_level_plan, generate_campaign_routes
+
+            if args.query:
+                routes = generate_campaign_routes(args.gamedata_dir)
+                q = args.query.strip().lower()
+                if q in routes["campaigns"]:
+                    return routes["campaigns"][q]
+                return build_level_plan(
+                    args.query,
+                    campaign=args.category or "adventure",
+                    max_slots=args.max_slots if args.max_slots != 8 else None,
+                    catalog=cat,
+                )
+            return generate_campaign_routes(args.gamedata_dir)
+        raise ValueError(f"unknown gamedata query kind: {kind!r}")
     raise ValueError(f"unknown command: {command!r}")
 
 
@@ -390,6 +445,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_cards.add_argument("--max-slots", type=int, default=None)
     p_cards.add_argument("--sun-budget", type=int, default=None)
 
+    p_gd = sub.add_parser(
+        "gamedata",
+        help="query extracted PvZ: Replanted PC game data (plants, zombies, levels, counter-decks, trophies, loc, layouts)",
+    )
+    p_gd.add_argument(
+        "gd_kind",
+        choices=["summary", "plant", "zombie", "level", "deck", "trophy", "loc", "layout", "route"],
+        help="type of extracted game data to query",
+    )
+    p_gd.add_argument("query", nargs="?", default=None, help="id, name, level key (e.g. 3-6, cloudy-1), or search term")
+    p_gd.add_argument("--category", default=None, help="filter levels by category (adventure, cloudy, minigame, limbo, puzzle, survival, coop, versus)")
+    p_gd.add_argument("--max-slots", type=int, default=8, help="seed slot count for deck recommendation (default: 8)")
+    p_gd.add_argument("--unlocked-max-seed", type=int, default=47, help="highest unlocked seedType for deck recommendation (default: 47)")
+    p_gd.add_argument("--ban", action="append", default=[], metavar="PLANT", help="plant id to exclude from deck recommendation")
+    p_gd.add_argument("--limit", type=int, default=20, help="max search results for loc query")
+    p_gd.add_argument("--gamedata-dir", default=None, help="override extracted data/replanted directory")
+
     for target in (
         p_run,
         p_profiles,
@@ -408,6 +480,7 @@ def build_parser() -> argparse.ArgumentParser:
         p_plan,
         p_reset,
         p_cards,
+        p_gd,
     ):
         add_progress_option(target)
 

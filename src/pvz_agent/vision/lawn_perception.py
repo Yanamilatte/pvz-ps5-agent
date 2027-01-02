@@ -183,6 +183,61 @@ def default_lawn_calibration(terrain: Terrain | str) -> LawnCalibration:
     )
 
 
+# 1280x720 Replanted v1.4.1461.0 lawn coordinates verified against PC 4K
+# Ground1..6 colliders (exact 1/3 scale) and live PS5 captures.
+_REPLANTED_DAY_COLS: tuple[float, ...] = (
+    332.0, 408.0, 484.0, 560.0, 636.0, 712.0, 788.0, 864.0, 940.0
+)
+_REPLANTED_DAY_ROWS: tuple[float, ...] = (232.0, 327.0, 422.0, 517.0, 612.0)
+_REPLANTED_POOL_COLS: tuple[float, ...] = (
+    336.0, 409.0, 482.0, 554.0, 627.0, 700.0, 772.0, 845.0, 918.0
+)
+_REPLANTED_POOL_ROWS: tuple[float, ...] = (237.0, 318.0, 399.0, 480.0, 560.0, 640.0)
+# Roof flat right ground y_720p=[281.3, 362.3, 446.7, 515.7, 597.7] minus half cell height (~41px).
+# Sloped left half (cols 1..5) sits lower by +68.3px over 4 col steps -> roof_left_dy = -17.1.
+_REPLANTED_ROOF_ROWS: tuple[float, ...] = (249.0, 330.0, 414.0, 484.0, 566.0)
+
+
+def replanted_lawn_calibration(terrain: Terrain | str) -> LawnCalibration:
+    """Return 1280x720 Replanted calibration derived from PC 4K prefabs + PS5 captures."""
+    terrain_enum = terrain if isinstance(terrain, Terrain) else Terrain(str(terrain).lower())
+    if terrain_enum in (Terrain.POOL, Terrain.FOG):
+        return LawnCalibration(
+            rows=6,
+            cols=9,
+            col_centers=_REPLANTED_POOL_COLS,
+            row_centers=_REPLANTED_POOL_ROWS,
+            cell_width=73.0,
+            cell_height=84.0,
+            water_rows=(3, 4),
+            roof_left_dy=0.0,
+            roof_right_dy=0.0,
+        )
+    if terrain_enum is Terrain.ROOF:
+        return LawnCalibration(
+            rows=5,
+            cols=9,
+            col_centers=_REPLANTED_DAY_COLS,
+            row_centers=_REPLANTED_ROOF_ROWS,
+            cell_width=76.0,
+            cell_height=82.0,
+            roof_break_col=5,
+            roof_base_col=5,
+            roof_left_dy=-17.1,
+            roof_right_dy=0.0,
+        )
+    return LawnCalibration(
+        rows=5,
+        cols=9,
+        col_centers=_REPLANTED_DAY_COLS,
+        row_centers=_REPLANTED_DAY_ROWS,
+        cell_width=76.0,
+        cell_height=95.0,
+        roof_left_dy=0.0,
+        roof_right_dy=0.0,
+    )
+
+
 class LawnPerception:
     """Deterministic lawn perception bound to one terrain and calibration."""
 

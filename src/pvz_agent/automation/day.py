@@ -119,7 +119,8 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         self.seconds = float(seconds)
         self.execute = bool(execute)
         self.turbo = bool(turbo)
-        self.turbo_steps = max(0, min(2, int(turbo_steps)))
+        # Replanted TimeCycler supports 4 steps: 1.0x -> 1.5x -> 2.0x -> 2.5x.
+        self.turbo_steps = max(0, min(3, int(turbo_steps)))
 
         # Sync config slots/deck with CLI deck override if needed.
         cfg = dict(self.config)
@@ -134,7 +135,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
             classifier=self.classifier,
         )
         self.anchor = load_anchor_template(self.profile_path, self.config)
-        self.ref_empty = load_frame_720p(ref_empty_path)
+        self.ref_empty = self._load_ref_empty(ref_empty_path, terrain=cfg.get("terrain", "day"))
 
         self.shm_path = shm_path
         self.host = host
@@ -147,6 +148,24 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         )
 
     # -------------------------------------------------------------- helpers
+    @staticmethod
+    def _load_ref_empty(ref_empty_path: Path | None, *, terrain: str = "day") -> np.ndarray:
+        """Load calibrated empty-lawn reference, falling back to extracted PC 720p terrain background."""
+        if ref_empty_path is not None:
+            resolved = Path(ref_empty_path).expanduser()
+            if resolved.is_file():
+                return load_frame_720p(resolved)
+        from pvz_agent.gamedata import get_visual_templates
+
+        fallback = get_visual_templates().load_background_720p(terrain)
+        if fallback is not None:
+            return fallback
+        if ref_empty_path is not None:
+            return load_frame_720p(ref_empty_path)
+        raise FileNotFoundError(
+            f"empty-lawn reference missing and no extracted background found for terrain={terrain!r}"
+        )
+
     def _cost(self, plant_name: str) -> int:
         if plant_name in PLANT_COSTS:
             return PLANT_COSTS[plant_name]

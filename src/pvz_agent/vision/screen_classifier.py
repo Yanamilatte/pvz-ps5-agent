@@ -84,6 +84,7 @@ SCREEN_KEYWORDS: dict[str, dict[Screen, tuple[str, ...]]] = {
         ),
         Screen.VICTORY: (
             "关卡完成",
+            "冒险模式完成",
             "你赢了",
             "获得新植物",
             "胜利",
@@ -91,14 +92,19 @@ SCREEN_KEYWORDS: dict[str, dict[Screen, tuple[str, ...]]] = {
         ),
         Screen.PAUSE: (
             "继续游戏",
+            "返回游戏",
+            "游戏暂停",
             "重新开始",
+            "重玩本关",
             "返回主菜单",
             "暂停",
             "退出关卡",
         ),
         Screen.SEED_SELECT: (
             "选择你的植物",
+            "选择你的植物吧",
             "选择植物",
+            "躁起来吧",
             "开始战斗",
             "一起摇滚",
             "已选植物",
@@ -136,6 +142,8 @@ SCREEN_KEYWORDS: dict[str, dict[Screen, tuple[str, ...]]] = {
             "一大波僵尸",
             "最后一波",
             "第1波",
+            "乌云正在聚集",
+            "乌云正逐渐消散",
         ),
     },
     "en_US": {
@@ -147,6 +155,7 @@ SCREEN_KEYWORDS: dict[str, dict[Screen, tuple[str, ...]]] = {
         ),
         Screen.VICTORY: (
             "LEVEL COMPLETE",
+            "ADVENTURE COMPLETE",
             "YOU WIN",
             "YOU GOT A NEW PLANT",
             "VICTORY",
@@ -154,6 +163,8 @@ SCREEN_KEYWORDS: dict[str, dict[Screen, tuple[str, ...]]] = {
         ),
         Screen.PAUSE: (
             "RESUME",
+            "BACK TO GAME",
+            "GAME PAUSED",
             "RESTART LEVEL",
             "MAIN MENU",
             "PAUSED",

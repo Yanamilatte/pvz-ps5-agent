@@ -184,7 +184,7 @@ def _call_tool(server, name, arguments=None):
 def test_trophy_catalog_has_all_38_trophies_in_tiers():
     assert len(TROPHIES) == 38
     assert len(TROPHY_ORDER) == 38
-    assert tier_counts() == {"T0": 3, "T1": 8, "T2": 10, "T3": 9, "T4": 5, "T5": 3}
+    assert tier_counts() == {"T0": 2, "T1": 8, "T2": 11, "T3": 9, "T4": 5, "T5": 3}
     assert validate_dag() is True
     order = topological_order()
     assert len(order) == 38
@@ -250,13 +250,14 @@ def test_validate_dag_detects_cycles_and_unknown_dependencies():
 
 def test_next_available_respects_dependencies():
     initial = {t.id for t in next_available()}
-    assert {"ask_me_about_mustache_mode", "spudow", "home_lawn_security", "i_win"} <= initial
+    assert {"life_half_empty", "life_half_full", "spudow", "home_lawn_security", "i_win"} <= initial
+    assert "ask_me_about_mustache_mode" not in initial
     assert "second_life" not in initial
     assert "life_well_lived" not in initial
     assert "the_complete_zombie" not in initial
 
     after_adventure = {t.id for t in next_available(["home_lawn_security"])}
-    assert {"second_life", "cryptozombologist", "final_rest", "immortal", "morticulturalist"} <= after_adventure
+    assert {"ask_me_about_mustache_mode", "second_life", "cryptozombologist", "final_rest", "immortal", "morticulturalist"} <= after_adventure
     assert "life_well_lived" not in after_adventure
 
     after_final = {t.id for t in next_available(["home_lawn_security", "final_rest"])}
@@ -350,7 +351,6 @@ def test_scheduler_lists_trophies_and_recommends(tmp_path):
     scheduler = Scheduler(store)
     assert len(scheduler.list_trophies()) == 38
     assert [t["id"] for t in scheduler.list_trophies(tier="T0")] == [
-        "ask_me_about_mustache_mode",
         "life_half_empty",
         "life_half_full",
     ]
@@ -1576,7 +1576,6 @@ def test_cli_planner_and_cards_commands(tmp_path, capsys):
     assert cli.main(["--progress", str(progress), "trophies", "--tier", "T0"]) == 0
     t0 = json.loads(capsys.readouterr().out)
     assert [t["id"] for t in t0] == [
-        "ask_me_about_mustache_mode",
         "life_half_empty",
         "life_half_full",
     ]
@@ -1715,7 +1714,7 @@ def test_mcp_planner_tools_use_progress_env_and_constraints(monkeypatch, tmp_pat
     assert "spudow" in status["completed"]
 
     t0 = _call_tool(mcp_server.mcp, "list_trophies", {"tier": "T0"})
-    assert len(t0) == 3
+    assert len(t0) == 2
     completed = _call_tool(mcp_server.mcp, "list_trophies", {"status": "completed"})
     assert [t["id"] for t in completed] == ["spudow"]
 

@@ -173,6 +173,71 @@ def list_card_presets() -> dict:
     }
 
 
+def gamedata_summary() -> dict:
+    """Return summary of extracted PvZ: Replanted PC data, Cloudy Day & PS5 gamepad configs."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().summary()
+
+
+def lookup_plant(plant: str) -> dict:
+    """Look up extracted Replanted plant stats, Cloudy Day cost, cooldowns, and 6x8 chooser cell."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().get_plant(plant).to_dict()
+
+
+def lookup_zombie(zombie: str) -> dict:
+    """Look up extracted Replanted zombie stats, first level/wave, weight, and threat tags."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().get_zombie(zombie).to_dict()
+
+
+def lookup_level(level: str) -> dict:
+    """Look up extracted Replanted level metadata (terrain, waves, initial sun, exact zombie pool)."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().get_level(level).to_dict()
+
+
+def recommend_level_deck(
+    level: str,
+    max_slots: int = 8,
+    unlocked_max_seed: int = 47,
+    banned_plants: list[str] | None = None,
+) -> dict:
+    """Analyze a Replanted level's exact zombie pool and return counter-deck + Seed Chooser coords."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().analyze_level(
+        level,
+        max_slots=max_slots,
+        unlocked_max_seed=unlocked_max_seed,
+        banned_plants=tuple(banned_plants or ()),
+    ).to_dict()
+
+
+def lookup_trophy_data(trophy: str) -> dict:
+    """Look up extracted Sony PS5 trophy id, EN/ZH text, and IL2CPP-verified trigger notes."""
+    from pvz_agent.gamedata import get_catalog
+
+    return get_catalog().get_achievement(trophy).to_dict()
+
+
+def get_campaign_route(campaign: str = "adventure_w2_w5") -> dict:
+    """Return pre-computed World 2-5, Cloudy Day (1-12), or R.I.P. (1-1..5-10) route plan."""
+    from pvz_agent.gamedata import generate_campaign_routes
+
+    routes = generate_campaign_routes()
+    key = campaign.strip().lower()
+    if key == "all":
+        return routes
+    if key not in routes["campaigns"]:
+        raise ValueError(f"unknown campaign {campaign!r}; expected one of {sorted(routes['campaigns'])} or 'all'")
+    return {"campaign": key, "count": len(routes["campaigns"][key]), "levels": routes["campaigns"][key]}
+
+
 def create_server() -> Any:
     """Create the FastMCP/MCPServer instance with all tools registered."""
     server_class = _load_server_class()
@@ -192,6 +257,13 @@ def create_server() -> Any:
         card_strategy,
         generate_card_strategy,
         list_card_presets,
+        gamedata_summary,
+        lookup_plant,
+        lookup_zombie,
+        lookup_level,
+        recommend_level_deck,
+        lookup_trophy_data,
+        get_campaign_route,
     ):
         server.tool()(tool)
     return server

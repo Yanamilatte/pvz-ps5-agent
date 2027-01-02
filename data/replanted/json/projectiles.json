@@ -1,0 +1,140 @@
+{
+  "source_bundle": "defaultlocalgroup_assets_projectiledefinitions_9c90a00c49c07702c9e4959b033bf60d.bundle",
+  "count": 16,
+  "projectiles": [
+    {
+      "m_Name": "ProjectileDefinition-Pea",
+      "m_projectileType": 0,
+      "m_prefab": {
+        "m_AssetGUID": "1bea97c5c9b6dd34ba10fcc6fb3bb6be"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Snowpea",
+      "m_projectileType": 1,
+      "m_prefab": {
+        "m_AssetGUID": "44636037f5fa05745902c84e036a62f5"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Cabbage",
+      "m_projectileType": 2,
+      "m_prefab": {
+        "m_AssetGUID": "ae59f15020e610a4b90fcca603ec3956"
+      },
+      "m_damage": 40
+    },
+    {
+      "m_Name": "ProjectileDefinition-Melon",
+      "m_projectileType": 3,
+      "m_prefab": {
+        "m_AssetGUID": "e3f5f18c62d7d2c4486fe6843e0e1cce"
+      },
+      "m_damage": 80
+    },
+    {
+      "m_Name": "ProjectileDefinition-Puff",
+      "m_projectileType": 4,
+      "m_prefab": {
+        "m_AssetGUID": "e440ad96d6e9442469a2fc16998bf6be"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Wintermelon",
+      "m_projectileType": 5,
+      "m_prefab": {
+        "m_AssetGUID": "8416c0c69163e9e4dae19abbee73caf8"
+      },
+      "m_damage": 80
+    },
+    {
+      "m_Name": "ProjectileDefinition-Fireball",
+      "m_projectileType": 6,
+      "m_prefab": {
+        "m_AssetGUID": "17e2859c5cf3e7c4f898da929c99f63a"
+      },
+      "m_damage": 40
+    },
+    {
+      "m_Name": "ProjectileDefinition-Star",
+      "m_projectileType": 7,
+      "m_prefab": {
+        "m_AssetGUID": "5f96edeb3fc462844a19532104bae5fb"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Spike",
+      "m_projectileType": 8,
+      "m_prefab": {
+        "m_AssetGUID": "dc860eff5bb6832419c5d0558f7530cd"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Basketball",
+      "m_projectileType": 9,
+      "m_prefab": {
+        "m_AssetGUID": "1d0bb18ea663d6348bd48de636c649b1"
+      },
+      "m_damage": 75
+    },
+    {
+      "m_Name": "ProjectileDefinition-Kernel",
+      "m_projectileType": 10,
+      "m_prefab": {
+        "m_AssetGUID": "cc28dd04f143d624695b9ef061165e53"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-Cobbig",
+      "m_projectileType": 11,
+      "m_prefab": {
+        "m_AssetGUID": "3c9e8086e88cee7438fb0e7b3d68b3ad"
+      },
+      "m_damage": 300
+    },
+    {
+      "m_Name": "ProjectileDefinition-Butter",
+      "m_projectileType": 12,
+      "m_prefab": {
+        "m_AssetGUID": "6f81bb99bbebbb44485dd1adb5722cea"
+      },
+      "m_damage": 40
+    },
+    {
+      "m_Name": "ProjectileDefinition-ZombiePea",
+      "m_projectileType": 13,
+      "m_prefab": {
+        "m_AssetGUID": "294c87317834f704bae655a9cf39a1ec"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-PeashooterPea",
+      "m_projectileType": 14,
+      "m_prefab": {
+        "m_AssetGUID": "1bea97c5c9b6dd34ba10fcc6fb3bb6be"
+      },
+      "m_preorderPrefab": {
+        "m_AssetGUID": "2c4a55f9355d63a4ea3949b4f7e9e701"
+      },
+      "m_damage": 20
+    },
+    {
+      "m_Name": "ProjectileDefinition-PeashooterFireball",
+      "m_projectileType": 15,
+      "m_prefab": {
+        "m_AssetGUID": "17e2859c5cf3e7c4f898da929c99f63a"
+      },
+      "m_preorderPrefab": {
+        "m_AssetGUID": "2a8da868b6ac8c3449c396f695c1fdcf"
+      },
+      "m_damage": 40
+    }
+  ]
+}

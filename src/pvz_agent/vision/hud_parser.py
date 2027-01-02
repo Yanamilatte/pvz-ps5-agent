@@ -88,6 +88,26 @@ class HudCalibration:
         return Rect(x, self.slot_origin[1], self.slot_size[0], self.slot_size[1])
 
 
+def replanted_hud_calibration(slot_count: int = 10) -> HudCalibration:
+    """Return 1280x720 HUD geometry derived from Replanted v1.4.1461.0 4K UI prefabs.
+
+    Key differences from legacy defaults:
+    - ``sun_roi`` tightened to the cream number plate (22, 86, 58, 24).
+    - ``coin_roi`` placed at bottom-left P_CoinBank (47, 676, 142, 37).
+    - ``slot_origin``=(114, 21), ``slot_size``=(62, 86), ``slot_gap``=7 (pitch 69px).
+    - ``wave_roi`` aligned to FlagMeter (1044, 684, 190, 29).
+    """
+    return HudCalibration(
+        sun_roi=Rect(22, 86, 58, 24),
+        coin_roi=Rect(47, 676, 142, 37),
+        slot_origin=(114, 21),
+        slot_size=(62, 86),
+        slot_gap=7,
+        slot_count=int(slot_count),
+        wave_roi=Rect(1044, 684, 190, 29),
+    )
+
+
 def _normalise_vector(values: np.ndarray) -> np.ndarray:
     flat = values.astype(np.float32).ravel()
     flat = flat - float(flat.mean())

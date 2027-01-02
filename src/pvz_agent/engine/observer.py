@@ -28,6 +28,20 @@ class Observer:
         self.deck = config.get("deck", [])
         self.belt = {name: fingerprint24(Patches._image(root / filename))
                      for name, filename in config.get("conveyor", {}).items()}
+        if not self.belt and config.get("conveyor_plants"):
+            from ..gamedata import get_visual_templates
+
+            self.belt = get_visual_templates().plant_fingerprints(config["conveyor_plants"])
+        self._classify_zombies = bool(config.get("classify_zombies", False))
+        self._zombie_candidates = tuple(config.get("level_zombies") or ())
+        self._zombie_min_score = float(config.get("zombie_match_threshold", 0.55))
+        self._visual_templates = None
+        if self._classify_zombies:
+            from ..gamedata import get_visual_templates
+
+            vt = get_visual_templates()
+            if vt.available:
+                self._visual_templates = vt
         self.slots = hud.slot_count
         self.hud = HudParser(lang=config.get("lang", "zh_CN"), calibration=hud)
         self.patches = Patches(root, config, self.centers)
@@ -95,8 +109,37 @@ class Observer:
             return Action("sweep", cell, target=(round((x - cx) * factor), round((y - cy) * factor)))
         return None
 
+    def _classify_threat_kind(self, bgr: np.ndarray, row: int, col: int) -> str:
+        if self._visual_templates is None:
+            return "zombie"
+        cx, cy = self.centers[(row, col)]
+        half_w = int(round(self.lawn.calibration.cell_width * 0.5))
+        half_h = int(round(self.lawn.calibration.cell_height * 0.65))
+        x0 = max(0, cx - half_w)
+        x1 = min(bgr.shape[1], cx + half_w)
+        y0 = max(0, cy - half_h)
+        y1 = min(bgr.shape[0], cy + half_h)
+        if x1 <= x0 or y1 <= y0:
+            return "zombie"
+        matches = self._visual_templates.match_zombie_crop(
+            bgr[y0:y1, x0:x1],
+            candidates=self._zombie_candidates or None,
+            top_k=1,
+        )
+        if matches and matches[0][1] >= self._zombie_min_score:
+            return matches[0][0]
+        return "zombie"
+
     def decide(self, bgr):
-        threats = tuple(Threat(t.row, t.col, hp=t.score) for t in self.lawn.zombies(bgr))
+        threats = tuple(
+            Threat(
+                t.row,
+                t.col,
+                kind=self._classify_threat_kind(bgr, t.row, t.col),
+                hp=t.score,
+            )
+            for t in self.lawn.zombies(bgr)
+        )
         cards = tuple(self._cards(bgr))
         if self.arcade:
             slots = {c.name: c.slot for c in cards if c.ready}

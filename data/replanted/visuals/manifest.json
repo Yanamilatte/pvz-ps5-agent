@@ -1,0 +1,5564 @@
+{
+  "game_version": "v1.4.1461.0",
+  "bundles_dir": "third_party/pc_replanted/Plants.vs.Zombies.Replanted_v1.4.1461.0/Replanted_Data/StreamingAssets/aa/StandaloneWindows64",
+  "target_resolution": [
+    1280,
+    720
+  ],
+  "scale_4k_to_720p": 0.333333,
+  "total_images": 253,
+  "total_image_bytes": 11083163,
+  "categories": {
+    "characters": {
+      "count": 97,
+      "total_bytes": 1783735
+    },
+    "gameplay": {
+      "count": 122,
+      "total_bytes": 2323237
+    },
+    "ps5_prompts": {
+      "count": 28,
+      "total_bytes": 229305
+    },
+    "backgrounds": {
+      "count": 6,
+      "total_bytes": 6746886
+    }
+  },
+  "ps5_prompts_skipped_empty_slots": [
+    {
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_25",
+      "index": 25,
+      "reason": "empty_transparent_slot"
+    },
+    {
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_27",
+      "index": 27,
+      "reason": "empty_transparent_slot"
+    }
+  ],
+  "assets": [
+    {
+      "path": "characters/blover.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Blover",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        243,
+        235
+      ],
+      "trimmed_size": [
+        243,
+        235
+      ],
+      "saved_size": [
+        128,
+        124
+      ],
+      "scale_factor": 0.5267,
+      "file_bytes": 16255
+    },
+    {
+      "path": "characters/cabbagepult.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Cabbagepult",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        240,
+        203
+      ],
+      "trimmed_size": [
+        240,
+        203
+      ],
+      "saved_size": [
+        128,
+        108
+      ],
+      "scale_factor": 0.5333,
+      "file_bytes": 18889
+    },
+    {
+      "path": "characters/cactus.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Cactus",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        240,
+        216
+      ],
+      "trimmed_size": [
+        240,
+        216
+      ],
+      "saved_size": [
+        128,
+        115
+      ],
+      "scale_factor": 0.5333,
+      "file_bytes": 20578
+    },
+    {
+      "path": "characters/cattail.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Cattail",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        228,
+        209
+      ],
+      "trimmed_size": [
+        228,
+        209
+      ],
+      "saved_size": [
+        128,
+        117
+      ],
+      "scale_factor": 0.5614,
+      "file_bytes": 24228
+    },
+    {
+      "path": "characters/cherrybomb.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Cherrybomb",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        218,
+        174
+      ],
+      "trimmed_size": [
+        218,
+        174
+      ],
+      "saved_size": [
+        128,
+        102
+      ],
+      "scale_factor": 0.5872,
+      "file_bytes": 16807
+    },
+    {
+      "path": "characters/chomper.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Chomper",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        226,
+        265
+      ],
+      "trimmed_size": [
+        226,
+        265
+      ],
+      "saved_size": [
+        109,
+        128
+      ],
+      "scale_factor": 0.483,
+      "file_bytes": 25141
+    },
+    {
+      "path": "characters/cob_cannon.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_CobCannon",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        473,
+        279
+      ],
+      "trimmed_size": [
+        473,
+        279
+      ],
+      "saved_size": [
+        128,
+        76
+      ],
+      "scale_factor": 0.2706,
+      "file_bytes": 16547
+    },
+    {
+      "path": "characters/coffee_bean.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_CoffeeBean",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        124,
+        171
+      ],
+      "trimmed_size": [
+        124,
+        171
+      ],
+      "saved_size": [
+        93,
+        128
+      ],
+      "scale_factor": 0.7485,
+      "file_bytes": 17014
+    },
+    {
+      "path": "characters/doom_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_DoomShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        234,
+        220
+      ],
+      "trimmed_size": [
+        234,
+        220
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.547,
+      "file_bytes": 17403
+    },
+    {
+      "path": "characters/explode_onut.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_ExplodeONut",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        168,
+        201
+      ],
+      "trimmed_size": [
+        168,
+        201
+      ],
+      "saved_size": [
+        107,
+        128
+      ],
+      "scale_factor": 0.6368,
+      "file_bytes": 14851
+    },
+    {
+      "path": "characters/flower_pot.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_FlowerPot",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        185,
+        202
+      ],
+      "trimmed_size": [
+        185,
+        202
+      ],
+      "saved_size": [
+        117,
+        128
+      ],
+      "scale_factor": 0.6337,
+      "file_bytes": 21496
+    },
+    {
+      "path": "characters/flower_pot_chinese.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_FlowerPot_Chinese",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        185,
+        200
+      ],
+      "trimmed_size": [
+        185,
+        200
+      ],
+      "saved_size": [
+        118,
+        128
+      ],
+      "scale_factor": 0.64,
+      "file_bytes": 27406
+    },
+    {
+      "path": "characters/fume_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_FumeShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        225,
+        229
+      ],
+      "trimmed_size": [
+        225,
+        229
+      ],
+      "saved_size": [
+        126,
+        128
+      ],
+      "scale_factor": 0.559,
+      "file_bytes": 21598
+    },
+    {
+      "path": "characters/garlic.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Garlic",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        170,
+        159
+      ],
+      "trimmed_size": [
+        170,
+        159
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.7529,
+      "file_bytes": 20472
+    },
+    {
+      "path": "characters/gatling_pea.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_GatlingPea",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        208,
+        205
+      ],
+      "trimmed_size": [
+        208,
+        205
+      ],
+      "saved_size": [
+        128,
+        126
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 24213
+    },
+    {
+      "path": "characters/gloom_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_GloomShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        236,
+        212
+      ],
+      "trimmed_size": [
+        236,
+        212
+      ],
+      "saved_size": [
+        128,
+        115
+      ],
+      "scale_factor": 0.5424,
+      "file_bytes": 24949
+    },
+    {
+      "path": "characters/gold_magnet.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_GoldMagnet",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        172,
+        212
+      ],
+      "trimmed_size": [
+        172,
+        212
+      ],
+      "saved_size": [
+        104,
+        128
+      ],
+      "scale_factor": 0.6038,
+      "file_bytes": 19850
+    },
+    {
+      "path": "characters/gravebuster.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Gravebuster",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        287,
+        218
+      ],
+      "trimmed_size": [
+        287,
+        217
+      ],
+      "saved_size": [
+        128,
+        97
+      ],
+      "scale_factor": 0.446,
+      "file_bytes": 13128
+    },
+    {
+      "path": "characters/hypno_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_HypnoShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        157,
+        215
+      ],
+      "trimmed_size": [
+        157,
+        215
+      ],
+      "saved_size": [
+        93,
+        128
+      ],
+      "scale_factor": 0.5953,
+      "file_bytes": 17311
+    },
+    {
+      "path": "characters/ice_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_IceShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        231,
+        212
+      ],
+      "trimmed_size": [
+        231,
+        212
+      ],
+      "saved_size": [
+        128,
+        117
+      ],
+      "scale_factor": 0.5541,
+      "file_bytes": 23905
+    },
+    {
+      "path": "characters/imitater.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Imitater",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        146,
+        204
+      ],
+      "trimmed_size": [
+        146,
+        204
+      ],
+      "saved_size": [
+        92,
+        128
+      ],
+      "scale_factor": 0.6275,
+      "file_bytes": 16820
+    },
+    {
+      "path": "characters/jalapeno.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Jalapeno",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        131,
+        220
+      ],
+      "trimmed_size": [
+        131,
+        220
+      ],
+      "saved_size": [
+        76,
+        128
+      ],
+      "scale_factor": 0.5818,
+      "file_bytes": 12432
+    },
+    {
+      "path": "characters/kernelpult.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Kernelpult",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        281,
+        212
+      ],
+      "trimmed_size": [
+        279,
+        209
+      ],
+      "saved_size": [
+        128,
+        96
+      ],
+      "scale_factor": 0.4588,
+      "file_bytes": 15838
+    },
+    {
+      "path": "characters/leftpeater.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Leftpeater",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        182,
+        170
+      ],
+      "trimmed_size": [
+        182,
+        170
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.7033,
+      "file_bytes": 21077
+    },
+    {
+      "path": "characters/lily_pad.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_LilyPad",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        222,
+        161
+      ],
+      "trimmed_size": [
+        222,
+        161
+      ],
+      "saved_size": [
+        128,
+        93
+      ],
+      "scale_factor": 0.5766,
+      "file_bytes": 16952
+    },
+    {
+      "path": "characters/magnet_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_MagnetShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        153,
+        205
+      ],
+      "trimmed_size": [
+        150,
+        204
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6275,
+      "file_bytes": 16682
+    },
+    {
+      "path": "characters/marigold.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        147,
+        200
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.64,
+      "file_bytes": 17693
+    },
+    {
+      "path": "characters/marigold_blue.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Blue",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 17016
+    },
+    {
+      "path": "characters/marigold_cyan.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Cyan",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 18491
+    },
+    {
+      "path": "characters/marigold_lavender.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Lavender",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 18435
+    },
+    {
+      "path": "characters/marigold_light_green.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_LightGreen",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 18262
+    },
+    {
+      "path": "characters/marigold_magenta.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Magenta",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 17817
+    },
+    {
+      "path": "characters/marigold_orange.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Orange",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 17036
+    },
+    {
+      "path": "characters/marigold_pink.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Pink",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 18255
+    },
+    {
+      "path": "characters/marigold_purple.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Purple",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 18053
+    },
+    {
+      "path": "characters/marigold_red.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Red",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 16850
+    },
+    {
+      "path": "characters/marigold_yellow.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Marigold_Yellow",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        147,
+        200
+      ],
+      "trimmed_size": [
+        146,
+        199
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.6432,
+      "file_bytes": 17850
+    },
+    {
+      "path": "characters/melonpult.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Melonpult",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        300,
+        251
+      ],
+      "trimmed_size": [
+        300,
+        251
+      ],
+      "saved_size": [
+        128,
+        107
+      ],
+      "scale_factor": 0.4267,
+      "file_bytes": 17459
+    },
+    {
+      "path": "characters/pea_shooter.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_PeaShooter",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        169,
+        168
+      ],
+      "trimmed_size": [
+        169,
+        168
+      ],
+      "saved_size": [
+        128,
+        127
+      ],
+      "scale_factor": 0.7574,
+      "file_bytes": 20531
+    },
+    {
+      "path": "characters/plantern.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Plantern",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        230,
+        250
+      ],
+      "trimmed_size": [
+        230,
+        250
+      ],
+      "saved_size": [
+        118,
+        128
+      ],
+      "scale_factor": 0.512,
+      "file_bytes": 18230
+    },
+    {
+      "path": "characters/potato_mine.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_PotatoMine",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        261,
+        189
+      ],
+      "trimmed_size": [
+        261,
+        189
+      ],
+      "saved_size": [
+        128,
+        93
+      ],
+      "scale_factor": 0.4904,
+      "file_bytes": 15251
+    },
+    {
+      "path": "characters/preview_blover.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Preview_Blover",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        243,
+        235
+      ],
+      "trimmed_size": [
+        243,
+        235
+      ],
+      "saved_size": [
+        128,
+        124
+      ],
+      "scale_factor": 0.5267,
+      "file_bytes": 16255
+    },
+    {
+      "path": "characters/puff_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_PuffShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        100,
+        99
+      ],
+      "trimmed_size": [
+        100,
+        99
+      ],
+      "saved_size": [
+        100,
+        99
+      ],
+      "scale_factor": 1.0,
+      "file_bytes": 13736
+    },
+    {
+      "path": "characters/pumpkin.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Pumpkin",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        261,
+        174
+      ],
+      "trimmed_size": [
+        261,
+        174
+      ],
+      "saved_size": [
+        128,
+        85
+      ],
+      "scale_factor": 0.4904,
+      "file_bytes": 20829
+    },
+    {
+      "path": "characters/repeater.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Repeater",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        182,
+        170
+      ],
+      "trimmed_size": [
+        182,
+        170
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.7033,
+      "file_bytes": 20880
+    },
+    {
+      "path": "characters/scaredy_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_ScaredyShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        136,
+        189
+      ],
+      "trimmed_size": [
+        136,
+        189
+      ],
+      "saved_size": [
+        92,
+        128
+      ],
+      "scale_factor": 0.6772,
+      "file_bytes": 14538
+    },
+    {
+      "path": "characters/sea_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SeaShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        130,
+        137
+      ],
+      "trimmed_size": [
+        130,
+        137
+      ],
+      "saved_size": [
+        121,
+        128
+      ],
+      "scale_factor": 0.9343,
+      "file_bytes": 19572
+    },
+    {
+      "path": "characters/snow_pea.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SnowPea",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        178,
+        184
+      ],
+      "trimmed_size": [
+        178,
+        184
+      ],
+      "saved_size": [
+        124,
+        128
+      ],
+      "scale_factor": 0.6957,
+      "file_bytes": 21859
+    },
+    {
+      "path": "characters/spike_rock.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SpikeRock",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        231,
+        123
+      ],
+      "trimmed_size": [
+        230,
+        123
+      ],
+      "saved_size": [
+        128,
+        68
+      ],
+      "scale_factor": 0.5565,
+      "file_bytes": 16462
+    },
+    {
+      "path": "characters/spikeweed.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Spikeweed",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        240,
+        90
+      ],
+      "trimmed_size": [
+        240,
+        90
+      ],
+      "saved_size": [
+        128,
+        48
+      ],
+      "scale_factor": 0.5333,
+      "file_bytes": 10901
+    },
+    {
+      "path": "characters/split_pea.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SplitPea",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        233,
+        179
+      ],
+      "trimmed_size": [
+        232,
+        177
+      ],
+      "saved_size": [
+        128,
+        98
+      ],
+      "scale_factor": 0.5517,
+      "file_bytes": 16486
+    },
+    {
+      "path": "characters/squash.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Squash",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        194,
+        230
+      ],
+      "trimmed_size": [
+        193,
+        227
+      ],
+      "saved_size": [
+        109,
+        128
+      ],
+      "scale_factor": 0.5639,
+      "file_bytes": 24139
+    },
+    {
+      "path": "characters/star_fruit.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_StarFruit",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        206,
+        187
+      ],
+      "trimmed_size": [
+        206,
+        187
+      ],
+      "saved_size": [
+        128,
+        116
+      ],
+      "scale_factor": 0.6214,
+      "file_bytes": 16927
+    },
+    {
+      "path": "characters/sun.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Sun",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        100,
+        107
+      ],
+      "trimmed_size": [
+        96,
+        103
+      ],
+      "saved_size": [
+        96,
+        103
+      ],
+      "scale_factor": 1.0,
+      "file_bytes": 13701
+    },
+    {
+      "path": "characters/sun_flower.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SunFlower",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        172,
+        177
+      ],
+      "trimmed_size": [
+        172,
+        177
+      ],
+      "saved_size": [
+        124,
+        128
+      ],
+      "scale_factor": 0.7232,
+      "file_bytes": 25199
+    },
+    {
+      "path": "characters/sun_shroom.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_SunShroom",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        95,
+        102
+      ],
+      "trimmed_size": [
+        95,
+        102
+      ],
+      "saved_size": [
+        95,
+        102
+      ],
+      "scale_factor": 1.0,
+      "file_bytes": 12016
+    },
+    {
+      "path": "characters/tallnut.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Tallnut",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        225,
+        339
+      ],
+      "trimmed_size": [
+        225,
+        339
+      ],
+      "saved_size": [
+        85,
+        128
+      ],
+      "scale_factor": 0.3776,
+      "file_bytes": 15979
+    },
+    {
+      "path": "characters/tanglekelp.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Tanglekelp",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        243,
+        180
+      ],
+      "trimmed_size": [
+        243,
+        180
+      ],
+      "saved_size": [
+        128,
+        95
+      ],
+      "scale_factor": 0.5267,
+      "file_bytes": 20474
+    },
+    {
+      "path": "characters/three_peater.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_ThreePeater",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        189,
+        215
+      ],
+      "trimmed_size": [
+        189,
+        215
+      ],
+      "saved_size": [
+        113,
+        128
+      ],
+      "scale_factor": 0.5953,
+      "file_bytes": 20870
+    },
+    {
+      "path": "characters/torchwood.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Torchwood",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        206,
+        281
+      ],
+      "trimmed_size": [
+        206,
+        281
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.4555,
+      "file_bytes": 13004
+    },
+    {
+      "path": "characters/trash_can.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_TrashCan",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        424,
+        599
+      ],
+      "trimmed_size": [
+        424,
+        599
+      ],
+      "saved_size": [
+        91,
+        128
+      ],
+      "scale_factor": 0.2137,
+      "file_bytes": 20272
+    },
+    {
+      "path": "characters/twin_sunflower.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_TwinSunflower",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        243,
+        227
+      ],
+      "trimmed_size": [
+        242,
+        227
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.5289,
+      "file_bytes": 23522
+    },
+    {
+      "path": "characters/umbrellaleaf.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Umbrellaleaf",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        218,
+        187
+      ],
+      "trimmed_size": [
+        218,
+        187
+      ],
+      "saved_size": [
+        128,
+        110
+      ],
+      "scale_factor": 0.5872,
+      "file_bytes": 20391
+    },
+    {
+      "path": "characters/vs_tombstone.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_VsTombstone",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        260,
+        256
+      ],
+      "trimmed_size": [
+        260,
+        255
+      ],
+      "saved_size": [
+        128,
+        126
+      ],
+      "scale_factor": 0.4923,
+      "file_bytes": 25554
+    },
+    {
+      "path": "characters/wallnut.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Wallnut",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        168,
+        201
+      ],
+      "trimmed_size": [
+        168,
+        201
+      ],
+      "saved_size": [
+        107,
+        128
+      ],
+      "scale_factor": 0.6368,
+      "file_bytes": 21925
+    },
+    {
+      "path": "characters/winter_melon.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_WinterMelon",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        296,
+        252
+      ],
+      "trimmed_size": [
+        296,
+        248
+      ],
+      "saved_size": [
+        128,
+        107
+      ],
+      "scale_factor": 0.4324,
+      "file_bytes": 18504
+    },
+    {
+      "path": "characters/zen_garden_sprout.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_ZenGarden_Sprout",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        46,
+        72
+      ],
+      "trimmed_size": [
+        43,
+        69
+      ],
+      "saved_size": [
+        43,
+        69
+      ],
+      "scale_factor": 1.0,
+      "file_bytes": 3353
+    },
+    {
+      "path": "characters/zen_garden_sprout_flower.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_ZenGarden_SproutFlower",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        62,
+        101
+      ],
+      "trimmed_size": [
+        58,
+        99
+      ],
+      "saved_size": [
+        58,
+        99
+      ],
+      "scale_factor": 1.0,
+      "file_bytes": 6632
+    },
+    {
+      "path": "characters/zengarden_flower_pot.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Zengarden_FlowerPot",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        184,
+        184
+      ],
+      "trimmed_size": [
+        184,
+        184
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.6957,
+      "file_bytes": 25179
+    },
+    {
+      "path": "characters/zengarden_flower_pot_water.png",
+      "category": "characters",
+      "subcategory": "plant_or_item",
+      "sprite_name": "SPR_Preview_Zengarden_FlowerPot_Water",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        258,
+        230
+      ],
+      "trimmed_size": [
+        254,
+        226
+      ],
+      "saved_size": [
+        128,
+        114
+      ],
+      "scale_factor": 0.5039,
+      "file_bytes": 23144
+    },
+    {
+      "path": "characters/zombie_cone.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Cone",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        206,
+        400
+      ],
+      "trimmed_size": [
+        206,
+        400
+      ],
+      "saved_size": [
+        66,
+        128
+      ],
+      "scale_factor": 0.32,
+      "file_bytes": 12924
+    },
+    {
+      "path": "characters/zombie_door.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Door",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        232,
+        350
+      ],
+      "trimmed_size": [
+        232,
+        350
+      ],
+      "saved_size": [
+        85,
+        128
+      ],
+      "scale_factor": 0.3657,
+      "file_bytes": 23477
+    },
+    {
+      "path": "characters/zombie_ducky_tube.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_DuckyTube",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        221,
+        338
+      ],
+      "trimmed_size": [
+        221,
+        338
+      ],
+      "saved_size": [
+        84,
+        128
+      ],
+      "scale_factor": 0.3787,
+      "file_bytes": 18327
+    },
+    {
+      "path": "characters/zombie_flag.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Flag",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        509,
+        728
+      ],
+      "trimmed_size": [
+        509,
+        728
+      ],
+      "saved_size": [
+        89,
+        128
+      ],
+      "scale_factor": 0.1758,
+      "file_bytes": 16081
+    },
+    {
+      "path": "characters/zombie_normal.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Normal",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        206,
+        338
+      ],
+      "trimmed_size": [
+        206,
+        338
+      ],
+      "saved_size": [
+        78,
+        128
+      ],
+      "scale_factor": 0.3787,
+      "file_bytes": 15259
+    },
+    {
+      "path": "characters/zombie_pail.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Pail",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        220,
+        378
+      ],
+      "trimmed_size": [
+        220,
+        378
+      ],
+      "saved_size": [
+        74,
+        128
+      ],
+      "scale_factor": 0.3386,
+      "file_bytes": 14439
+    },
+    {
+      "path": "characters/zombie_target.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_Target",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        259,
+        370
+      ],
+      "trimmed_size": [
+        259,
+        370
+      ],
+      "saved_size": [
+        90,
+        128
+      ],
+      "scale_factor": 0.3459,
+      "file_bytes": 19686
+    },
+    {
+      "path": "characters/zombie_backup.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_backup",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        263,
+        478
+      ],
+      "trimmed_size": [
+        263,
+        478
+      ],
+      "saved_size": [
+        70,
+        128
+      ],
+      "scale_factor": 0.2678,
+      "file_bytes": 14918
+    },
+    {
+      "path": "characters/zombie_balloon.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_balloon",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        221,
+        359
+      ],
+      "trimmed_size": [
+        221,
+        359
+      ],
+      "saved_size": [
+        79,
+        128
+      ],
+      "scale_factor": 0.3565,
+      "file_bytes": 17143
+    },
+    {
+      "path": "characters/zombie_bobsled.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_bobsled",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        204,
+        353
+      ],
+      "trimmed_size": [
+        204,
+        353
+      ],
+      "saved_size": [
+        74,
+        128
+      ],
+      "scale_factor": 0.3626,
+      "file_bytes": 13604
+    },
+    {
+      "path": "characters/zombie_bungi.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_bungi",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        396,
+        285
+      ],
+      "trimmed_size": [
+        396,
+        285
+      ],
+      "saved_size": [
+        128,
+        92
+      ],
+      "scale_factor": 0.3232,
+      "file_bytes": 18019
+    },
+    {
+      "path": "characters/zombie_catapult.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_catapult",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        512,
+        407
+      ],
+      "trimmed_size": [
+        508,
+        407
+      ],
+      "saved_size": [
+        128,
+        103
+      ],
+      "scale_factor": 0.252,
+      "file_bytes": 24360
+    },
+    {
+      "path": "characters/zombie_dancer.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_dancer",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        228,
+        406
+      ],
+      "trimmed_size": [
+        228,
+        406
+      ],
+      "saved_size": [
+        72,
+        128
+      ],
+      "scale_factor": 0.3153,
+      "file_bytes": 15088
+    },
+    {
+      "path": "characters/zombie_digger.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_digger",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        265,
+        367
+      ],
+      "trimmed_size": [
+        265,
+        367
+      ],
+      "saved_size": [
+        92,
+        128
+      ],
+      "scale_factor": 0.3488,
+      "file_bytes": 19997
+    },
+    {
+      "path": "characters/zombie_disco.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_disco",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        302,
+        483
+      ],
+      "trimmed_size": [
+        300,
+        483
+      ],
+      "saved_size": [
+        80,
+        128
+      ],
+      "scale_factor": 0.265,
+      "file_bytes": 16678
+    },
+    {
+      "path": "characters/zombie_dolphinrider.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_dolphinrider",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        279,
+        316
+      ],
+      "trimmed_size": [
+        278,
+        316
+      ],
+      "saved_size": [
+        113,
+        128
+      ],
+      "scale_factor": 0.4051,
+      "file_bytes": 19705
+    },
+    {
+      "path": "characters/zombie_football.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_football",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        348,
+        392
+      ],
+      "trimmed_size": [
+        348,
+        392
+      ],
+      "saved_size": [
+        114,
+        128
+      ],
+      "scale_factor": 0.3265,
+      "file_bytes": 21734
+    },
+    {
+      "path": "characters/zombie_gargantuar.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_gargantuar",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        499,
+        580
+      ],
+      "trimmed_size": [
+        495,
+        580
+      ],
+      "saved_size": [
+        109,
+        128
+      ],
+      "scale_factor": 0.2207,
+      "file_bytes": 23544
+    },
+    {
+      "path": "characters/zombie_imp.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_imp",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        144,
+        229
+      ],
+      "trimmed_size": [
+        140,
+        227
+      ],
+      "saved_size": [
+        79,
+        128
+      ],
+      "scale_factor": 0.5639,
+      "file_bytes": 15830
+    },
+    {
+      "path": "characters/zombie_jackbox.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_jackbox",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        295,
+        373
+      ],
+      "trimmed_size": [
+        295,
+        373
+      ],
+      "saved_size": [
+        101,
+        128
+      ],
+      "scale_factor": 0.3432,
+      "file_bytes": 21164
+    },
+    {
+      "path": "characters/zombie_ladder.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_ladder",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        274,
+        358
+      ],
+      "trimmed_size": [
+        270,
+        358
+      ],
+      "saved_size": [
+        97,
+        128
+      ],
+      "scale_factor": 0.3575,
+      "file_bytes": 23314
+    },
+    {
+      "path": "characters/zombie_paper.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_paper",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        256,
+        343
+      ],
+      "trimmed_size": [
+        256,
+        343
+      ],
+      "saved_size": [
+        96,
+        128
+      ],
+      "scale_factor": 0.3732,
+      "file_bytes": 21639
+    },
+    {
+      "path": "characters/zombie_pogo.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_pogo",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        196,
+        384
+      ],
+      "trimmed_size": [
+        196,
+        384
+      ],
+      "saved_size": [
+        65,
+        128
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 14227
+    },
+    {
+      "path": "characters/zombie_polevaulter.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_polevaulter",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        525,
+        366
+      ],
+      "trimmed_size": [
+        525,
+        366
+      ],
+      "saved_size": [
+        128,
+        89
+      ],
+      "scale_factor": 0.2438,
+      "file_bytes": 10048
+    },
+    {
+      "path": "characters/zombie_snorkle.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_snorkle",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        203,
+        397
+      ],
+      "trimmed_size": [
+        203,
+        397
+      ],
+      "saved_size": [
+        65,
+        128
+      ],
+      "scale_factor": 0.3224,
+      "file_bytes": 13689
+    },
+    {
+      "path": "characters/zombie_yeti.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_yeti",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        271,
+        436
+      ],
+      "trimmed_size": [
+        271,
+        436
+      ],
+      "saved_size": [
+        80,
+        128
+      ],
+      "scale_factor": 0.2936,
+      "file_bytes": 21257
+    },
+    {
+      "path": "characters/zombie_zamboni.png",
+      "category": "characters",
+      "subcategory": "zombie",
+      "sprite_name": "SPR_Preview_Zombie_zamboni",
+      "source_bundle": "defaultlocalgroup_assets_assets/art/characters/previews_f999564bc5382eb85495ec50c887a03d.bundle",
+      "orig_size": [
+        487,
+        475
+      ],
+      "trimmed_size": [
+        487,
+        475
+      ],
+      "saved_size": [
+        128,
+        125
+      ],
+      "scale_factor": 0.2628,
+      "file_bytes": 26210
+    },
+    {
+      "path": "gameplay/award_pickup_glow.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "AwardPickupGlow",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        176,
+        176
+      ],
+      "trimmed_size": [
+        176,
+        176
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.7273,
+      "scale_mode": "icon_128",
+      "file_bytes": 13786
+    },
+    {
+      "path": "gameplay/coin_black_gold_edges.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "coin_black_gold_edges",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        172,
+        235
+      ],
+      "trimmed_size": [
+        170,
+        231
+      ],
+      "saved_size": [
+        94,
+        128
+      ],
+      "scale_factor": 0.5541,
+      "scale_mode": "icon_128",
+      "file_bytes": 7670
+    },
+    {
+      "path": "gameplay/coin_black_silver_edges.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "coin_black_silver_edges",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        118,
+        157
+      ],
+      "trimmed_size": [
+        114,
+        153
+      ],
+      "saved_size": [
+        95,
+        128
+      ],
+      "scale_factor": 0.8366,
+      "scale_mode": "icon_128",
+      "file_bytes": 4578
+    },
+    {
+      "path": "gameplay/coin_glow.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "CoinGlow",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        333,
+        333
+      ],
+      "trimmed_size": [
+        329,
+        331
+      ],
+      "saved_size": [
+        127,
+        128
+      ],
+      "scale_factor": 0.3867,
+      "scale_mode": "icon_128",
+      "file_bytes": 15453
+    },
+    {
+      "path": "gameplay/coin_gold_dollar.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "coin_gold_dollar",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        192,
+        192
+      ],
+      "trimmed_size": [
+        192,
+        192
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.6667,
+      "scale_mode": "icon_128",
+      "file_bytes": 28257
+    },
+    {
+      "path": "gameplay/coin_shading.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "coin_shading",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        114,
+        159
+      ],
+      "trimmed_size": [
+        110,
+        155
+      ],
+      "saved_size": [
+        91,
+        128
+      ],
+      "scale_factor": 0.8258,
+      "scale_mode": "icon_128",
+      "file_bytes": 2379
+    },
+    {
+      "path": "gameplay/coin_silver_dollar.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "coin_silver_dollar",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        150,
+        150
+      ],
+      "trimmed_size": [
+        148,
+        148
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.8649,
+      "scale_mode": "icon_128",
+      "file_bytes": 24566
+    },
+    {
+      "path": "gameplay/crater_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        200,
+        136
+      ],
+      "trimmed_size": [
+        199,
+        135
+      ],
+      "saved_size": [
+        128,
+        87
+      ],
+      "scale_factor": 0.6432,
+      "scale_mode": "icon_128",
+      "file_bytes": 18971
+    },
+    {
+      "path": "gameplay/crater_1.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        200,
+        136
+      ],
+      "trimmed_size": [
+        199,
+        134
+      ],
+      "saved_size": [
+        128,
+        86
+      ],
+      "scale_factor": 0.6432,
+      "scale_mode": "icon_128",
+      "file_bytes": 17650
+    },
+    {
+      "path": "gameplay/crater_fading_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_fading_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        179,
+        122
+      ],
+      "trimmed_size": [
+        177,
+        122
+      ],
+      "saved_size": [
+        128,
+        88
+      ],
+      "scale_factor": 0.7232,
+      "scale_mode": "icon_128",
+      "file_bytes": 16441
+    },
+    {
+      "path": "gameplay/crater_roof_center_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_roof_center_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        152,
+        158
+      ],
+      "trimmed_size": [
+        151,
+        156
+      ],
+      "saved_size": [
+        124,
+        128
+      ],
+      "scale_factor": 0.8205,
+      "scale_mode": "icon_128",
+      "file_bytes": 21426
+    },
+    {
+      "path": "gameplay/crater_water_day_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_water_day_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        180,
+        112
+      ],
+      "trimmed_size": [
+        179,
+        112
+      ],
+      "saved_size": [
+        128,
+        80
+      ],
+      "scale_factor": 0.7151,
+      "scale_mode": "icon_128",
+      "file_bytes": 14903
+    },
+    {
+      "path": "gameplay/crater_water_night_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "crater_water_night_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        180,
+        112
+      ],
+      "trimmed_size": [
+        180,
+        112
+      ],
+      "saved_size": [
+        128,
+        80
+      ],
+      "scale_factor": 0.7111,
+      "scale_mode": "icon_128",
+      "file_bytes": 13548
+    },
+    {
+      "path": "gameplay/cursor_cob_cannon_target.png",
+      "category": "gameplay",
+      "subcategory": "cursors",
+      "sprite_name": "CobCannon_target",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        309,
+        280
+      ],
+      "trimmed_size": [
+        307,
+        280
+      ],
+      "saved_size": [
+        128,
+        117
+      ],
+      "scale_factor": 0.4169,
+      "scale_mode": "icon_128",
+      "file_bytes": 15466
+    },
+    {
+      "path": "gameplay/down_arrow.png",
+      "category": "gameplay",
+      "subcategory": "indicators",
+      "sprite_name": "DownArrow",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        32,
+        26
+      ],
+      "trimmed_size": [
+        32,
+        26
+      ],
+      "saved_size": [
+        32,
+        26
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 776
+    },
+    {
+      "path": "gameplay/gamepad_cursor.png",
+      "category": "gameplay",
+      "subcategory": "cursors",
+      "sprite_name": "Gamepad_Cursor",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        174,
+        139
+      ],
+      "trimmed_size": [
+        174,
+        139
+      ],
+      "saved_size": [
+        128,
+        102
+      ],
+      "scale_factor": 0.7356,
+      "scale_mode": "icon_128",
+      "file_bytes": 12526
+    },
+    {
+      "path": "gameplay/gamepad_cursor_indicator.png",
+      "category": "gameplay",
+      "subcategory": "cursors",
+      "sprite_name": "Gamepad_Cursor_Indicator",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        70,
+        43
+      ],
+      "trimmed_size": [
+        70,
+        43
+      ],
+      "saved_size": [
+        70,
+        43
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 1025
+    },
+    {
+      "path": "gameplay/gamepad_cursor_indicator_shadow.png",
+      "category": "gameplay",
+      "subcategory": "cursors",
+      "sprite_name": "Gamepad_Cursor_Indicator_shadow",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        99,
+        63
+      ],
+      "trimmed_size": [
+        99,
+        63
+      ],
+      "saved_size": [
+        99,
+        63
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 6371
+    },
+    {
+      "path": "gameplay/hammer_1.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "hammer_1",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        186,
+        235
+      ],
+      "trimmed_size": [
+        182,
+        234
+      ],
+      "saved_size": [
+        100,
+        128
+      ],
+      "scale_factor": 0.547,
+      "scale_mode": "icon_128",
+      "file_bytes": 14005
+    },
+    {
+      "path": "gameplay/hammer_2.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Hammer_2",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        209,
+        75
+      ],
+      "trimmed_size": [
+        206,
+        71
+      ],
+      "saved_size": [
+        128,
+        44
+      ],
+      "scale_factor": 0.6214,
+      "scale_mode": "icon_128",
+      "file_bytes": 6585
+    },
+    {
+      "path": "gameplay/hammer_3.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Hammer_3",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        30,
+        50
+      ],
+      "trimmed_size": [
+        27,
+        43
+      ],
+      "saved_size": [
+        27,
+        43
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 832
+    },
+    {
+      "path": "gameplay/moneybag.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "moneybag",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        512,
+        458
+      ],
+      "trimmed_size": [
+        511,
+        458
+      ],
+      "saved_size": [
+        128,
+        115
+      ],
+      "scale_factor": 0.2505,
+      "scale_mode": "icon_128",
+      "file_bytes": 20311
+    },
+    {
+      "path": "gameplay/moneybag_hi_res.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "moneybag_hi_res",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        182,
+        171
+      ],
+      "trimmed_size": [
+        182,
+        171
+      ],
+      "saved_size": [
+        128,
+        120
+      ],
+      "scale_factor": 0.7033,
+      "scale_mode": "icon_128",
+      "file_bytes": 22300
+    },
+    {
+      "path": "gameplay/shovel.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Shovel",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        63,
+        67
+      ],
+      "trimmed_size": [
+        59,
+        63
+      ],
+      "saved_size": [
+        59,
+        63
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 3984
+    },
+    {
+      "path": "gameplay/shovel_timer.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Shovel_timer",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        134,
+        134
+      ],
+      "trimmed_size": [
+        134,
+        134
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.9552,
+      "scale_mode": "icon_128",
+      "file_bytes": 21879
+    },
+    {
+      "path": "gameplay/shovel_timer_fill.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Shovel_timer_fill",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        100,
+        100
+      ],
+      "trimmed_size": [
+        100,
+        100
+      ],
+      "saved_size": [
+        100,
+        100
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 8643
+    },
+    {
+      "path": "gameplay/shovel_timer_icon.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "Shovel_timer_icon",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        90,
+        90
+      ],
+      "trimmed_size": [
+        89,
+        90
+      ],
+      "saved_size": [
+        89,
+        90
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 7941
+    },
+    {
+      "path": "gameplay/spr_almanac.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_Almanac",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        500,
+        528
+      ],
+      "trimmed_size": [
+        498,
+        525
+      ],
+      "saved_size": [
+        121,
+        128
+      ],
+      "scale_factor": 0.2438,
+      "scale_mode": "icon_128",
+      "file_bytes": 24924
+    },
+    {
+      "path": "gameplay/spr_award_panel_inset.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_AwardPanel_Inset",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        1167,
+        1556
+      ],
+      "trimmed_size": [
+        1167,
+        1556
+      ],
+      "saved_size": [
+        384,
+        512
+      ],
+      "scale_factor": 0.329,
+      "scale_mode": "720p_native",
+      "file_bytes": 154895
+    },
+    {
+      "path": "gameplay/spr_award_screen_header.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_AwardScreen_Header",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        1320,
+        216
+      ],
+      "trimmed_size": [
+        1320,
+        216
+      ],
+      "saved_size": [
+        440,
+        72
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 9278
+    },
+    {
+      "path": "gameplay/spr_back_button.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BackButton",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        296,
+        315
+      ],
+      "trimmed_size": [
+        292,
+        312
+      ],
+      "saved_size": [
+        97,
+        104
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 18364
+    },
+    {
+      "path": "gameplay/spr_basic_button02_background.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton02_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        564,
+        148
+      ],
+      "trimmed_size": [
+        562,
+        146
+      ],
+      "saved_size": [
+        187,
+        49
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 878
+    },
+    {
+      "path": "gameplay/spr_basic_button02_background_over.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton02_Background_Over",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        565,
+        148
+      ],
+      "trimmed_size": [
+        565,
+        148
+      ],
+      "saved_size": [
+        188,
+        49
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 4850
+    },
+    {
+      "path": "gameplay/spr_basic_button03_back_background.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton03Back_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        587,
+        91
+      ],
+      "trimmed_size": [
+        586,
+        91
+      ],
+      "saved_size": [
+        195,
+        30
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 3997
+    },
+    {
+      "path": "gameplay/spr_basic_button03_background.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton03_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        399,
+        94
+      ],
+      "trimmed_size": [
+        396,
+        92
+      ],
+      "saved_size": [
+        132,
+        31
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 3138
+    },
+    {
+      "path": "gameplay/spr_basic_button03_background_over.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton03_Background_Over",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        400,
+        92
+      ],
+      "trimmed_size": [
+        397,
+        90
+      ],
+      "saved_size": [
+        132,
+        30
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 2488
+    },
+    {
+      "path": "gameplay/spr_basic_button03_close_background.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButton03Close_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        317,
+        91
+      ],
+      "trimmed_size": [
+        317,
+        90
+      ],
+      "saved_size": [
+        106,
+        30
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 3357
+    },
+    {
+      "path": "gameplay/spr_basic_button_background.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButtonBackground",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        418,
+        168
+      ],
+      "trimmed_size": [
+        416,
+        166
+      ],
+      "saved_size": [
+        139,
+        55
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 7738
+    },
+    {
+      "path": "gameplay/spr_basic_button_background_over.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_BasicButtonBackground_Over",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        418,
+        168
+      ],
+      "trimmed_size": [
+        416,
+        166
+      ],
+      "saved_size": [
+        139,
+        55
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 8484
+    },
+    {
+      "path": "gameplay/spr_brain.png",
+      "category": "gameplay",
+      "subcategory": "collectibles",
+      "sprite_name": "SPR_Brain",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        180,
+        170
+      ],
+      "trimmed_size": [
+        180,
+        166
+      ],
+      "saved_size": [
+        128,
+        118
+      ],
+      "scale_factor": 0.7111,
+      "scale_mode": "icon_128",
+      "file_bytes": 25556
+    },
+    {
+      "path": "gameplay/spr_car_keys.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_CarKeys",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        500,
+        484
+      ],
+      "trimmed_size": [
+        496,
+        480
+      ],
+      "saved_size": [
+        128,
+        124
+      ],
+      "scale_factor": 0.2581,
+      "scale_mode": "icon_128",
+      "file_bytes": 20689
+    },
+    {
+      "path": "gameplay/spr_checkbox.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Checkbox",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        165,
+        151
+      ],
+      "trimmed_size": [
+        165,
+        151
+      ],
+      "saved_size": [
+        55,
+        50
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 3866
+    },
+    {
+      "path": "gameplay/spr_checkbox_full.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Checkbox_Full",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        96,
+        102
+      ],
+      "trimmed_size": [
+        92,
+        98
+      ],
+      "saved_size": [
+        31,
+        33
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 2459
+    },
+    {
+      "path": "gameplay/spr_checkbox_over.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Checkbox_Over",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        165,
+        151
+      ],
+      "trimmed_size": [
+        165,
+        151
+      ],
+      "saved_size": [
+        55,
+        50
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 4886
+    },
+    {
+      "path": "gameplay/spr_chocolate.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_Chocolate",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        429,
+        497
+      ],
+      "trimmed_size": [
+        425,
+        494
+      ],
+      "saved_size": [
+        110,
+        128
+      ],
+      "scale_factor": 0.2591,
+      "scale_mode": "icon_128",
+      "file_bytes": 21288
+    },
+    {
+      "path": "gameplay/spr_dialog_bottom.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Dialog_Bottom",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        1158,
+        411
+      ],
+      "trimmed_size": [
+        1158,
+        409
+      ],
+      "saved_size": [
+        386,
+        136
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 23587
+    },
+    {
+      "path": "gameplay/spr_dialog_header.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Dialog_Header",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        675,
+        234
+      ],
+      "trimmed_size": [
+        675,
+        234
+      ],
+      "saved_size": [
+        225,
+        78
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 18846
+    },
+    {
+      "path": "gameplay/spr_dialog_top.png",
+      "category": "gameplay",
+      "subcategory": "dialogs_buttons",
+      "sprite_name": "SPR_Dialog_TOP",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        1158,
+        546
+      ],
+      "trimmed_size": [
+        1158,
+        544
+      ],
+      "saved_size": [
+        386,
+        181
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 24179
+    },
+    {
+      "path": "gameplay/spr_gold_trophy.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_GoldTrophy",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        706,
+        572
+      ],
+      "trimmed_size": [
+        706,
+        572
+      ],
+      "saved_size": [
+        128,
+        104
+      ],
+      "scale_factor": 0.1813,
+      "scale_mode": "icon_128",
+      "file_bytes": 20521
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_01.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_01",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        50,
+        69
+      ],
+      "trimmed_size": [
+        46,
+        65
+      ],
+      "saved_size": [
+        15,
+        22
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 957
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_02.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_02",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        66,
+        69
+      ],
+      "trimmed_size": [
+        64,
+        65
+      ],
+      "saved_size": [
+        21,
+        22
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1313
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_03.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_03",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        76,
+        69
+      ],
+      "trimmed_size": [
+        76,
+        65
+      ],
+      "saved_size": [
+        25,
+        22
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1522
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_max.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_Max",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        69,
+        64
+      ],
+      "trimmed_size": [
+        68,
+        61
+      ],
+      "saved_size": [
+        23,
+        20
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1593
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_pause.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_Pause",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        44,
+        63
+      ],
+      "trimmed_size": [
+        44,
+        63
+      ],
+      "saved_size": [
+        15,
+        21
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 959
+    },
+    {
+      "path": "gameplay/spr_main_hud_acceleration_play.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Acceleration_Play",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        44,
+        63
+      ],
+      "trimmed_size": [
+        43,
+        63
+      ],
+      "saved_size": [
+        14,
+        21
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 906
+    },
+    {
+      "path": "gameplay/spr_main_hud_coinbank_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Coinbank_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        461,
+        112
+      ],
+      "trimmed_size": [
+        461,
+        112
+      ],
+      "saved_size": [
+        154,
+        37
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 7044
+    },
+    {
+      "path": "gameplay/spr_main_hud_conveyor_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Conveyor_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        1858,
+        310
+      ],
+      "trimmed_size": [
+        1858,
+        310
+      ],
+      "saved_size": [
+        512,
+        85
+      ],
+      "scale_factor": 0.2756,
+      "scale_mode": "720p_native",
+      "file_bytes": 12492
+    },
+    {
+      "path": "gameplay/spr_main_hud_conveyor_belt_tile.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Conveyor_BeltTile",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        66,
+        58
+      ],
+      "trimmed_size": [
+        66,
+        58
+      ],
+      "saved_size": [
+        22,
+        19
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 608
+    },
+    {
+      "path": "gameplay/spr_main_hud_flag_meter_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_FlagMeter_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        137,
+        88
+      ],
+      "trimmed_size": [
+        135,
+        88
+      ],
+      "saved_size": [
+        45,
+        29
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1766
+    },
+    {
+      "path": "gameplay/spr_main_hud_flag_meter_fill.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_FlagMeter_Fill",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        70,
+        29
+      ],
+      "trimmed_size": [
+        70,
+        29
+      ],
+      "saved_size": [
+        23,
+        10
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 488
+    },
+    {
+      "path": "gameplay/spr_main_hud_flag_meter_flag.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_FlagMeter_Flag",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        77,
+        80
+      ],
+      "trimmed_size": [
+        74,
+        80
+      ],
+      "saved_size": [
+        25,
+        27
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1383
+    },
+    {
+      "path": "gameplay/spr_main_hud_flag_meter_label_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_FlagMeter_LabelBackground",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        92,
+        40
+      ],
+      "trimmed_size": [
+        90,
+        40
+      ],
+      "saved_size": [
+        30,
+        13
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 571
+    },
+    {
+      "path": "gameplay/spr_main_hud_flag_meter_zombie_head.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_FlagMeter_ZombieHead",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        88,
+        87
+      ],
+      "trimmed_size": [
+        86,
+        87
+      ],
+      "saved_size": [
+        29,
+        29
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 2453
+    },
+    {
+      "path": "gameplay/spr_main_hud_game_paused_newspaper_zombie.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_GamePaused_NewspaperZombie",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        333,
+        450
+      ],
+      "trimmed_size": [
+        333,
+        450
+      ],
+      "saved_size": [
+        111,
+        150
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 28507
+    },
+    {
+      "path": "gameplay/spr_main_hud_hammer.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Hammer",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        179,
+        257
+      ],
+      "trimmed_size": [
+        176,
+        254
+      ],
+      "saved_size": [
+        59,
+        85
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 6993
+    },
+    {
+      "path": "gameplay/spr_main_hud_seed_bank.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedBank",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        1606,
+        314
+      ],
+      "trimmed_size": [
+        1606,
+        314
+      ],
+      "saved_size": [
+        512,
+        100
+      ],
+      "scale_factor": 0.3188,
+      "scale_mode": "720p_native",
+      "file_bytes": 25941
+    },
+    {
+      "path": "gameplay/spr_main_hud_seed_bank_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedBank_Background",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        1333,
+        314
+      ],
+      "trimmed_size": [
+        1333,
+        314
+      ],
+      "saved_size": [
+        444,
+        105
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 10828
+    },
+    {
+      "path": "gameplay/spr_main_hud_seed_bank_sun_amount.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedBank_SunAmount",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        275,
+        314
+      ],
+      "trimmed_size": [
+        275,
+        314
+      ],
+      "saved_size": [
+        92,
+        105
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 16062
+    },
+    {
+      "path": "gameplay/spr_main_hud_seed_bank_sun_amount_isolated.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedBank_SunAmount_Isolated",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        285,
+        314
+      ],
+      "trimmed_size": [
+        285,
+        314
+      ],
+      "saved_size": [
+        95,
+        105
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 16686
+    },
+    {
+      "path": "gameplay/spr_main_hud_seedchooser_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedchooserBackground",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        1674,
+        1848
+      ],
+      "trimmed_size": [
+        1674,
+        1848
+      ],
+      "saved_size": [
+        464,
+        512
+      ],
+      "scale_factor": 0.2771,
+      "scale_mode": "720p_native",
+      "file_bytes": 71973
+    },
+    {
+      "path": "gameplay/spr_main_hud_seedchooser_cost_background.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Seedchooser_CostBackground",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        175,
+        57
+      ],
+      "trimmed_size": [
+        175,
+        57
+      ],
+      "saved_size": [
+        58,
+        19
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1339
+    },
+    {
+      "path": "gameplay/spr_main_hud_seedchooser_cost_background_discount.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Seedchooser_CostBackground_Discount",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        175,
+        57
+      ],
+      "trimmed_size": [
+        175,
+        57
+      ],
+      "saved_size": [
+        58,
+        19
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 1318
+    },
+    {
+      "path": "gameplay/spr_main_hud_seedchooser_imitator_addon.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_SeedchooserImitatorAddon",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        237,
+        335
+      ],
+      "trimmed_size": [
+        235,
+        335
+      ],
+      "saved_size": [
+        78,
+        112
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 5219
+    },
+    {
+      "path": "gameplay/spr_main_hud_shovel.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_Shovel",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        217,
+        233
+      ],
+      "trimmed_size": [
+        213,
+        230
+      ],
+      "saved_size": [
+        71,
+        77
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 6714
+    },
+    {
+      "path": "gameplay/spr_main_hud_shovel_bank.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_ShovelBank",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        252,
+        259
+      ],
+      "trimmed_size": [
+        252,
+        259
+      ],
+      "saved_size": [
+        84,
+        86
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 8869
+    },
+    {
+      "path": "gameplay/spr_main_hud_zombie_bank.png",
+      "category": "gameplay",
+      "subcategory": "main_hud",
+      "sprite_name": "SPR_MainHud_ZombieBank",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle+uiatlasgameplay_assets_all.bundle",
+      "orig_size": [
+        1593,
+        314
+      ],
+      "trimmed_size": [
+        1593,
+        314
+      ],
+      "saved_size": [
+        512,
+        101
+      ],
+      "scale_factor": 0.3214,
+      "scale_mode": "720p_native",
+      "file_bytes": 26887
+    },
+    {
+      "path": "gameplay/spr_potted_plant.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_PottedPlant",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        511,
+        490
+      ],
+      "trimmed_size": [
+        507,
+        486
+      ],
+      "saved_size": [
+        128,
+        123
+      ],
+      "scale_factor": 0.2525,
+      "scale_mode": "icon_128",
+      "file_bytes": 24797
+    },
+    {
+      "path": "gameplay/spr_present.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_Present",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        421,
+        436
+      ],
+      "trimmed_size": [
+        421,
+        436
+      ],
+      "saved_size": [
+        124,
+        128
+      ],
+      "scale_factor": 0.2936,
+      "scale_mode": "icon_128",
+      "file_bytes": 25831
+    },
+    {
+      "path": "gameplay/spr_present_open.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_PresentOpen",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        471,
+        565
+      ],
+      "trimmed_size": [
+        471,
+        565
+      ],
+      "saved_size": [
+        107,
+        128
+      ],
+      "scale_factor": 0.2265,
+      "scale_mode": "icon_128",
+      "file_bytes": 20030
+    },
+    {
+      "path": "gameplay/spr_scary_pot_0.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_0",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        710
+      ],
+      "trimmed_size": [
+        556,
+        708
+      ],
+      "saved_size": [
+        101,
+        128
+      ],
+      "scale_factor": 0.1808,
+      "scale_mode": "icon_128",
+      "file_bytes": 16936
+    },
+    {
+      "path": "gameplay/spr_scary_pot_1.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_1",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        710
+      ],
+      "trimmed_size": [
+        556,
+        708
+      ],
+      "saved_size": [
+        101,
+        128
+      ],
+      "scale_factor": 0.1808,
+      "scale_mode": "icon_128",
+      "file_bytes": 17288
+    },
+    {
+      "path": "gameplay/spr_scary_pot_2.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_2",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        710
+      ],
+      "trimmed_size": [
+        557,
+        708
+      ],
+      "saved_size": [
+        101,
+        128
+      ],
+      "scale_factor": 0.1808,
+      "scale_mode": "icon_128",
+      "file_bytes": 16573
+    },
+    {
+      "path": "gameplay/spr_scary_pot_3.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_3",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        712
+      ],
+      "trimmed_size": [
+        557,
+        710
+      ],
+      "saved_size": [
+        100,
+        128
+      ],
+      "scale_factor": 0.1803,
+      "scale_mode": "icon_128",
+      "file_bytes": 20765
+    },
+    {
+      "path": "gameplay/spr_scary_pot_4.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_4",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        712
+      ],
+      "trimmed_size": [
+        559,
+        710
+      ],
+      "saved_size": [
+        101,
+        128
+      ],
+      "scale_factor": 0.1803,
+      "scale_mode": "icon_128",
+      "file_bytes": 20630
+    },
+    {
+      "path": "gameplay/spr_scary_pot_5.png",
+      "category": "gameplay",
+      "subcategory": "vasebreaker",
+      "sprite_name": "SPR_Scary_Pot_5",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        559,
+        712
+      ],
+      "trimmed_size": [
+        557,
+        710
+      ],
+      "saved_size": [
+        100,
+        128
+      ],
+      "scale_factor": 0.1803,
+      "scale_mode": "icon_128",
+      "file_bytes": 21973
+    },
+    {
+      "path": "gameplay/spr_seedpackets_slot_machine_diamond.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_Seedpackets_SlotMachine_Diamond",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        188,
+        259
+      ],
+      "trimmed_size": [
+        188,
+        257
+      ],
+      "saved_size": [
+        63,
+        86
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 9446
+    },
+    {
+      "path": "gameplay/spr_seedpackets_slot_machine_sun.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_Seedpackets_SlotMachine_Sun",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        188,
+        259
+      ],
+      "trimmed_size": [
+        187,
+        257
+      ],
+      "saved_size": [
+        62,
+        86
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 8151
+    },
+    {
+      "path": "gameplay/spr_seeds_0.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_seeds_0",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        188,
+        259
+      ],
+      "trimmed_size": [
+        188,
+        257
+      ],
+      "saved_size": [
+        63,
+        86
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 8391
+    },
+    {
+      "path": "gameplay/spr_seeds_1.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_seeds_1",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        188,
+        259
+      ],
+      "trimmed_size": [
+        188,
+        257
+      ],
+      "saved_size": [
+        63,
+        86
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 9046
+    },
+    {
+      "path": "gameplay/spr_seeds_2.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_seeds_2",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        188,
+        260
+      ],
+      "trimmed_size": [
+        188,
+        256
+      ],
+      "saved_size": [
+        63,
+        85
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 9161
+    },
+    {
+      "path": "gameplay/spr_shovel_hi_res.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "SPR_ShovelHiRes",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        469,
+        505
+      ],
+      "trimmed_size": [
+        465,
+        502
+      ],
+      "saved_size": [
+        119,
+        128
+      ],
+      "scale_factor": 0.255,
+      "scale_mode": "icon_128",
+      "file_bytes": 14944
+    },
+    {
+      "path": "gameplay/spr_store_item_lawn_mower.png",
+      "category": "gameplay",
+      "subcategory": "mowers",
+      "sprite_name": "SPR_Store_Item_Lawn_Mower",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        228,
+        180
+      ],
+      "trimmed_size": [
+        224,
+        177
+      ],
+      "saved_size": [
+        128,
+        101
+      ],
+      "scale_factor": 0.5714,
+      "scale_mode": "icon_128",
+      "file_bytes": 20580
+    },
+    {
+      "path": "gameplay/spr_store_item_pool_cleaner.png",
+      "category": "gameplay",
+      "subcategory": "mowers",
+      "sprite_name": "SPR_Store_Item_PoolCleaner",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        165,
+        220
+      ],
+      "trimmed_size": [
+        161,
+        217
+      ],
+      "saved_size": [
+        95,
+        128
+      ],
+      "scale_factor": 0.5899,
+      "scale_mode": "icon_128",
+      "file_bytes": 17752
+    },
+    {
+      "path": "gameplay/spr_store_item_rake.png",
+      "category": "gameplay",
+      "subcategory": "tools",
+      "sprite_name": "SPR_Store_Item_Rake",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        228,
+        209
+      ],
+      "trimmed_size": [
+        226,
+        205
+      ],
+      "saved_size": [
+        128,
+        116
+      ],
+      "scale_factor": 0.5664,
+      "scale_mode": "icon_128",
+      "file_bytes": 8644
+    },
+    {
+      "path": "gameplay/spr_store_item_root_cleaner.png",
+      "category": "gameplay",
+      "subcategory": "mowers",
+      "sprite_name": "SPR_Store_Item_RootCleaner",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        226,
+        162
+      ],
+      "trimmed_size": [
+        226,
+        162
+      ],
+      "saved_size": [
+        128,
+        92
+      ],
+      "scale_factor": 0.5664,
+      "scale_mode": "icon_128",
+      "file_bytes": 22644
+    },
+    {
+      "path": "gameplay/spr_store_item_seed_background.png",
+      "category": "gameplay",
+      "subcategory": "seed_packets",
+      "sprite_name": "SPR_Store_Item_SeedBackground",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        180,
+        252
+      ],
+      "trimmed_size": [
+        180,
+        252
+      ],
+      "saved_size": [
+        60,
+        84
+      ],
+      "scale_factor": 0.3333,
+      "scale_mode": "720p_native",
+      "file_bytes": 4981
+    },
+    {
+      "path": "gameplay/spr_sun_brain_2.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "SPR_Sun_Brain_2",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        297,
+        297
+      ],
+      "trimmed_size": [
+        293,
+        293
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.4369,
+      "scale_mode": "icon_128",
+      "file_bytes": 17092
+    },
+    {
+      "path": "gameplay/spr_sun_brain_3.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "SPR_Sun_Brain_3",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        424,
+        424
+      ],
+      "trimmed_size": [
+        420,
+        420
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.3048,
+      "scale_mode": "icon_128",
+      "file_bytes": 17592
+    },
+    {
+      "path": "gameplay/spr_taco.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_Taco",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        614,
+        533
+      ],
+      "trimmed_size": [
+        611,
+        532
+      ],
+      "saved_size": [
+        128,
+        111
+      ],
+      "scale_factor": 0.2095,
+      "scale_mode": "icon_128",
+      "file_bytes": 20759
+    },
+    {
+      "path": "gameplay/spr_watering_can.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_WateringCan",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        554,
+        551
+      ],
+      "trimmed_size": [
+        550,
+        547
+      ],
+      "saved_size": [
+        128,
+        127
+      ],
+      "scale_factor": 0.2327,
+      "scale_mode": "icon_128",
+      "file_bytes": 21442
+    },
+    {
+      "path": "gameplay/spr_zombie_graves_0.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "SPR_ZombieGraves_0",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        522,
+        580
+      ],
+      "trimmed_size": [
+        520,
+        576
+      ],
+      "saved_size": [
+        116,
+        128
+      ],
+      "scale_factor": 0.2222,
+      "scale_mode": "icon_128",
+      "file_bytes": 17075
+    },
+    {
+      "path": "gameplay/spr_zombie_graves_1.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "SPR_ZombieGraves_1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        595,
+        555
+      ],
+      "trimmed_size": [
+        591,
+        551
+      ],
+      "saved_size": [
+        128,
+        119
+      ],
+      "scale_factor": 0.2166,
+      "scale_mode": "icon_128",
+      "file_bytes": 19189
+    },
+    {
+      "path": "gameplay/spr_zombie_graves_2.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "SPR_ZombieGraves_2",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        552,
+        612
+      ],
+      "trimmed_size": [
+        548,
+        609
+      ],
+      "saved_size": [
+        115,
+        128
+      ],
+      "scale_factor": 0.2102,
+      "scale_mode": "icon_128",
+      "file_bytes": 21070
+    },
+    {
+      "path": "gameplay/spr_zombie_graves_3.png",
+      "category": "gameplay",
+      "subcategory": "grid_items",
+      "sprite_name": "SPR_ZombieGraves_3",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        552,
+        578
+      ],
+      "trimmed_size": [
+        549,
+        574
+      ],
+      "saved_size": [
+        122,
+        128
+      ],
+      "scale_factor": 0.223,
+      "scale_mode": "icon_128",
+      "file_bytes": 15972
+    },
+    {
+      "path": "gameplay/spr_zombie_note_small.png",
+      "category": "gameplay",
+      "subcategory": "pickups",
+      "sprite_name": "SPR_ZombieNoteSmall",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        637,
+        424
+      ],
+      "trimmed_size": [
+        633,
+        420
+      ],
+      "saved_size": [
+        128,
+        85
+      ],
+      "scale_factor": 0.2022,
+      "scale_mode": "icon_128",
+      "file_bytes": 20425
+    },
+    {
+      "path": "gameplay/spr_zombieswon_chs.png",
+      "category": "gameplay",
+      "subcategory": "banners",
+      "sprite_name": "SPR_zombieswon_CHS",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        1898,
+        1475
+      ],
+      "trimmed_size": [
+        1894,
+        1471
+      ],
+      "saved_size": [
+        512,
+        398
+      ],
+      "scale_factor": 0.2703,
+      "scale_mode": "720p_native",
+      "file_bytes": 230369
+    },
+    {
+      "path": "gameplay/spr_zombieswon_en.png",
+      "category": "gameplay",
+      "subcategory": "banners",
+      "sprite_name": "SPR_zombieswon_EN",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        2011,
+        1994
+      ],
+      "trimmed_size": [
+        2011,
+        1994
+      ],
+      "saved_size": [
+        512,
+        508
+      ],
+      "scale_factor": 0.2546,
+      "scale_mode": "720p_native",
+      "file_bytes": 289956
+    },
+    {
+      "path": "gameplay/sun1.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "Sun1",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        144,
+        144
+      ],
+      "trimmed_size": [
+        144,
+        144
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.8889,
+      "scale_mode": "icon_128",
+      "file_bytes": 17138
+    },
+    {
+      "path": "gameplay/sun2.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "Sun2",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        297,
+        297
+      ],
+      "trimmed_size": [
+        295,
+        297
+      ],
+      "saved_size": [
+        127,
+        128
+      ],
+      "scale_factor": 0.431,
+      "scale_mode": "icon_128",
+      "file_bytes": 15427
+    },
+    {
+      "path": "gameplay/sun3.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "Sun3",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        424,
+        424
+      ],
+      "trimmed_size": [
+        420,
+        420
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.3048,
+      "scale_mode": "icon_128",
+      "file_bytes": 17001
+    },
+    {
+      "path": "gameplay/sun_neutral2.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "SunNeutral2",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        297,
+        297
+      ],
+      "trimmed_size": [
+        293,
+        293
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.4369,
+      "scale_mode": "icon_128",
+      "file_bytes": 7431
+    },
+    {
+      "path": "gameplay/sun_neutral3.png",
+      "category": "gameplay",
+      "subcategory": "sun_coins",
+      "sprite_name": "SunNeutral3",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        424,
+        424
+      ],
+      "trimmed_size": [
+        420,
+        420
+      ],
+      "saved_size": [
+        128,
+        128
+      ],
+      "scale_factor": 0.3048,
+      "scale_mode": "icon_128",
+      "file_bytes": 7893
+    },
+    {
+      "path": "gameplay/virtual_cursor.png",
+      "category": "gameplay",
+      "subcategory": "cursors",
+      "sprite_name": "Virtual_Cursor",
+      "source_bundle": "uiatlasshared_assets_all.bundle",
+      "orig_size": [
+        116,
+        123
+      ],
+      "trimmed_size": [
+        115,
+        121
+      ],
+      "saved_size": [
+        115,
+        121
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 7337
+    },
+    {
+      "path": "gameplay/zombie_bucket1.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_bucket1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        250,
+        270
+      ],
+      "trimmed_size": [
+        248,
+        268
+      ],
+      "saved_size": [
+        118,
+        128
+      ],
+      "scale_factor": 0.4776,
+      "scale_mode": "icon_128",
+      "file_bytes": 21421
+    },
+    {
+      "path": "gameplay/zombie_digger_pickaxe.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_digger_pickaxe",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        173,
+        177
+      ],
+      "trimmed_size": [
+        172,
+        173
+      ],
+      "saved_size": [
+        127,
+        128
+      ],
+      "scale_factor": 0.7399,
+      "scale_mode": "icon_128",
+      "file_bytes": 12718
+    },
+    {
+      "path": "gameplay/zombie_football_helmet1.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_football_helmet1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        265,
+        290
+      ],
+      "trimmed_size": [
+        265,
+        290
+      ],
+      "saved_size": [
+        117,
+        128
+      ],
+      "scale_factor": 0.4414,
+      "scale_mode": "icon_128",
+      "file_bytes": 21868
+    },
+    {
+      "path": "gameplay/zombie_jackbox_box.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_jackbox_box",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        215,
+        210
+      ],
+      "trimmed_size": [
+        212,
+        205
+      ],
+      "saved_size": [
+        128,
+        124
+      ],
+      "scale_factor": 0.6038,
+      "scale_mode": "icon_128",
+      "file_bytes": 27754
+    },
+    {
+      "path": "gameplay/zombie_ladder1.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_ladder1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        286,
+        452
+      ],
+      "trimmed_size": [
+        284,
+        449
+      ],
+      "saved_size": [
+        81,
+        128
+      ],
+      "scale_factor": 0.2851,
+      "scale_mode": "icon_128",
+      "file_bytes": 14553
+    },
+    {
+      "path": "gameplay/zombie_pogo_stick1.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_pogo_stick1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        228,
+        136
+      ],
+      "trimmed_size": [
+        225,
+        120
+      ],
+      "saved_size": [
+        128,
+        68
+      ],
+      "scale_factor": 0.5689,
+      "scale_mode": "icon_128",
+      "file_bytes": 5762
+    },
+    {
+      "path": "gameplay/zombie_screendoor1.png",
+      "category": "gameplay",
+      "subcategory": "zombie_gear",
+      "sprite_name": "Zombie_Screendoor1",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        265,
+        490
+      ],
+      "trimmed_size": [
+        263,
+        490
+      ],
+      "saved_size": [
+        69,
+        128
+      ],
+      "scale_factor": 0.2612,
+      "scale_mode": "icon_128",
+      "file_bytes": 19690
+    },
+    {
+      "path": "gameplay/zombie_symbol_catapult_basketball.png",
+      "category": "gameplay",
+      "subcategory": "indicators",
+      "sprite_name": "Zombie_symbol_catapult_basketball",
+      "source_bundle": "defaultlocalgroup_assets_coinsprites_1567b864fe644461aad8d5ae5eaa9c05.bundle+gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        122,
+        122
+      ],
+      "trimmed_size": [
+        118,
+        118
+      ],
+      "saved_size": [
+        118,
+        118
+      ],
+      "scale_factor": 1.0,
+      "scale_mode": "icon_128",
+      "file_bytes": 16411
+    },
+    {
+      "path": "gameplay/zombies_won.png",
+      "category": "gameplay",
+      "subcategory": "banners",
+      "sprite_name": "zombies_won",
+      "source_bundle": "gameplayatlases_assets_all.bundle",
+      "orig_size": [
+        1282,
+        1067
+      ],
+      "trimmed_size": [
+        1278,
+        1065
+      ],
+      "saved_size": [
+        256,
+        213
+      ],
+      "scale_factor": 0.2003,
+      "scale_mode": "banner_256",
+      "file_bytes": 89398
+    },
+    {
+      "path": "ps5_prompts/ps5_00_cross.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 0,
+      "button_label": "cross",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_0",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        143,
+        151
+      ],
+      "trimmed_size": [
+        139,
+        147
+      ],
+      "saved_size": [
+        91,
+        96
+      ],
+      "scale_factor": 0.6531,
+      "file_bytes": 11234
+    },
+    {
+      "path": "ps5_prompts/ps5_01_circle.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 1,
+      "button_label": "circle",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_1",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        143,
+        151
+      ],
+      "trimmed_size": [
+        139,
+        147
+      ],
+      "saved_size": [
+        91,
+        96
+      ],
+      "scale_factor": 0.6531,
+      "file_bytes": 11893
+    },
+    {
+      "path": "ps5_prompts/ps5_02_square.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 2,
+      "button_label": "square",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_2",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        143,
+        151
+      ],
+      "trimmed_size": [
+        139,
+        147
+      ],
+      "saved_size": [
+        91,
+        96
+      ],
+      "scale_factor": 0.6531,
+      "file_bytes": 9837
+    },
+    {
+      "path": "ps5_prompts/ps5_03_triangle.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 3,
+      "button_label": "triangle",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_3",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        143,
+        151
+      ],
+      "trimmed_size": [
+        139,
+        147
+      ],
+      "saved_size": [
+        91,
+        96
+      ],
+      "scale_factor": 0.6531,
+      "file_bytes": 11160
+    },
+    {
+      "path": "ps5_prompts/ps5_04_dpad_up.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 4,
+      "button_label": "dpad_up",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_4",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 7126
+    },
+    {
+      "path": "ps5_prompts/ps5_05_dpad_down.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 5,
+      "button_label": "dpad_down",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_5",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 7168
+    },
+    {
+      "path": "ps5_prompts/ps5_06_dpad_left.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 6,
+      "button_label": "dpad_left",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_6",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 7309
+    },
+    {
+      "path": "ps5_prompts/ps5_07_dpad_right.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 7,
+      "button_label": "dpad_right",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_7",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 7203
+    },
+    {
+      "path": "ps5_prompts/ps5_08_dpad_all.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 8,
+      "button_label": "dpad_all",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_8",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 4901
+    },
+    {
+      "path": "ps5_prompts/ps5_09_lstick_up.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 9,
+      "button_label": "lstick_up",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_9",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        182
+      ],
+      "trimmed_size": [
+        159,
+        178
+      ],
+      "saved_size": [
+        86,
+        96
+      ],
+      "scale_factor": 0.5393,
+      "file_bytes": 8234
+    },
+    {
+      "path": "ps5_prompts/ps5_10_lstick_down.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 10,
+      "button_label": "lstick_down",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_10",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        165
+      ],
+      "trimmed_size": [
+        159,
+        161
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.5963,
+      "file_bytes": 9651
+    },
+    {
+      "path": "ps5_prompts/ps5_11_lstick_right.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 11,
+      "button_label": "lstick_right",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_11",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        179,
+        165
+      ],
+      "trimmed_size": [
+        177,
+        161
+      ],
+      "saved_size": [
+        96,
+        87
+      ],
+      "scale_factor": 0.5424,
+      "file_bytes": 8363
+    },
+    {
+      "path": "ps5_prompts/ps5_12_lstick_left.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 12,
+      "button_label": "lstick_left",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_12",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        180,
+        165
+      ],
+      "trimmed_size": [
+        176,
+        161
+      ],
+      "saved_size": [
+        96,
+        88
+      ],
+      "scale_factor": 0.5455,
+      "file_bytes": 8443
+    },
+    {
+      "path": "ps5_prompts/ps5_13_lstick_press_alt.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 13,
+      "button_label": "lstick_press_alt",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_13",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        178
+      ],
+      "trimmed_size": [
+        159,
+        174
+      ],
+      "saved_size": [
+        88,
+        96
+      ],
+      "scale_factor": 0.5517,
+      "file_bytes": 8579
+    },
+    {
+      "path": "ps5_prompts/ps5_14_rstick_up.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 14,
+      "button_label": "rstick_up",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_14",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        181
+      ],
+      "trimmed_size": [
+        159,
+        177
+      ],
+      "saved_size": [
+        86,
+        96
+      ],
+      "scale_factor": 0.5424,
+      "file_bytes": 8534
+    },
+    {
+      "path": "ps5_prompts/ps5_15_rstick_right.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 15,
+      "button_label": "rstick_right",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_15",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        180,
+        165
+      ],
+      "trimmed_size": [
+        178,
+        161
+      ],
+      "saved_size": [
+        96,
+        87
+      ],
+      "scale_factor": 0.5393,
+      "file_bytes": 8670
+    },
+    {
+      "path": "ps5_prompts/ps5_16_rstick_neutral.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 16,
+      "button_label": "rstick_neutral",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_16",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        165
+      ],
+      "trimmed_size": [
+        159,
+        161
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.5963,
+      "file_bytes": 9324
+    },
+    {
+      "path": "ps5_prompts/ps5_17_rstick_right_alt.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 17,
+      "button_label": "rstick_right_alt",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_17",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        179,
+        165
+      ],
+      "trimmed_size": [
+        177,
+        161
+      ],
+      "saved_size": [
+        96,
+        87
+      ],
+      "scale_factor": 0.5424,
+      "file_bytes": 8679
+    },
+    {
+      "path": "ps5_prompts/ps5_18_rstick_press_alt.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 18,
+      "button_label": "rstick_press_alt",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_18",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        171
+      ],
+      "trimmed_size": [
+        159,
+        167
+      ],
+      "saved_size": [
+        91,
+        96
+      ],
+      "scale_factor": 0.5749,
+      "file_bytes": 9261
+    },
+    {
+      "path": "ps5_prompts/ps5_19_l3.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 19,
+      "button_label": "l3",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_19",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        149,
+        161
+      ],
+      "trimmed_size": [
+        145,
+        157
+      ],
+      "saved_size": [
+        89,
+        96
+      ],
+      "scale_factor": 0.6115,
+      "file_bytes": 5420
+    },
+    {
+      "path": "ps5_prompts/ps5_20_r3.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 20,
+      "button_label": "r3",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_20",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        149,
+        161
+      ],
+      "trimmed_size": [
+        145,
+        157
+      ],
+      "saved_size": [
+        89,
+        96
+      ],
+      "scale_factor": 0.6115,
+      "file_bytes": 5819
+    },
+    {
+      "path": "ps5_prompts/ps5_21_l2.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 21,
+      "button_label": "l2",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_21",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        134,
+        133
+      ],
+      "trimmed_size": [
+        130,
+        129
+      ],
+      "saved_size": [
+        96,
+        95
+      ],
+      "scale_factor": 0.7385,
+      "file_bytes": 8746
+    },
+    {
+      "path": "ps5_prompts/ps5_22_r2.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 22,
+      "button_label": "r2",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_22",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        134,
+        133
+      ],
+      "trimmed_size": [
+        130,
+        129
+      ],
+      "saved_size": [
+        96,
+        95
+      ],
+      "scale_factor": 0.7385,
+      "file_bytes": 9536
+    },
+    {
+      "path": "ps5_prompts/ps5_23_l1.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 23,
+      "button_label": "l1",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_23",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        128,
+        97
+      ],
+      "trimmed_size": [
+        124,
+        93
+      ],
+      "saved_size": [
+        96,
+        72
+      ],
+      "scale_factor": 0.7742,
+      "file_bytes": 6565
+    },
+    {
+      "path": "ps5_prompts/ps5_24_r1.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 24,
+      "button_label": "r1",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_24",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        128,
+        97
+      ],
+      "trimmed_size": [
+        124,
+        93
+      ],
+      "saved_size": [
+        96,
+        72
+      ],
+      "scale_factor": 0.7742,
+      "file_bytes": 7119
+    },
+    {
+      "path": "ps5_prompts/ps5_26_options.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 26,
+      "button_label": "options",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_26",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        66,
+        160
+      ],
+      "trimmed_size": [
+        62,
+        156
+      ],
+      "saved_size": [
+        38,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 3670
+    },
+    {
+      "path": "ps5_prompts/ps5_28_dpad_neutral.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 28,
+      "button_label": "dpad_neutral",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_28",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        159,
+        160
+      ],
+      "trimmed_size": [
+        155,
+        156
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.6154,
+      "file_bytes": 7861
+    },
+    {
+      "path": "ps5_prompts/ps5_29_lstick_neutral.png",
+      "category": "ps5_prompts",
+      "subcategory": "dualsense",
+      "prompt_index": 29,
+      "button_label": "lstick_neutral",
+      "sprite_name": "SPR_ControllerPrompt_Playstation5_29",
+      "source_bundle": "defaultlocalgroup_assets_ui/sprites_72cd71081c60140aa5e48c78adb8bc93.bundle",
+      "orig_size": [
+        163,
+        165
+      ],
+      "trimmed_size": [
+        159,
+        161
+      ],
+      "saved_size": [
+        95,
+        96
+      ],
+      "scale_factor": 0.5963,
+      "file_bytes": 9000
+    },
+    {
+      "path": "backgrounds/area1_day.png",
+      "category": "backgrounds",
+      "subcategory": "day",
+      "area_id": "area1_day",
+      "label": "Area 1 - Day",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 6,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area1-day.prefab_f45aaa87144c3f7ef0957e9b75a90768.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "viewport_crop_4k": [
+        195,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 1382065
+    },
+    {
+      "path": "backgrounds/area2_night.png",
+      "category": "backgrounds",
+      "subcategory": "night",
+      "area_id": "area2_night",
+      "label": "Area 2 - Night",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 6,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area2-night.prefab_ae583f6099c8885d9bc663fb159f6bc8.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "viewport_crop_4k": [
+        195,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 1222870
+    },
+    {
+      "path": "backgrounds/area3_pool.png",
+      "category": "backgrounds",
+      "subcategory": "pool",
+      "area_id": "area3_pool",
+      "label": "Area 3 - Pool",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 11,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area3-pool.prefab_442e46f96b9ea39a1087ec4d26f6923f.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "viewport_crop_4k": [
+        200,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 1328882
+    },
+    {
+      "path": "backgrounds/area4_fog.png",
+      "category": "backgrounds",
+      "subcategory": "fog",
+      "area_id": "area4_fog",
+      "label": "Area 4 - Fog",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 11,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area4-fog.prefab_79b9e05794686de1f406eb2987e7a354.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        5260,
+        2160
+      ],
+      "viewport_crop_4k": [
+        200,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 1134258
+    },
+    {
+      "path": "backgrounds/area5_roof.png",
+      "category": "backgrounds",
+      "subcategory": "roof",
+      "area_id": "area5_roof",
+      "label": "Area 5 - Roof",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 9,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area5-roof.prefab_873a94e936f2a30896597f466b77b081.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        4825,
+        2160
+      ],
+      "viewport_crop_4k": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 834816
+    },
+    {
+      "path": "backgrounds/area6_boss.png",
+      "category": "backgrounds",
+      "subcategory": "boss",
+      "area_id": "area6_boss",
+      "label": "Area 6 - Boss (Roof Night)",
+      "composition_type": "multi_layered_prefab_composite",
+      "layer_count": 8,
+      "source_bundle": "backgrounds_assets_backgroundprefabs/area6-boss.prefab_94c131b6fe57ea9f2c0e53cbc6e62ab9.bundle+backgroundatlases_assets_all_e909fd6a6e43caa85b5325b6ff1e2210.bundle",
+      "world_size_4k": [
+        4825,
+        2160
+      ],
+      "viewport_crop_4k": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "saved_size": [
+        1280,
+        720
+      ],
+      "scale_factor": 0.3333,
+      "file_bytes": 843995
+    }
+  ]
+}
