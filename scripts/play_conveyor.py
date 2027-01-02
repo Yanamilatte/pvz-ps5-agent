@@ -57,12 +57,18 @@ CONVEYOR_GAME_OVER_KEYWORDS: tuple[str, ...] = GAME_OVER_KEYWORDS + ("再次尝�
 # Loop and soft-check timing.
 DEFAULT_LOOP_INTERVAL = 0.8
 SOFT_CHECK_INTERVAL = 4.0
+SOFT_OCR_INTERVAL = 10.0
+TROPHY_CHECK_INTERVAL = 8.0
+EMPTY_ESCAPE_INTERVAL = 0.4
+EMPTY_L1_STREAK_MAX = 3
+BELT_RIGHT_HALF_CX = 460
+SKIP_STREAK_FLIP = 4
 PLANT_RECONCILE_MIN_AGE = 3.5
 
 # Column placement priorities.
 THREAT_COL_MAX = 4
-THREAT_COL_ORDER: tuple[int, ...] = (3, 4, 2, 5, 1)
-BUILD_COL_ORDER: tuple[int, ...] = (2, 3, 4, 1, 5)
+THREAT_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
+BUILD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
 
 # Active green lawn sanity check (used when --anchor-check is disabled).
 # Keep thresholds low enough for Night & Fog conveyor levels (2-10, 4-10).
@@ -73,12 +79,28 @@ STORM_LAWN_MEAN_V_MIN = 3.0
 LAWN_INACTIVE_CONSEC_LIMIT = 3
 
 # Column placement priorities for lily pads on water rows.
-LILY_PAD_COL_ORDER: tuple[int, ...] = (2, 3, 4, 1, 5, 6, 7)
+LILY_PAD_COL_ORDER: tuple[int, ...] = (1, 2, 3, 4)
+LILY_PAD_MAX_BARE_PER_ROW = 2
 EXPLOSIVE_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 7)
-WALL_COL_ORDER: tuple[int, ...] = (5, 4, 6, 3, 2)
+WALL_COL_ORDER: tuple[int, ...] = (5, 6, 4, 3)
 SPIKEWEED_COL_ORDER: tuple[int, ...] = (6, 7, 5, 4, 8)
 AQUATIC_CARD_TYPES: frozenset[str] = frozenset({"lily_pad", "tangle_kelp", "sea_shroom"})
 INSTANT_VANISH_CARD_TYPES: frozenset[str] = frozenset({"jalapeno", "cherry_bomb", "ice_shroom"})
+NON_SHOOTER_CARD_TYPES: frozenset[str] = frozenset(
+    {
+        "wall_nut",
+        "tall_nut",
+        "spikeweed",
+        "lily_pad",
+        "tangle_kelp",
+        "jalapeno",
+        "cherry_bomb",
+        "doom_shroom",
+        "ice_shroom",
+        "hypno_shroom",
+        "grave_buster",
+    }
+)
 
 # Reward plant card (e.g. Puff-shroom) detection in cols 4..8.
 REWARD_COLS: tuple[int, ...] = (4, 5, 6, 7, 8)
@@ -185,12 +207,14 @@ def detect_reward_card(
     return best_cell
 
 
-def detect_conveyor_card_type(frame: np.ndarray) -> str:
-    """Classify the currently selected conveyor-belt card via its yellow pointer & HSV signature.
+def detect_conveyor_card_info(frame: np.ndarray) -> tuple[str, int | None]:
+    """Classify the currently selected conveyor-belt card and return ``(card_type, cx)``.
 
-    Returns one of: ``'doom_shroom'``, ``'hypno_shroom'``, ``'ice_shroom'``,
+    ``card_type`` is one of: ``'doom_shroom'``, ``'hypno_shroom'``, ``'ice_shroom'``,
     ``'grave_buster'``, ``'fume_shroom'``, ``'scaredy_shroom'``, ``'lily_pad'``,
-    ``'jalapeno'``, ``'cherry_bomb'``, ``'wall_nut'``, ``'spikeweed'``, or ``'default'``.
+    ``'jalapeno'``, ``'cherry_bomb'``, ``'wall_nut'``, ``'spikeweed'``, ``'shovel'``,
+    ``'empty'``, or ``'default'``.  ``cx`` is the horizontal center of the yellow
+    selector pointer (or ``None`` when ``card_type == 'empty'``).
     """
     validate_frame(frame)
     # Locate the bright yellow pointer triangle above the selected conveyor card (y=6..26, x=110..810).
@@ -204,8 +228,20 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
     )
     col_sum = yel.sum(axis=0)
     if int(col_sum.max()) < 4:
+        # Check if the yellow pointer moved onto the Shovel icon (x=810..940).
+        shovel_band = frame[6:26, 810:940]
+        shsv = to_hsv(shovel_band)
+        syel = (
+            (shsv[:, :, 0] >= 20)
+            & (shsv[:, :, 0] <= 36)
+            & (shsv[:, :, 1] >= 150)
+            & (shsv[:, :, 2] >= 190)
+        )
+        scol_sum = syel.sum(axis=0)
+        if int(scol_sum.max()) >= 4:
+            return "shovel", int(np.argmax(scol_sum)) + 810
         # No selected card highlight on conveyor (belt empty or transitioning).
-        return "empty"
+        return "empty", None
     else:
         cx = int(np.argmax(col_sum)) + 110
 
@@ -213,7 +249,7 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
     x1 = min(frame.shape[1], cx + 28)
     crop = frame[28:86, x0:x1]
     if crop.size == 0:
-        return "default"
+        return "default", cx
     hsv = to_hsv(crop)
     h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
 
@@ -238,26 +274,26 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
     #   FUME: purp=0.41 | DOOM: dark=0.32..0.42, red=0.006..0.012
     #   GRAVE_BUSTER: dark=0.29..0.31, red=0.000
     if cyan_frac >= 0.20:
-        return "ice_shroom"
+        return "ice_shroom", cx
     if pink_frac >= 0.10 and (red_frac >= 0.02 or cyan_frac >= 0.04):
-        return "hypno_shroom"
+        return "hypno_shroom", cx
     # High-saturation red explosives (Jalapeno / Cherry Bomb) checked before
     # doom_shroom (whose red eyes are only 0.006..0.012).
     if high_red_frac >= 0.12 and pink_frac < 0.10:
-        return "cherry_bomb" if high_red_frac >= 0.24 else "jalapeno"
+        return ("cherry_bomb" if high_red_frac >= 0.24 else "jalapeno"), cx
     if dark_frac >= 0.25 and red_frac >= 0.003:
-        return "doom_shroom"
+        return "doom_shroom", cx
     if dark_frac >= 0.25 and red_frac < 0.003 and purple_frac < 0.05:
-        return "grave_buster"
+        return "grave_buster", cx
     if purple_frac >= 0.25:
-        return "fume_shroom"
+        return "fume_shroom", cx
     if purple_frac >= 0.08:
-        return "scaredy_shroom"
+        return "scaredy_shroom", cx
 
     # Pool / Fog conveyor cards (3-5, 3-10, 4-10):
     # Warm brown blocker (Wall-nut / Tall-nut).
     if brown_frac >= 0.18 and green_frac < 0.18 and red_frac < 0.08:
-        return "wall_nut"
+        return "wall_nut", cx
     # Dark-gray body + light-gray metallic spikes (Spikeweed).
     if (
         gray_frac >= 0.28
@@ -266,7 +302,7 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
         and green_frac < 0.15
         and brown_frac < 0.15
     ):
-        return "spikeweed"
+        return "spikeweed", cx
     # Pure green lotus leaf sitting in the lower half of the card (Lily Pad),
     # distinct from Peashooter / Threepeater whose green heads fill the upper half.
     if (
@@ -278,8 +314,22 @@ def detect_conveyor_card_type(frame: np.ndarray) -> str:
         and dark_frac < 0.15
         and brown_frac < 0.12
     ):
-        return "lily_pad"
-    return "default"
+        return "lily_pad", cx
+    return "default", cx
+
+
+def detect_conveyor_card_type(frame: np.ndarray) -> str:
+    """Classify the currently selected conveyor-belt card via its yellow pointer & HSV signature.
+
+    Returns one of: ``'doom_shroom'``, ``'hypno_shroom'``, ``'ice_shroom'``,
+    ``'grave_buster'``, ``'fume_shroom'``, ``'scaredy_shroom'``, ``'lily_pad'``,
+    ``'jalapeno'``, ``'cherry_bomb'``, ``'wall_nut'``, ``'spikeweed'``, ``'shovel'``,
+    ``'empty'``, or ``'default'``.
+    """
+    return detect_conveyor_card_info(frame)[0]
+
+
+_DEFAULT_DETECT_CONVEYOR_CARD_TYPE = detect_conveyor_card_type
 
 
 def choose_target_cell(
@@ -296,11 +346,14 @@ def choose_target_cell(
     """Pick the best empty cell ``(row, col)`` for the next conveyor plant, card- & terrain-aware.
 
     - ``lily_pad`` (when ``water_rows`` is non-empty): empty water cells in ``water_rows``
-      preferring cols ``(2, 3, 4, 1, 5, 6, 7)``.
+      preferring cols ``(1, 2, 3, 4)``, capped at 2 bare pads per water row.
     - Non-aquatic cards on ``water_rows``: only allowed on cells that already have a
       ``lily_pad`` and no top plant yet.
-    - ``jalapeno`` / ``cherry_bomb``: highest-threat / leftmost-zombie rows at cols ``4..6``.
-    - ``wall_nut`` / ``tall_nut``: defensive frontline cols ``(5, 4, 6, 3, 2)``.
+    - ``jalapeno``: highest-threat / leftmost-zombie rows at cols ``4..6``.
+    - ``cherry_bomb``: held (returns ``None``) until a threat reaches col ``<= 8``
+      (or ``>= 2`` threatened rows), then targets the closest zombie cluster (preferring
+      land rows over water rows and interior rows for 3x3 splash).
+    - ``wall_nut`` / ``tall_nut``: defensive frontline cols ``(5, 6, 4, 3)``.
     - ``spikeweed``: land-only frontline cols ``(6, 7, 5, 4, 8)``.
     - ``doom_shroom``: strictly front-center cols ``(6, 7, 5)`` so its 180s crater
       NEVER ruins our backline cols 1..4!
@@ -340,13 +393,22 @@ def choose_target_cell(
 
     if card_type == "lily_pad" and water_set:
         valid_water = [r for r in water_rows if 1 <= r <= rows]
+        bare_counts = {
+            r: sum(1 for (pr, pc) in pads if pr == r and (pr, pc) not in planted)
+            for r in valid_water
+        }
+        eligible_water = [
+            r for r in valid_water if bare_counts[r] < LILY_PAD_MAX_BARE_PER_ROW
+        ]
+        if not eligible_water:
+            return None
         pad_counts = {
-            r: sum(1 for (pr, _pc) in pads if pr == r) for r in valid_water
+            r: sum(1 for (pr, _pc) in pads if pr == r) for r in eligible_water
         }
         # Favor threatened water rows first, then balance across water rows.
-        water_threat = [r for r in threat_rows if r in water_set]
+        water_threat = [r for r in threat_rows if r in eligible_water]
         water_rest = sorted(
-            (r for r in valid_water if r not in water_threat),
+            (r for r in eligible_water if r not in water_threat),
             key=lambda r: (pad_counts[r], valid_water.index(r)),
         )
         for c in LILY_PAD_COL_ORDER:
@@ -355,11 +417,46 @@ def choose_target_cell(
                     return (r, c)
         return None
 
-    if card_type in ("jalapeno", "cherry_bomb"):
+    if card_type == "jalapeno":
         # Prioritize rows with leftmost/most-urgent zombies, planting in cols 4..6.
         row_order = threat_rows + [r for r in range(1, rows + 1) if r not in threat_rows]
         for r in row_order:
             for c in EXPLOSIVE_COL_ORDER:
+                if _can_plant(r, c):
+                    return (r, c)
+        return None
+
+    if card_type == "cherry_bomb":
+        # Trigger Cherry Bomb when any threat reaches col <= 8, or >= 2 rows are threatened;
+        # otherwise return None to hold it.
+        close_rows = [
+            r for r in threat_rows if earliest_col.get(r) is not None and earliest_col[r] <= 8
+        ]
+        near_rows = [
+            r for r in threat_rows if earliest_col.get(r) is not None and earliest_col[r] <= 9
+        ]
+        if not close_rows and len(near_rows) < 2:
+            return None
+
+        # Rank center rows by urgency, multi-row 3x3 splash coverage, land-row preference
+        # (avoiding water cells whose lily pads may have been eaten), and interior preference.
+        scored_rows: list[tuple[tuple[int, int, int, int, int, int, int], int, int]] = []
+        for r in range(1, rows + 1):
+            covered = [tr for tr in near_rows if abs(tr - r) <= 1]
+            if not covered:
+                continue
+            min_ec = min(earliest_col[tr] for tr in covered if earliest_col.get(tr) is not None)
+            is_urgent = 0 if min_ec <= THREAT_COL_MAX else 1
+            is_water = 1 if r in water_set else 0
+            not_interior = 0 if (2 <= r <= max(2, rows - 1)) else 1
+            not_direct = 0 if r in covered else 1
+            score = (is_urgent, -len(covered), is_water, min_ec, not_interior, not_direct, r)
+            scored_rows.append((score, r, min_ec))
+
+        scored_rows.sort(key=lambda item: item[0])
+        for _score, r, min_ec in scored_rows:
+            target_col = max(2, min(7, min_ec))
+            for c in (target_col, target_col - 1, target_col + 1):
                 if _can_plant(r, c):
                     return (r, c)
         return None
@@ -427,15 +524,39 @@ def choose_target_cell(
             if _can_plant(r, c):
                 return (r, c)
 
-    # 2. Balanced round-robin build favoring rows with fewer planted cells.
+    # 2. Balanced round-robin build favoring rows with fewer shooters
+    #    (ignoring non-shooter blockers like Wall-nut; breaking ties toward threatened
+    #    rows and then ready bare lily pads only when shooter_count_on_row is equal).
     rr_order = [((last_row + offset) % rows) + 1 for offset in range(rows)]
-    row_counts = {
-        r: sum(1 for (pr, _pc) in planted if pr == r) for r in range(1, rows + 1)
+    shooter_counts = {
+        r: sum(
+            1
+            for (pr, _pc), ptype in planted.items()
+            if pr == r and ptype not in NON_SHOOTER_CARD_TYPES
+        )
+        for r in range(1, rows + 1)
     }
-    ordered_rows = sorted(rr_order, key=lambda r: (row_counts[r], rr_order.index(r)))
+    threat_set = set(threat_rows)
+    bare_water_rows = {
+        r
+        for r in water_set
+        if any(
+            (r, c) in pads and (r, c) not in planted and (r, c) not in skip
+            for c in BUILD_COL_ORDER
+        )
+    }
+    ordered_rows = sorted(
+        rr_order,
+        key=lambda r: (
+            shooter_counts[r],
+            0 if r in threat_set else 1,
+            0 if r in bare_water_rows else 1,
+            rr_order.index(r),
+        ),
+    )
 
-    for c in BUILD_COL_ORDER:
-        for r in ordered_rows:
+    for r in ordered_rows:
+        for c in BUILD_COL_ORDER:
             if _can_plant(r, c):
                 return (r, c)
     return None
@@ -455,7 +576,14 @@ class ConveyorState:
     last_trophy_ts: float = 0.0
     last_trophy_check_ts: float = 0.0
     last_soft_check_ts: float = 0.0
+    last_soft_ocr_ts: float = 0.0
     last_status_ts: float = 0.0
+    empty_streak: int = 0
+    empty_escape_l1_streak: int = 0
+    last_empty_escape_ts: float = 0.0
+    last_card_cx: int | None = None
+    skip_streak: int = 0
+    last_skip_btn: str | None = None
     inactive_lawn_streak: int = 0
     anchor_lost_since: float | None = None
     reward_cell: tuple[int, int] | None = None
@@ -512,6 +640,8 @@ class ConveyorAutoPlayer(FreshFrames):
         return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
+        if now - self.state.last_trophy_check_ts < TROPHY_CHECK_INTERVAL:
+            return
         DayAutoPlayer._check_trophy_popup(self, frame, now)  # type: ignore[arg-type]
 
     def _classify_anchor_loss(self, frame: np.ndarray) -> tuple[str, str]:
@@ -526,16 +656,23 @@ class ConveyorAutoPlayer(FreshFrames):
         return reason, joined
 
     def _soft_end_check(self, frame: np.ndarray, now: float) -> tuple[str | None, str]:
-        """Periodic OCR + green-lawn brightness check for victory/game over."""
+        """Periodic green-lawn check + throttled OCR check for victory/game over."""
         if now - self.state.last_soft_check_ts < SOFT_CHECK_INTERVAL:
             return None, ""
         self.state.last_soft_check_ts = now
 
-        reason, detail = self._classify_anchor_loss(frame)
-        if reason in ("victory", "game_over"):
-            return reason, detail
-
         green_frac, mean_v = lawn_activity_metrics(frame, self.centers, self.lawn)
+        detail = ""
+        if (
+            green_frac < 0.35
+            or mean_v < 110.0
+            or now - self.state.last_soft_ocr_ts >= SOFT_OCR_INTERVAL
+        ):
+            self.state.last_soft_ocr_ts = now
+            reason, detail = self._classify_anchor_loss(frame)
+            if reason in ("victory", "game_over"):
+                return reason, detail
+
         if self.storm:
             # 4-10 Stormy Night alternates between pitch-black darkness and lightning
             # flashes; relax thresholds and never false-exit on dark frames (rely on OCR).
@@ -632,6 +769,22 @@ class ConveyorAutoPlayer(FreshFrames):
         self.state.next_cycle_btn = "l1" if btn == "r1" else "r1"
         return btn
 
+    def _choose_skip_btn(self, cx: int | None = None) -> str:
+        """Choose ``l1`` or ``r1`` to cycle past a skipped card without clamping on the Shovel."""
+        eff_cx = cx if cx is not None else self.state.last_card_cx
+        btn = "l1" if (eff_cx is not None and eff_cx >= BELT_RIGHT_HALF_CX) else "r1"
+        if self.state.last_skip_btn == btn and self.state.skip_streak >= SKIP_STREAK_FLIP:
+            btn = "r1" if btn == "l1" else "l1"
+            self.state.last_skip_btn = btn
+            self.state.skip_streak = 1
+            return btn
+        if self.state.last_skip_btn == btn:
+            self.state.skip_streak += 1
+        else:
+            self.state.last_skip_btn = btn
+            self.state.skip_streak = 1
+        return btn
+
     # ------------------------------------------------------------ actuators
     def move_cursor(
         self,
@@ -642,7 +795,7 @@ class ConveyorAutoPlayer(FreshFrames):
     ) -> bool:
         """Move yellow ``[ ]`` grid cursor step-by-step via D-pad to target cell."""
         woke_attempts = 0
-        for _ in range(22):
+        for _ in range(14):
             fr = self._read_fresh(shm, timeout=1.0)
             if fr is None:
                 return False
@@ -655,24 +808,22 @@ class ConveyorAutoPlayer(FreshFrames):
                 return False
             if cur is None:
                 woke_attempts += 1
-                if woke_attempts > 10:
+                if woke_attempts > 5:
                     return False
-                wake_btn = "dpad_left" if woke_attempts <= 6 else "dpad_up"
-                tcp.pulse([wake_btn], hold_ms=55, after_ms=100)
-                time.sleep(0.04)
+                wake_btn = "dpad_left" if woke_attempts <= 3 else "dpad_up"
+                tcp.pulse([wake_btn], hold_ms=50, after_ms=90)
                 continue
             r, c = cur
             dr = target_row - r
             dc = target_col - c
             if abs(dr) >= abs(dc) and dr != 0:
                 btn = "dpad_down" if dr > 0 else "dpad_up"
-                steps = min(2, abs(dr))
+                steps = min(3, abs(dr))
             else:
                 btn = "dpad_right" if dc > 0 else "dpad_left"
-                steps = min(2, abs(dc))
+                steps = min(3, abs(dc))
             for _ in range(steps):
-                tcp.pulse([btn], hold_ms=45, after_ms=85)
-            time.sleep(0.025)
+                tcp.pulse([btn], hold_ms=35, after_ms=65)
         fr = self._read_fresh(shm, timeout=0.5)
         return fr is not None and detect_cursor(fr.bgr, self.lawn, self.centers) == (
             target_row,
@@ -716,6 +867,7 @@ class ConveyorAutoPlayer(FreshFrames):
             return False
 
         if not self.move_cursor(shm, tcp, row, col):
+            self.state.blocked_cells[(row, col)] = time.monotonic() + 8.0
             self.state.last_action = f"move_fail@({row},{col})"
             return False
 
@@ -734,8 +886,7 @@ class ConveyorAutoPlayer(FreshFrames):
         used_cycle: str | None = None
         # Only attempt to plant the CURRENT card at (row, col); NEVER press r1 and
         # plant a different card (e.g. Doom-shroom!) at the old card's backline cell!
-        tcp.pulse(["cross"], hold_ms=80, after_ms=150)
-        time.sleep(0.06)
+        tcp.pulse(["cross"], hold_ms=55, after_ms=110)
         post_fr = self._read_fresh(shm, min_seq=pre_seq + 1, timeout=1.0)
         if post_fr is None or not self._input_allowed(post_fr):
             self.state.last_action = "plant_feedback_lost"
@@ -757,13 +908,24 @@ class ConveyorAutoPlayer(FreshFrames):
         )
 
         if not planted:
+            if (
+                card_type != "lily_pad"
+                and row in self.lawn.water_rows
+                and (row, col) in self.state.lily_pads
+            ):
+                # Phantom/eaten lily pad: evict immediately so we stop retrying non-aquatic cards on bare water.
+                self.state.lily_pads.discard((row, col))
+                self.state.lily_pad_at.pop((row, col), None)
             self.state.blocked_cells[(row, col)] = time.monotonic() + 5.0
             # Advance conveyor selection by 1 slot so next tick re-classifies the next card.
-            tcp.pulse(["r1"], hold_ms=45, after_ms=140)
+            btn = self._choose_skip_btn()
+            tcp.pulse([btn], hold_ms=35, after_ms=100)
             self.state.last_action = f"plant_unverified@({row},{col}):next_card"
             return False
 
         now = time.monotonic()
+        self.state.skip_streak = 0
+        self.state.last_skip_btn = None
         water_rows = tuple(self.lawn.water_rows)
         if row in water_rows and (row, col) not in self.state.lily_pads:
             self.state.lily_pads.add((row, col))
@@ -866,6 +1028,10 @@ class ConveyorAutoPlayer(FreshFrames):
                         stop_detail = soft_detail
                         saved_stop_frame = str(_save_frame(f"stop_{stop_reason}", fr.bgr))
                         break
+                    if not current(fr):
+                        fr = self._read_fresh(shm, timeout=0.5)
+                        if fr is None:
+                            continue
 
                     self._check_trophy_popup(fr.bgr, tick_start)
                     if not current(fr):
@@ -880,7 +1046,7 @@ class ConveyorAutoPlayer(FreshFrames):
                         self.ref_empty,
                         self.lawn,
                         self.centers,
-                        self.state.planted,
+                        set(self.state.planted.keys()) | self.state.lily_pads,
                         cursor_cell=cursor_cell,
                     )
                     green_frac, mean_v = lawn_activity_metrics(
@@ -898,12 +1064,47 @@ class ConveyorAutoPlayer(FreshFrames):
                                 c for c, until in list(self.state.blocked_cells.items())
                                 if tick_start < until
                             }
-                            card_type = detect_conveyor_card_type(fr.bgr)
-                            if card_type == "empty":
-                                self.state.last_action = "wait_conveyor_card"
-                            elif card_type == "grave_buster" and self.execute:
-                                # Cycle past Grave Buster on conveyor so we don't stall on grass tiles.
-                                tcp.pulse(["r1"], hold_ms=45, after_ms=140)
+                            if detect_conveyor_card_type is not _DEFAULT_DETECT_CONVEYOR_CARD_TYPE:
+                                card_type, card_cx = detect_conveyor_card_type(fr.bgr), None
+                            else:
+                                card_type, card_cx = detect_conveyor_card_info(fr.bgr)
+                            self.state.last_card_cx = card_cx
+                            if card_type != "empty":
+                                self.state.empty_streak = 0
+                                self.state.empty_escape_l1_streak = 0
+                            if card_type == "shovel":
+                                if self.execute:
+                                    tcp.pulse(["l1"], hold_ms=40, after_ms=110)
+                                    self.state.last_action = "skip_shovel"
+                                else:
+                                    self.state.last_action = "dry_skip_shovel"
+                            elif card_type == "empty":
+                                self.state.empty_streak += 1
+                                if (
+                                    self.execute
+                                    and self.state.empty_streak >= 2
+                                    and tick_start - self.state.last_empty_escape_ts
+                                    >= EMPTY_ESCAPE_INTERVAL
+                                ):
+                                    if self.state.empty_escape_l1_streak >= EMPTY_L1_STREAK_MAX:
+                                        escape_btn = "r1"
+                                        self.state.empty_escape_l1_streak = 0
+                                    else:
+                                        escape_btn = "l1"
+                                        self.state.empty_escape_l1_streak += 1
+                                    tcp.pulse([escape_btn], hold_ms=35, after_ms=100)
+                                    self.state.last_empty_escape_ts = tick_start
+                                    self.state.last_action = "escape_empty_belt"
+                                else:
+                                    self.state.last_action = "wait_conveyor_card"
+                            elif (
+                                card_type == "grave_buster"
+                                and not self.lawn.water_rows
+                                and self.execute
+                            ):
+                                # Cycle past Grave Buster on Night conveyor (2-10) so we don't stall on grass tiles.
+                                btn = self._choose_skip_btn(card_cx)
+                                tcp.pulse([btn], hold_ms=35, after_ms=100)
                                 self.state.last_action = "skip_grave_buster"
                             else:
                                 target = choose_target_cell(
@@ -931,8 +1132,13 @@ class ConveyorAutoPlayer(FreshFrames):
                                     and self.lawn.water_rows
                                     and self.execute
                                 ):
-                                    tcp.pulse(["r1"], hold_ms=45, after_ms=140)
+                                    btn = self._choose_skip_btn(card_cx)
+                                    tcp.pulse([btn], hold_ms=35, after_ms=100)
                                     self.state.last_action = "skip_lily_pad_full"
+                                elif card_type == "cherry_bomb" and self.execute:
+                                    btn = self._choose_skip_btn(card_cx)
+                                    tcp.pulse([btn], hold_ms=35, after_ms=100)
+                                    self.state.last_action = "skip_cherry_hold"
                     except ObservationExpired:
                         continue
 

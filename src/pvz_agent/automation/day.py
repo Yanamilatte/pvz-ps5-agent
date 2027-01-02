@@ -22,6 +22,7 @@ from pvz_agent.automation.perception import (
     REWARD_MIN_ELAPSED_S,
     REWARD_STATIONARY_S,
     SUN_OCR_INTERVAL,
+    anchor_occluded_by_fx,
     anchor_rmse,
     cell_diff_fraction,
     detect_reward_card,
@@ -142,7 +143,11 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return plant.cost if plant is not None else 100
 
     def _input_allowed(self, frame: Frame) -> bool:
-        return self.anchor is None or anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX
+        if self.anchor is None:
+            return True
+        if anchor_rmse(frame.bgr, self.anchor) < ANCHOR_RMSE_ACTION_MAX:
+            return True
+        return anchor_occluded_by_fx(frame.bgr, self.anchor)
 
     def _read_sun(self, frame: np.ndarray) -> int:
         raw_val = read_sun(frame, self.classifier._get_engine())
@@ -155,7 +160,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         return self.state.last_sun
 
     def _check_trophy_popup(self, frame: np.ndarray, now: float) -> None:
-        if now - self.state.last_trophy_check_ts < 2.5:
+        if now - self.state.last_trophy_check_ts < 8.0:
             return
         self.state.last_trophy_check_ts = now
         if now - self.state.last_trophy_ts < 8.0:
@@ -219,18 +224,26 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
         orbs: list[tuple[int, int]],
         now: float,
     ) -> list[tuple[int, int]]:
-        """Filter out phantom sun orbs that persist after 2 consecutive visits (10s cooldown)."""
+        """Filter out phantom sun orbs that persist after 2 visits (10s cooldown)."""
         # Expire finished cooldowns.
         for cell, until in list(self.state.orb_cooldown_until.items()):
             if now >= until:
                 self.state.orb_cooldown_until.pop(cell, None)
                 self.state.orb_visit_counts.pop(cell, None)
+                self.state.orb_last_visit_ts.pop(cell, None)
 
-        # Reset visit counters for cells where the orb actually disappeared.
+        # Keep visit counters sticky across brief flickers; expire only after
+        # SUN_ORB_PHANTOM_COOLDOWN_S without a visit so flickering false orbs
+        # still hit SUN_ORB_PHANTOM_MAX_VISITS and enter cooldown.
         orb_set = set(orbs)
         for cell in list(self.state.orb_visit_counts.keys()):
             if cell not in orb_set:
-                self.state.orb_visit_counts.pop(cell, None)
+                last_ts = self.state.orb_last_visit_ts.get(cell)
+                if last_ts is None:
+                    self.state.orb_last_visit_ts[cell] = now
+                elif now - last_ts >= SUN_ORB_PHANTOM_COOLDOWN_S:
+                    self.state.orb_visit_counts.pop(cell, None)
+                    self.state.orb_last_visit_ts.pop(cell, None)
 
         filtered: list[tuple[int, int]] = []
         for cell in orbs:
@@ -239,6 +252,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
             if self.state.orb_visit_counts.get(cell, 0) >= SUN_ORB_PHANTOM_MAX_VISITS:
                 self.state.orb_cooldown_until[cell] = now + SUN_ORB_PHANTOM_COOLDOWN_S
                 self.state.orb_visit_counts.pop(cell, None)
+                self.state.orb_last_visit_ts.pop(cell, None)
                 continue
             filtered.append(cell)
         return filtered
@@ -367,7 +381,7 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                         continue
 
                     rmse = anchor_rmse(fr.bgr, self.anchor)
-                    if rmse >= ANCHOR_RMSE_MAX:
+                    if rmse >= ANCHOR_RMSE_MAX and not anchor_occluded_by_fx(fr.bgr, self.anchor):
                         if self.state.anchor_lost_since is None:
                             self.state.anchor_lost_since = now
                         elif now - self.state.anchor_lost_since >= ANCHOR_LOST_SECONDS:
@@ -387,18 +401,38 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                             self.state.last_action = f"turbo_{self.turbo_steps}"
                             continue
 
-                    # Active lawn frame: update perceptions (throttle slow OCR to every 3.5s).
-                    self._check_trophy_popup(fr.bgr, now)
+                    # Active lawn frame: update perceptions (never run sun OCR and
+                    # trophy OCR on the same tick so we stay within the freshness budget).
                     interval = SUN_OCR_INTERVAL if self.state.sun_initialized else 0.5
                     if now - self.state.last_sun_ocr_ts >= interval:
                         self._read_sun(fr.bgr)
                         self.state.last_sun_ocr_ts = time.monotonic()
+                    else:
+                        self._check_trophy_popup(fr.bgr, now)
                     # OCR can take longer than the bridge freshness budget; refresh
                     # the frame instead of throwing away the entire tick.
                     if not current(fr):
-                        fr = self._read_fresh(shm, timeout=0.5)
+                        fr = self._read_fresh(shm, timeout=1.0)
                         if fr is None or not self._input_allowed(fr):
                             expired_ticks += 1
+                            now = time.monotonic()
+                            if now - self.state.last_status_ts >= 5.0:
+                                self.state.last_status_ts = now
+                                print(
+                                    json.dumps(
+                                        {
+                                            "t": round(now - start, 1),
+                                            "event": "expired_tick",
+                                            "expired_ticks": expired_ticks,
+                                            "sun": self.state.last_sun,
+                                            "planted": len(self.state.planted),
+                                            "actions": self.state.actions,
+                                            "last": self.state.last_action,
+                                        },
+                                        ensure_ascii=False,
+                                    ),
+                                    flush=True,
+                                )
                             continue
                         now = time.monotonic()
                     self._reconcile_planted(fr.bgr, now)
@@ -408,6 +442,10 @@ class DayAutoPlayer(DayStrategy, LawnActions, FreshFrames):
                         self._tick(fr, shm, tcp, now, elapsed, obs)
                     except ObservationExpired:
                         expired_ticks += 1
+                        now = time.monotonic()
+                        if now - self.state.last_status_ts >= 5.0:
+                            self.state.last_status_ts = now
+                            self._emit_status(now - start, obs.mowers, obs.earliest, obs.orbs)
                         continue
 
                     if not self.execute:

@@ -16,15 +16,16 @@ ANCHOR_RMSE_ACTION_MAX = 65.0
 ANCHOR_LOST_SECONDS = 3.0
 
 # Yellow corner-bracket `[ ]` cursor HSV signature (covers both dimmed pause
-# V~162..199 and full-brightness active lawn V~200..255).
-CURSOR_H_LOW = 18
+# V~162..199, bright ice trails S>=125, and full-brightness active lawn
+# V~200..255; H>=24 excludes orange-brown Wall-nuts at H~19..23).
+CURSOR_H_LOW = 24
 CURSOR_H_HIGH = 38
-CURSOR_S_MIN = 140
+CURSOR_S_MIN = 125
 CURSOR_V_MIN = 155
-CURSOR_CORNER_BOX = 20
+CURSOR_CORNER_BOX = 22
 CURSOR_MIN_CORNER_PX = 12
 CURSOR_MIN_CORNERS = 3
-CURSOR_MIN_TOTAL_PX = 80
+CURSOR_MIN_TOTAL_PX = 68
 CURSOR_MAX_INTERIOR_FRAC = 0.55
 
 # Selected seed-card pop-up detection: the active card rises into the wooden
@@ -112,6 +113,49 @@ def anchor_rmse(frame: np.ndarray, anchor: tuple[int, int, np.ndarray]) -> float
     return float(np.sqrt(np.mean(diff * diff)))
 
 
+def anchor_occluded_by_fx(
+    frame: np.ndarray,
+    anchor: tuple[int, int, np.ndarray],
+) -> bool:
+    """Return True iff the anchor ROI is transiently occluded by bright warm/white FX
+    (e.g. a flying sun orb or snow particle) while the active gameplay top-left HUD
+    (bright cream sun counter + wooden seed-bank top rail) is still intact.
+
+    Genuine non-active screens fail this check:
+    - Pause dims the HUD (sun counter V_p80 drops well below 190).
+    - Victory / seed-select replace the wooden seed-bank rail.
+    - Game-over / zombie-entering-house hides the shovel revealing blue/dark sky
+      (no warm/white bright pixels in the anchor ROI).
+    """
+    validate_frame(frame)
+    ax, ay, tmpl = anchor
+    h, w = tmpl.shape[:2]
+    crop = frame[ay : ay + h, ax : ax + w]
+    if crop.size == 0:
+        return False
+    hsv = to_hsv(crop)
+    warm_bright = float(
+        (
+            (hsv[:, :, 2] >= 195)
+            & (crop[:, :, 2].astype(np.int16) >= crop[:, :, 0].astype(np.int16) - 10)
+        ).mean()
+    )
+    if warm_bright < 0.10:
+        return False
+
+    sun_box = frame[86:110, 22:80]
+    sb_hsv = to_hsv(sun_box)
+    if (
+        float(np.percentile(sb_hsv[:, :, 2], 80)) < 190.0
+        or float(sb_hsv[:, :, 1].mean()) > 100.0
+    ):
+        return False
+
+    rail = frame[12:18, 116:550]
+    rm = rail.mean(axis=(0, 1))  # B, G, R
+    return bool((rm[2] > rm[1] > rm[0]) and (50.0 <= rm[2] <= 150.0) and (rm[0] <= 70.0))
+
+
 def detect_cursor(
     frame: np.ndarray,
     lawn: LawnPerception,
@@ -137,6 +181,13 @@ def detect_cursor(
 
     cw = int(round(lawn.calibration.cell_width))
     ch = int(round(lawn.calibration.cell_height))
+    row_ys = sorted({cy for _, cy in centers.values()})
+    if len(row_ys) >= 2:
+        row_pitch = int(round(float(np.median(np.diff(row_ys)))))
+        # On 6-row Pool (row_pitch~81, cell_height=84), Row 1 brackets sit ~4px
+        # below the calibrated center; allow up to row_pitch+9 (90px) so bottom
+        # corners aren't clipped when a projectile also overlaps a top corner.
+        ch = max(min(ch, row_pitch + 9), min(90, row_pitch + 9))
     cb = min(CURSOR_CORNER_BOX, cw // 3, ch // 3)
 
     best_cell: tuple[int, int] | None = None
